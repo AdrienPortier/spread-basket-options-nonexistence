@@ -9,7 +9,7 @@ In the Black–Scholes model, an exchange option ($K=0$) is priced in closed for
 
 ## Results
 
-Let $(Z_1,Z_2)$ be a standard Gaussian pair with correlation $\rho$, and let $F_1,F_2>0$ be the forward prices and $v_1,v_2\ge0$ the total volatilities of the two assets. The price of a spread option with strike $K$ is
+Let $(Z_1,Z_2)$ be a standard Gaussian pair with correlation $\rho$, and let $F_1,F_2\gt 0$ be the forward prices and $v_1,v_2\ge0$ the total volatilities of the two assets. The price of a spread option with strike $K$ is
 
 <p align="center">
   <picture>
@@ -19,15 +19,46 @@ Let $(Z_1,Z_2)$ be a standard Gaussian pair with correlation $\rho$, and let $F_
   </picture>
 </p>
 
-For $K=0$ it is given by Margrabe's formula. The table lists the results for $K\ne0$, for basket options, and for the general lognormal scale mixtures behind them.
+For $K=0$ it is given by Margrabe's formula.
+
+**What a lognormal scale mixture is.** Take a real random variable $Z$ and an independent normal variable $U$ with mean $\mu_U$ and variance $\sigma_U^2\gt 0$. The variable $L=e^{-U}Z$ is $Z$ multiplied by an independent random scale $e^{-U}$, which has a lognormal distribution. Given $U=u$, the variable $L$ is $Z$ rescaled by $e^{-u}$, so its density is the average of the rescaled densities of $Z$:
+
+<p align="center">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="assets/eq-mixture-dark.svg">
+    <source media="(prefers-color-scheme: light)" srcset="assets/eq-mixture-light.svg">
+    <img alt="Definition and density of a lognormal scale mixture" src="assets/eq-mixture-light.svg">
+  </picture>
+</p>
+
+Two examples show why such mixtures are common.
+
+- *Random volatility.* If $Z$ is standard normal, $L$ is a centered normal variable whose standard deviation $e^{-U}$ is itself random, as in a model with stochastic volatility. Its density is the integral above, and no closed form is known for it.
+- *Spread options.* Write $Y_i=\log S_i(T)$ and $W=Y_1-Y_2$. The pair $(Y_1,Y_2)$ is Gaussian, so the regression of $Y_2$ on $W$ gives $Y_2=\alpha W-U$, with a constant $\alpha$ and a Gaussian $U$ independent of $W$. Then
+
+<p align="center">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="assets/eq-spread-mixture-dark.svg">
+    <source media="(prefers-color-scheme: light)" srcset="assets/eq-spread-mixture-light.svg">
+    <img alt="The difference of two lognormal prices as a lognormal scale mixture" src="assets/eq-spread-mixture-light.svg">
+  </picture>
+</p>
+
+The difference of the two prices is therefore a lognormal scale mixture, with $Z=e^{\alpha W}(e^W-1)$, and the spread price $V=\mathrm{E}[\max(L-K,0)]$ is the call price of this mixture at the strike $K$. For $K=0$ the exercise event $\\{W\gt 0\\}$ does not involve $U$, and a change of numéraire gives Margrabe's formula. For $K\ne0$ the strike enters the mixture, and the general theorem below shows that no closed form exists.
+
+![A lognormal scale mixture, and the spread as one of them](assets/lognormal-mixture.png)
+
+> Made for this page, by numerical integration. (a) Density of a standard normal variable $Z$ and of the mixtures $e^{-U}Z$ for $U$ normal with standard deviation $0.5$ and $1$, on a logarithmic scale: the random scale makes the peak sharper and the tails heavier. (b) Density of $S_1(T)-S_2(T)$ for $F_1=F_2=100$, total volatilities $v_1=0.30$ and $v_2=0.25$, and correlation $0.6$. The spread price with strike $K=5$ integrates $x-K$ against this density over the shaded region.
+
+The general theorem needs a condition on the density $f_Z$ of $Z$ near $0$: either (A) its Taylor series at $0$ has a finite radius of convergence, or (B) it extends to a bounded, integrable, analytic function on a half-line. Condition (B) holds, for instance, for Gaussian, Cauchy, Student, and logistic densities. The table lists the results for $K\ne0$, for basket options, and for the general lognormal scale mixtures behind them.
 
 | Problem | Nondegenerate case | Degenerate / explicit cases | Reference |
 | :--- | :--- | :--- | :--- |
-| Lognormal scale mixture $e^{-U}Z$ (density, CDF, quantile, call price) | Differentially transcendental on every open interval under condition (A) or (B) on $f_Z$ at $0$ | Shifted beta on $]a,b[\,\ni0$ with integer shapes $r,s\in\mathbb{Z}_{\ge1}$: explicit in elementary functions and $\Phi$ on each half-axis | Theorem 1.2, Corollaries 1.3–1.4 |
-| Independent lognormal perturbation & $(m+1)$-asset options | $F\mapsto\mathrm{E}[\max(X_0-\varepsilon Fe^U-K,0)]$ differentially transcendental on every open interval of $]0,\infty[$ | — | Theorem 1.5 |
-| Correlated two-asset spread option $K\mapsto V(F_1,F_2,K)$ | Differentially transcendental on every open interval of $\mathbb{R}$ when $v_1,v_2>0$ and $\lvert\rho\rvert<1$ | Piecewise differentially algebraic when $v_1=0$, $v_2=0$, or $\lvert\rho\rvert=1$ (and Margrabe point value at $K=0$) | Theorem 1.6 |
-| Correlated two-asset spread & basket options vs. forward $F_1$ or $F_2$ | Differentially transcendental on every open interval of $]0,\infty[$ for $v_1,v_2>0$ and $\lvert\rho\rvert<1$, when $K>0$ (spread in $F_2$, basket in $F_1$ or $F_2$) or $K<0$ (spread in $F_1$) | Piecewise differentially algebraic when $v_1=0$, $v_2=0$, or $\lvert\rho\rvert=1$ | Theorem 1.7 |
-| Correlated multi-asset spread ($\operatorname{Cov}(Y_j,Y_n)=\operatorname{Var}(Y_n)$) | Call price, density, CDF, and quantile differentially transcendental in the strike | — | Theorem 1.8 |
+| Lognormal scale mixture e<sup>−<i>U</i></sup><i>Z</i> (density, CDF, quantile, call price) | Differentially transcendental on every open interval under condition (A) or (B) on <i>f</i><sub><i>Z</i></sub> at 0 | Shifted beta on ]<i>a</i>, <i>b</i>[ ∋ 0 with integer shapes <i>r</i>, <i>s</i> ∈ {1, 2, …}: explicit in elementary functions and Φ on each half-axis | Theorem&nbsp;1.2, Corollaries&nbsp;1.3–1.4 |
+| Independent lognormal perturbation & (<i>m</i> + 1)-asset options | <i>F</i> ↦ E[max(<i>X</i><sub>0</sub> − <i>ε</i> <i>F</i> e<sup><i>U</i></sup> − <i>K</i>, 0)] differentially transcendental on every open interval of ]0, ∞[ | — | Theorem&nbsp;1.5 |
+| Correlated two-asset spread option <i>K</i> ↦ <i>V</i>(<i>F</i><sub>1</sub>, <i>F</i><sub>2</sub>, <i>K</i>) | Differentially transcendental on every open interval of ℝ when <i>v</i><sub>1</sub>, <i>v</i><sub>2</sub> > 0 and &#124;<i>ρ</i>&#124; < 1 | Piecewise differentially algebraic when <i>v</i><sub>1</sub> = 0, <i>v</i><sub>2</sub> = 0, or &#124;<i>ρ</i>&#124; = 1 (and Margrabe point value at <i>K</i> = 0) | Theorem&nbsp;1.6 |
+| Correlated two-asset spread & basket options vs. forward <i>F</i><sub>1</sub> or <i>F</i><sub>2</sub> | Differentially transcendental on every open interval of ]0, ∞[ for <i>v</i><sub>1</sub>, <i>v</i><sub>2</sub> > 0 and &#124;<i>ρ</i>&#124; < 1, when <i>K</i> > 0 (spread in <i>F</i><sub>2</sub>, basket in <i>F</i><sub>1</sub> or <i>F</i><sub>2</sub>) or <i>K</i> < 0 (spread in <i>F</i><sub>1</sub>) | Piecewise differentially algebraic when <i>v</i><sub>1</sub> = 0, <i>v</i><sub>2</sub> = 0, or &#124;<i>ρ</i>&#124; = 1 | Theorem&nbsp;1.7 |
+| Correlated multi-asset spread (Cov(<i>Y</i><sub><i>j</i></sub>, <i>Y</i><sub><i>n</i></sub>) = Var(<i>Y</i><sub><i>n</i></sub>)) | Call price, density, CDF, and quantile differentially transcendental in the strike | — | Theorem&nbsp;1.8 |
 
 The proof shows that mixing by a nondegenerate lognormal factor multiplies the Taylor coefficients at $0^+$ by lognormal moments $\exp((m+q)\mu_U+\tfrac12(m+q)^2\sigma_U^2)$. Under condition (A) or (B), this super-Gevrey growth violates Maillet's theorem for formal solutions of algebraic differential equations.
 
@@ -37,9 +68,18 @@ The proof shows that mixing by a nondegenerate lognormal factor multiplies the T
 
 ![Exercise boundary and parameter classification for two-asset spread options](assets/spread-classification.png)
 
-> Figure 1 of the manuscript. Left: in logarithmic coordinates $(y_2,y_1)=(\log S_2(T),\log S_1(T))$, the exercise region $\{S_1(T)-S_2(T)>K\}$ is a half-plane at $K=0$ (Margrabe's formula) and curved for $K>0$. Right: classification in $(\rho,K)$ for $v_1,v_2>0$, showing the differentially transcendental interior (Theorem 1.6(i)) and the piecewise differentially algebraic boundaries $\rho=\pm1$ (Theorem 1.6(ii)).
+> Figure 1 of the manuscript. Left: in logarithmic coordinates $(y_2,y_1)=(\log S_2(T),\log S_1(T))$, the exercise region $\\{S_1(T)-S_2(T)\gt K\\}$ is a half-plane at $K=0$ (Margrabe's formula) and curved for $K\gt 0$. Right: classification in $(\rho,K)$ for $v_1,v_2\gt 0$, showing the differentially transcendental interior (Theorem 1.6(i)) and the piecewise differentially algebraic boundaries $\rho=\pm1$ (Theorem 1.6(ii)).
 
 The proofs do not depend on any numerical computation.
+
+## Reproduce the figure
+
+The figure of the lognormal mixture on this page is drawn by [`concept_figure.py`](figures/concept_figure.py), with NumPy, SciPy, and Matplotlib:
+
+```sh
+cd figures
+python concept_figure.py
+```
 
 ## Build the manuscript
 
