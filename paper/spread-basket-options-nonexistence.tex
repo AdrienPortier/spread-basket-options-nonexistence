@@ -68,7 +68,7 @@
 \maketitle
 
 \begin{abstract}
-Let $U$ be a nondegenerate Gaussian variable and let $Z$ be independent of $U$. We give conditions on the derivatives of the density of $Z$ at zero under which the density, distribution function, quantile function and finite call expectation of $e^{-U}Z$ satisfy no algebraic differential equation on any open interval. The Taylor coefficients after mixing are multiplied by lognormal moments. Under the stated conditions this growth exceeds the Gevrey bounds for formal solutions of algebraic differential equations. For a shifted beta law with zero in the interior of its support, the density, distribution and call functions have formulas with the normal distribution function exactly when both shape parameters are integers.
+Let $U$ be a nondegenerate Gaussian variable and let $Z$ be independent of $U$. We give conditions on the derivatives of the density of $Z$ at zero under which the density, distribution function, quantile function and finite call expectation of $e^{-U}Z$ satisfy no algebraic differential equation on any open interval. The Taylor coefficients after mixing are multiplied by lognormal moments. Under the stated conditions this growth exceeds the Gevrey bounds for formal solutions of algebraic differential equations. For a shifted beta distribution with zero in the interior of its support, the density, distribution and call functions have formulas with the normal distribution function exactly when both shape parameters are integers.
 
 In the Black--Scholes model, we prove the obstruction for nondegenerate two-asset spreads as functions of the strike, for two-asset baskets as functions of either forward at positive strike, and for certain multi-asset spreads as functions of the strike or one forward. We also give the piecewise differentially algebraic formulas in the degenerate two-asset cases. The results exclude finite expressions in elementary functions, normal distribution functions of any fixed dimension, and solutions of algebraic differential equations, with compositions, antiderivatives and local inverses.
 \end{abstract}
@@ -1010,7 +1010,7 @@ V(F_1,F_2,K)=F_1-F_2-K+
 \widetilde{\EE}\!\left[\left(F_2\frac{X_2}{X_1}
                        +\frac{K}{X_1}-F_1\right)^+\right].
 \]
-Tilting by $X_1$ shifts the mean of the joint Gaussian log prices and preserves their covariance. The transformation of log prices to $(\log X_2-\log X_1,-\log X_1)$ is invertible, so the two basket variables have nondegenerate covariance. Conversely, for two jointly lognormal basket variables $A,B$ under $\widetilde{\PP}$, put $K=1/\widetilde{\EE}[1/B]$, $X_1=K/B$, and $\dd\PP=(1/X_1)\dd\widetilde{\PP}$. Then put $F_2=\widetilde{\EE}[A]$ and $X_2=X_1 A/F_2$. Both $X_i$ have mean $1$ under $\PP$, and their logs have nondegenerate Gaussian law, by the inverse linear transformation and Gaussian tilt. The basket variables in the displayed formula are then $A$ and $B$.
+Tilting by $X_1$ shifts the mean of the joint Gaussian log prices and preserves their covariance. The transformation of log prices to $(\log X_2-\log X_1,-\log X_1)$ is invertible, so the two basket variables have nondegenerate covariance. Conversely, for two jointly lognormal basket variables $A,B$ under $\widetilde{\PP}$, put $K=1/\widetilde{\EE}[1/B]$, $X_1=K/B$, and $\dd\PP=(1/X_1)\dd\widetilde{\PP}$. Then put $F_2=\widetilde{\EE}[A]$ and $X_2=X_1 A/F_2$. Both $X_i$ have mean $1$ under $\PP$, and their logs have nondegenerate Gaussian distribution, by the inverse linear transformation and Gaussian tilt. The basket variables in the displayed formula are then $A$ and $B$.
 \end{proof}
 
 \section{The degenerate cases}\label{sec:degenerate}
@@ -1241,13 +1241,14 @@ Set $g\defeq f_1-f_2$ and $I_*\defeq\{x\in I:g^{(n)}(x)=0\text{ for all }n\ge0\}
 
 \section*{Declarations}
 
-\noindent\textbf{Code and data availability.} No data were used, and the proofs do not depend on any computer computation.
+\paragraph{Code and data availability.}
+No data were used, and the proofs do not depend on any computer computation. The manuscript source is available at \url{https://github.com/AdrienPortier/spread-basket-options-nonexistence}.
 
-\medskip
-\noindent\textbf{Funding.} This work received no external funding.
+\paragraph{Funding.}
+This work received no external funding.
 
-\medskip
-\noindent\textbf{Use of AI tools.} ChatGPT (OpenAI) assisted with the mathematical review and the revision, including the shifted beta and correlated multi-asset results.
+\paragraph{Use of AI tools.}
+ChatGPT (OpenAI) assisted with the mathematical review and the revision, including the shifted beta and correlated multi-asset results.
 
 \begin{thebibliography}{99}
 
