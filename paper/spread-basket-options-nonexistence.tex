@@ -1,0 +1,1301 @@
+\documentclass[11pt,a4paper]{article}
+
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage[english]{babel}
+\usepackage{lmodern,microtype}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{booktabs,array}
+\usepackage[margin=2.5cm]{geometry}
+\usepackage{xcolor,framed,needspace}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta}
+\usepackage{hyperref}
+
+\definecolor{linkcolor}{HTML}{0F4F9E}
+\definecolor{newcolor}{HTML}{1B6E3C}
+\definecolor{closedcolor}{HTML}{C8590B}
+
+\hypersetup{
+  colorlinks=true, linkcolor=linkcolor, citecolor=linkcolor, urlcolor=linkcolor,
+  pdfauthor={Adrien Portier},
+  pdftitle={Nonexistence of Closed-Form Formulas for Lognormal Scale Mixtures: Applications to Black--Scholes Spread and Basket Options}
+}
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\numberwithin{equation}{section}
+
+% Probability and expectation.
+\newcommand{\PP}{P}
+\newcommand{\EE}{E}
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\Q}{\mathbb{Q}}
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\KK}{\mathbb{K}}
+\newcommand{\LL}{\mathbb{L}}
+\newcommand{\MM}{\mathbb{M}}
+\newcommand{\DA}{\mathcal{DA}}
+\newcommand{\cQ}{\mathcal{Q}}
+\newcommand{\cR}{\mathcal{R}}
+\newcommand{\cS}{\mathcal{S}}
+\newcommand{\dd}{\,\mathrm{d}}
+\newcommand{\defeq}{\triangleq}
+\DeclareMathOperator{\sgn}{sgn}
+\DeclareMathOperator{\ord}{ord}
+\DeclareMathOperator{\trdeg}{tr.deg}
+
+\setlength{\emergencystretch}{2em}
+
+% A vertical rule along the left of the main theorems.
+\newenvironment{mainresult}
+  {\def\FrameCommand{{\color{black!60}\vrule width 1.2pt}\hspace{9pt}}%
+   \MakeFramed{\advance\hsize-\width\FrameRestore}}
+  {\endMakeFramed}
+
+\title{Nonexistence of Closed-Form Formulas for Lognormal Scale Mixtures:\\ Applications to Black--Scholes Spread and Basket Options}
+\author{Adrien Portier\thanks{Email: \href{mailto:portier.adrien@outlook.com}{portier.adrien@outlook.com}.}}
+\date{December 2026}
+
+\begin{document}
+
+\maketitle
+
+\begin{abstract}
+Let $U$ be a nondegenerate Gaussian variable and let $Z$ be independent of $U$. We give conditions on the derivatives of the density of $Z$ at zero under which the density, distribution function, quantile function and finite call expectation of $e^{-U}Z$ satisfy no algebraic differential equation on any open interval. The Taylor coefficients after mixing are multiplied by lognormal moments. Under the stated conditions this growth exceeds the Gevrey bounds for formal solutions of algebraic differential equations. For a shifted beta law with zero in the interior of its support, the density, distribution and call functions have formulas with the normal distribution function exactly when both shape parameters are integers.
+
+In the Black--Scholes model, we prove the obstruction for nondegenerate two-asset spreads as functions of the strike, for two-asset baskets as functions of either forward at positive strike, and for certain multi-asset spreads as functions of the strike or one forward. We also give the piecewise differentially algebraic formulas in the degenerate two-asset cases. The results exclude finite expressions in elementary functions, normal distribution functions of any fixed dimension, and solutions of algebraic differential equations, with compositions, antiderivatives and local inverses.
+\end{abstract}
+
+\noindent\textbf{Keywords.} Lognormal scale mixture, spread option, basket option, Black--Scholes model, closed-form expression, differentially algebraic function, differential transcendence, Maillet's theorem.
+
+\noindent\textbf{MSC 2020.} 91G20; 60E05; 12H05; 34M25.
+
+\section{Introduction}\label{sec:intro}
+
+\subsection{The question and previous work}\label{subsec:question}
+
+Many quantities in probability, actuarial science, and mathematical finance take the form of a \emph{lognormal scale mixture} $L\defeq e^{-U}Z$, where $U$ is a normal random variable independent of a real random variable $Z$, or reduce to such a mixture after a change of variable. Examples include normal--lognormal mixtures arising in stochastic-volatility models, differences of two correlated lognormal variables, and multi-asset option prices in the Black--Scholes model~\cite{BlackScholes1973}.
+
+A classical instance is the European \emph{spread call option}. Consider two assets whose prices at maturity $T>0$ under the risk-neutral probability measure are jointly lognormal:
+\begin{equation}\label{eq:assets}
+S_1(T)\defeq F_1\exp\!\Big(v_1Z_1-\frac{1}{2}v_1^2\Big),\qquad
+S_2(T)\defeq F_2\exp\!\Big(v_2Z_2-\frac{1}{2}v_2^2\Big),
+\end{equation}
+where $F_1,F_2>0$ are the forward prices, $v_1\defeq\sigma_1\sqrt{T}\ge0$ and $v_2\defeq\sigma_2\sqrt{T}\ge0$ are the total volatilities, and $(Z_1,Z_2)$ is a bivariate standard normal random vector with correlation $\rho\in[-1,1]$. The covariance matrix of the log-prices $(Y_1,Y_2)\defeq(\log S_1(T),\log S_2(T))$ is
+\begin{equation}\label{eq:sigma}
+\boldsymbol{\Sigma}\defeq
+\begin{pmatrix}
+v_1^2 & \rho v_1 v_2 \\
+\rho v_1 v_2 & v_2^2
+\end{pmatrix},
+\qquad
+\det\boldsymbol{\Sigma}=v_1^2v_2^2(1-\rho^2).
+\end{equation}
+With strike $K\in\R$ and interest rate $r\in\R$, the present value of the spread call option is $C\defeq e^{-rT}V$, where the undiscounted price is
+\begin{equation}\label{eq:spread-def}
+V(F_1,F_2,K)\defeq\EE\big[\max(S_1(T)-S_2(T)-K,0)\big].
+\end{equation}
+Let $\Phi(z)\defeq\int_{-\infty}^z\phi(u)\dd u$ and $\phi(z)\defeq\frac{1}{\sqrt{2\pi}}e^{-z^2/2}$ be the distribution function and the density of the standard normal distribution. When $K=0$, the spread option is an exchange option, priced in closed form by Margrabe's formula~\cite{Margrabe1978}:
+\begin{equation}\label{eq:margrabe}
+V(F_1,F_2,0)=F_1\,\Phi(d_1)-F_2\,\Phi(d_2),\qquad
+d_{1,2}\defeq\frac{\log(F_1/F_2)\pm\frac{1}{2}v^2}{v},
+\end{equation}
+where $v\defeq\sqrt{v_1^2-2\rho v_1v_2+v_2^2}>0$ (and $V(F_1,F_2,0)=\max(F_1-F_2,0)$ if $v=0$). For options on $\min(S_1(T),S_2(T))$ and $\max(S_1(T),S_2(T))$ with nonzero strike, Stulz~\cite{Stulz1982} also obtained closed-form formulas involving the bivariate normal distribution function $\Phi_2$.
+
+For the spread option with $K\ne0$, no closed-form expression has been found, and the literature relies on approximations, bounds, and transform methods: Kirk~\cite{Kirk1995}, Carmona and Durrleman~\cite{CarmonaDurrleman2003}, Hurd and Zhou~\cite{HurdZhou2010}, Venkatramanan and Alexander~\cite{VenkatramananAlexander2011}, and Bjerksund and Stensland~\cite{BjerksundStensland2014}. The same holds for the European two-asset \emph{basket call option},
+\begin{equation}\label{eq:basket-def}
+B(F_1,F_2,K)\defeq\EE\big[\max(S_1(T)+S_2(T)-K,0)\big]\qquad(K>0),
+\end{equation}
+and more generally for multi-asset basket and spread options $\EE[\max(\sum_{j=1}^n w_j S_j(T)-K,0)]$. Although the absence of closed forms is widely asserted, we are not aware of a proof establishing it within a precisely defined class of functions.
+
+The purpose of this paper is to prove a general nonexistence theorem for lognormal scale mixtures (Theorem~\ref{thm:general}) and to deduce from it that no closed-form expression—in a precise sense encompassing elementary functions, univariate and multivariate normal distribution functions $\Phi_d$, classical special functions, and all solutions of algebraic differential equations—can represent stochastic-volatility scale mixtures, multi-asset stop-loss and basket/spread expectations, or two-asset correlated Black--Scholes spread and basket options.
+
+\subsection{Differentially algebraic functions and closed-form formulas}\label{subsec:da}
+
+To prove that no closed-form formula exists, one must first define what counts as an admissible formula. In probability and option pricing, the class must at least contain the elementary functions and the normal distribution function $\Phi$ (otherwise single-asset Black--Scholes and Margrabe's formula~\eqref{eq:margrabe} would already be excluded), as well as multivariate normal distribution functions $\Phi_d$ (as in Stulz's formula~\cite{Stulz1982}) and standard special functions. The class of \emph{differentially algebraic} functions captures all of these at once through a single structural property: satisfying an ordinary differential equation with polynomial dependence on the variable, the function, and finitely many of its derivatives.
+
+\begin{definition}[Differentially algebraic function]\label{def:da}
+Let $I\subset\R$ be a nonempty open interval. A real-analytic function $u:I\to\R$ is \emph{differentially algebraic} on $I$ if there exist an integer $m\ge0$ and a nonzero polynomial $A\in\R[x,y_0,y_1,\dots,y_m]$ such that
+\begin{equation}\label{eq:ade}
+A\big(x,u(x),u'(x),\dots,u^{(m)}(x)\big)=0\qquad\text{for all }x\in I.
+\end{equation}
+We denote by $\DA(I)$ the set of real-analytic differentially algebraic functions on $I$. A function which does not satisfy any equation of the form~\eqref{eq:ade} on $I$ is called \emph{differentially transcendental} (or \emph{hypertranscendental}) on $I$.
+\end{definition}
+
+Allowing complex coefficients in $A$ gives the exact same class for real-valued functions, since separating real and imaginary parts yields a nonzero real polynomial relation.
+
+At first sight, condition~\eqref{eq:ade} may look narrow, because it only mentions differential equations rather than explicit formulas. In fact, it is far \emph{larger} than the set of usual closed-form expressions. Every standard building block of analysis satisfies a simple equation of the form~\eqref{eq:ade}: $e^x$ satisfies $u'-u=0$, $\log x$ satisfies $xu'-1=0$, $x^\alpha$ satisfies $xu'-\alpha u=0$, every algebraic function satisfies a polynomial equation of order $m=0$, the normal distribution function $\Phi$ satisfies $u''+xu'=0$ (since $\Phi'=\phi$ and $\phi'(x)=-x\phi(x)$), and classical special functions such as Airy, Bessel, and generalized hypergeometric functions (with constant parameters) satisfy linear differential equations with polynomial coefficients.
+
+Crucially, as we prove in Section~\ref{sec:da} (Propositions~\ref{prop:closure} and~\ref{prop:mvnorm}), the class $\DA(I)$ is closed under every operation used to assemble a formula:
+\begin{itemize}
+\item sums, products, quotients, roots, and algebraic equations;
+\item derivatives and antiderivatives;
+\item solutions of linear differential equations of any order and of algebraic differential equations of any order with coefficients already in the class;
+\item compositions and inverse functions (where the derivative does not vanish);
+\item application of $\Phi$, $\Phi^{-1}$, and any $d$-dimensional normal distribution function $\Phi_d$ ($d\ge1$) evaluated at differentially algebraic arguments and correlation matrices.
+\end{itemize}
+Every expression written in finitely many steps from algebraic operations, $\exp$, $\log$, trigonometric and hyperbolic functions and their inverses, antiderivatives, the Lambert $W$ function, $\Phi$, $\Phi^{-1}$, $\Phi_d$ ($d\ge1$), elliptic functions, Airy, Bessel, and generalized hypergeometric functions (with constant parameters), and Painlev\'e transcendents therefore belongs to $\DA(I)$—in particular, the Black--Scholes formula, Margrabe's formula~\eqref{eq:margrabe}, and Stulz's formula~\cite{Stulz1982} all satisfy some equation~\eqref{eq:ade} (even if its minimal order and degree are large).
+
+Read in reverse, proving that a function $u$ satisfies \emph{no} equation~\eqref{eq:ade} of any order $m$ and any degree immediately rules out all such formulas simultaneously—not only globally, but even locally on an arbitrarily small open interval $I$. For a nondegenerate spread option, for instance, this excludes any Stulz-type expression in $\Phi_2$ or $\Phi_d$ (for any $d\ge1$), any exact Black--Scholes-type representation with closed-form effective volatility or strike, any finite combination of classical special functions (with constant parameters), and any reduction to an ordinary differential equation with polynomial or algebraic coefficients. Exact evaluation must therefore rely on genuinely infinite representations such as numerical quadrature, transform inversion~\cite{HurdZhou2010}, or convergent infinite series.
+
+One boundary of this class should be noted explicitly. By a theorem of H\"older~\cite{Holder1886} (see Rubel~\cite{Rubel1989}), the Gamma function $\Gamma$ is itself differentially transcendental; our results therefore do not exclude hypothetical expressions that apply $\Gamma$ (or another differentially transcendental function) to a nonconstant expression of the variable. Notice, however, that Bessel and hypergeometric functions with constant parameters solve linear differential equations and are therefore excluded.
+
+\subsection{Main results}\label{subsec:results}
+
+Our first and most general theorem gives a universal obstruction for weighted lognormal scale mixtures. It is stated in self-contained form.
+
+\needspace{16\baselineskip}
+\begin{mainresult}
+\begin{theorem}[General obstruction for lognormal scale mixtures]\label{thm:general}
+Let $U\sim\mathcal{N}(\mu_U,\sigma_U^2)$ with $\sigma_U>0$ and density $f_U$, and let $Z$ be a real random variable independent of $U$. Fix a real number $q\ge1$ such that $\EE[Z^{q-1}\mathbf{1}_{\{Z>0\}}]<\infty$ \textup{(}this holds automatically for $q=1$, and reduces to $\EE[\max(Z,0)]<\infty$ for $q=2$\textup{)}, and define
+\begin{equation}\label{eq:Jq-def}
+J_q(x)\defeq\frac{1}{x^q}\,\EE\Big[Z^{q-1}\mathbf{1}_{\{Z>0\}}\,f_U\!\Big(\log\frac{Z}{x}\Big)\Big]\qquad(x>0).
+\end{equation}
+Assume that on some open interval $(-a,a)$ \textup{(}$a>0$\textup{)}, the distribution of $Z$ has a $C^\infty$ density $f_Z:(-a,a)\to[0,\infty)$ whose derivatives at $0$ agree with those of a real-analytic function $\eta$ defined on an open neighborhood of $0$ \textup{(}that is, $f_Z^{(m)}(0)=\eta^{(m)}(0)$ for all $m\ge0$; this holds with $\eta=f_Z$ whenever $f_Z$ is real-analytic on $(-a,a)$\textup{)}, and suppose that $\eta$ satisfies at least one of the following conditions:
+\begin{enumerate}
+\item[\textup{(A)}] the Taylor series of $\eta$ at $0$ has a finite radius of convergence \textup{(}equivalently, does not converge on all of $\R$\textup{)};
+\item[\textup{(B)}] $\eta$ extends to a nonzero real-analytic function on $(-\varepsilon,\infty)$ \textup{(}for some $\varepsilon>0$\textup{)} that is bounded and integrable on $[0,\infty)$, or to a nonzero real-analytic function on $(-\infty,\varepsilon)$ \textup{(}for some $\varepsilon>0$\textup{)} that is bounded and integrable on $(-\infty,0]$.
+\end{enumerate}
+Then:
+\begin{enumerate}
+\item[\textup{(i)}] $J_q$ is real-analytic on $(0,\infty)$, and extends to a $C^\infty$ function on $[0,\infty)$ with right derivatives at $0$ given for every $m\ge0$ by
+\begin{equation}\label{eq:Jq-derivs}
+J_q^{(m)}(0^+)=\EE\big[e^{(m+q)U}\big]\,\eta^{(m)}(0)=\exp\!\Big((m+q)\mu_U+\frac{1}{2}(m+q)^2\sigma_U^2\Big)\,\eta^{(m)}(0).
+\end{equation}
+\item[\textup{(ii)}] Neither $J_q$ nor any antiderivative of $J_q$ \textup{(}of any order $k\ge0$\textup{)} satisfies any algebraic differential equation~\eqref{eq:ade} on any nonempty open interval $I\subset(0,\infty)$.
+\end{enumerate}
+\end{theorem}
+\end{mainresult}
+
+Hypothesis~(A) or~(B) cannot be dropped: if $Z$ is uniform on $[-1,1]$ and $U\sim\mathcal{N}(0,1)$, then $\eta(t)=\frac{1}{2}$ on $(-1,1)$ is constant (its Taylor series converges on all of $\R$, and it is not integrable on a half-line, violating both~(A) and~(B)), and indeed $J_1(x)=f_{e^{-U}Z}(x)=\frac{1}{2}e^{1/2}\Phi(-\log x-1)$ is differentially algebraic on $(0,\infty)$. Allowing $f_Z$ to differ from $\eta$ by a $C^\infty$ function flat at $0$ is natural and useful in Section~\ref{sec:twoasset}, where nonlinear transformations of a Gaussian produce a flat remote branch at $0$.
+
+Taking $q=1$ in Theorem~\ref{thm:general} yields immediately the differential transcendence of the distribution of $L\defeq e^{-U}Z$ and of its call/stop-loss expectation.
+
+\begin{mainresult}
+\begin{corollary}[Distributions and call prices of lognormal scale mixtures]\label{cor:mixture}
+Let $U\sim\mathcal{N}(\mu_U,\sigma_U^2)$ with $\sigma_U>0$, let $Z$ be an independent real random variable satisfying the assumptions of Theorem~\ref{thm:general} with $q=1$, and put $L\defeq e^{-U}Z$. Then $L$ has a $C^\infty$ density $f_L$ on $\R$ which is strictly positive and real-analytic on $\R\setminus\{0\}$, and:
+\begin{enumerate}
+\item[\textup{(i)}] On every nonempty open interval $I\subset\R$, none of the density $K\mapsto f_L(K)$, the distribution function $K\mapsto\PP(L\le K)$, or \textup{(}when $\EE[\max(L,0)]<\infty$\textup{)} the call expectation $K\mapsto\EE[\max(L-K,0)]$ satisfies any algebraic differential equation~\eqref{eq:ade}.
+\item[\textup{(ii)}] On every nonempty open interval $I_0\subset(0,1)$, the quantile function $p\mapsto G^{-1}(p)$ \textup{(}where $G(K)\defeq\PP(L\le K)$\textup{)} satisfies no algebraic differential equation~\eqref{eq:ade}.
+\end{enumerate}
+In particular, both~\textup{(i)} and~\textup{(ii)} hold whenever $Z$ has a bounded real-analytic probability density on $\R$ \textup{(}for instance, a Gaussian, Cauchy, Student-$t$, logistic or finite Gaussian mixture, or the sum of an arbitrary variable and an independent Gaussian\textup{)}. The finite-radius case gives the following exact criterion for shifted beta densities.
+\end{corollary}
+\end{mainresult}
+
+\begin{corollary}[Shifted beta kernels]\label{cor:beta}
+Suppose that $Z$ has a beta density with shape parameters $r,s>0$ rescaled onto $(a,b)$, where $a<0<b$. If at least one of $r,s$ is nonintegral, all the conclusions of Corollary~\ref{cor:mixture} hold. If both are integers, the density, distribution function and call expectation of $e^{-U}Z$ have formulas in elementary functions and $\Phi$ on each open half-axis. The quantile function is differentially algebraic on the two open intervals separated by $\PP(Z\le0)$.
+\end{corollary}
+
+Corollary~\ref{cor:mixture} applies in particular to the normal--lognormal product $L=e^{-U}Z$ ($Z\sim\mathcal{N}(0,1)$ independent of $U$), which arises in additive lognormal stochastic-volatility models: at $K=0$, $\EE[\max(L,0)]=\frac{1}{\sqrt{2\pi}}e^{-\mu_U+\sigma_U^2/2}$ is elementary, whereas for $K\ne0$ the price $K\mapsto\EE[\max(L-K,0)]$ is differentially transcendental.
+
+Taking $q=2$ in Theorem~\ref{thm:general} yields a general nonexistence theorem for stop-loss and multi-asset option prices when an independent lognormal variable is added to or subtracted from an arbitrary smooth risk portfolio.
+
+\begin{mainresult}
+\begin{theorem}[Independent lognormal perturbations and multi-asset options]\label{thm:multi}
+Let $X_0$ be a real random variable with $\EE[|X_0|]<\infty$, and let $U\sim\mathcal{N}(\mu_U,\sigma_U^2)$ with $\sigma_U>0$ be independent of $X_0$. Fix $K\in\R$ and $\varepsilon\in\{+1,-1\}$, and define
+\[
+V_\varepsilon(F)\defeq\EE\big[\max(X_0-\varepsilon F e^U-K,0)\big]\qquad(F>0).
+\]
+\begin{enumerate}
+\item[\textup{(i)}] Suppose that $X_0$ admits a density $f_{X_0}$ which is bounded, real-analytic, and not identically zero on $(K-a,\infty)$ or on $(-\infty,K+a)$ for some $a>0$. Then $F\mapsto V_\varepsilon(F)$ satisfies no algebraic differential equation~\eqref{eq:ade} on any nonempty open interval of $(0,\infty)$.
+\item[\textup{(ii)}] \textup{(Multi-asset Black--Scholes options.)} Let $m\ge1$, let $\mathbf{Y}=(Y_1,\dots,Y_m)\sim\mathcal{N}(\boldsymbol{\mu}_0,\boldsymbol{\Sigma}_0)$ with $\boldsymbol{\Sigma}_0$ positive definite, and let $w_1,\dots,w_m\in\R\setminus\{0\}$ with at least one $w_j>0$. Set $X_0\defeq\sum_{j=1}^m w_j e^{Y_j}$. Then for every fixed $K>0$ and both $\varepsilon\in\{+1,-1\}$, the function $F\mapsto\EE[\max(\sum_{j=1}^m w_j e^{Y_j}-\varepsilon F e^U-K,0)]$ satisfies no algebraic differential equation~\eqref{eq:ade} on any nonempty open interval of $(0,\infty)$.
+\end{enumerate}
+\end{theorem}
+\end{mainresult}
+
+Part~(ii) covers in particular $(m+1)$-asset Black--Scholes basket options ($\varepsilon=-1$, $w_j>0$) and multi-asset spread options ($\varepsilon=+1$ or mixed signs $w_j$) as a function of the forward price $F$ of an asset independent of the other $m$ correlated assets, as well as actuarial stop-loss premiums for an independent lognormal risk added to any Gamma, inverse Gaussian, normal, or correlated lognormal portfolio.
+
+We now specialize to the correlated two-asset Black--Scholes model~\eqref{eq:assets}, where arbitrary correlation $\rho\in[-1,1]$ is allowed. Here Theorem~\ref{thm:general} yields a sharp dichotomy governed by $\det\boldsymbol{\Sigma}=v_1^2v_2^2(1-\rho^2)$.
+
+\needspace{14\baselineskip}
+\begin{mainresult}
+\begin{theorem}[Correlated two-asset spread options as a function of the strike]\label{thm:strike}
+Let $F_1,F_2>0$, $v_1,v_2\ge0$, and $\rho\in[-1,1]$ be fixed. Let $(Z_1,Z_2)$ be a bivariate standard normal vector with correlation $\rho$, let $S_1(T)\defeq F_1\exp(v_1Z_1-\frac{1}{2}v_1^2)$ and $S_2(T)\defeq F_2\exp(v_2Z_2-\frac{1}{2}v_2^2)$, and let $V(F_1,F_2,K)\defeq\EE[\max(S_1(T)-S_2(T)-K,0)]$ for $K\in\R$.
+\begin{enumerate}
+\item[\textup{(i)}] \textup{(Nondegenerate case.)} Assume that $v_1>0$, $v_2>0$, and $|\rho|<1$ \textup{(}equivalently, $\det\boldsymbol{\Sigma}>0$\textup{)}. Then on every nonempty open interval $I\subset\R$, none of the three functions
+\[
+K\mapsto V(F_1,F_2,K),\qquad K\mapsto\PP\big(S_1(T)-S_2(T)>K\big),\qquad K\mapsto f_{S_1(T)-S_2(T)}(K)
+\]
+satisfies any algebraic differential equation~\eqref{eq:ade}. Furthermore, for every bivariate normal vector $(Y_1,Y_2)$ with nondegenerate covariance matrix, the density, distribution function, and quantile function of $e^{Y_1}-e^{Y_2}$ satisfy no algebraic differential equation on any nonempty open interval.
+\item[\textup{(ii)}] \textup{(Degenerate case.)} Assume that $v_1=0$, or $v_2=0$, or $|\rho|=1$ \textup{(}equivalently, $\det\boldsymbol{\Sigma}=0$\textup{)}. Then $K\mapsto V(F_1,F_2,K)$ is piecewise differentially algebraic on $(0,\infty)$ and on $(-\infty,0)$, with at most one breakpoint in each half-line: on each piece, it is given explicitly in terms of $\Phi$, algebraic functions, $\log$, and, when $|\rho|=1$ with $v_1,v_2>0$ and $v_1/v_2\notin\Q$, the antiderivative of a solution of a first-order algebraic differential equation. When $v_1=0$, or $v_2=0$, or $|\rho|=1$ with $v_1/v_2\in\Q$, only algebraic functions, $\log$, and $\Phi$ are needed.
+\end{enumerate}
+\end{theorem}
+\end{mainresult}
+
+Notice that power spread payoffs $\max(S_1(T)^{p_1}-S_2(T)^{p_2}-K,0)$ ($p_1,p_2\in\R\setminus\{0\}$) are immediately covered by Theorem~\ref{thm:strike}, since $S_j(T)^{p_j}$ remains lognormal. Figure~\ref{fig:domain} illustrates the geometric difference between $K=0$ and $K\ne0$ and the classification of Theorem~\ref{thm:strike}.
+
+\begin{figure}[!htb]
+\centering
+\begin{tikzpicture}[font=\footnotesize,>={Stealth[length=4.5pt]}]
+% Left panel: exercise region in log-price coordinates (y_2 horizontal, y_1 vertical)
+\begin{scope}
+\clip (-2.2,-2.2) rectangle (2.6,2.6);
+\fill[black!5] (-2.2,-2.2) rectangle (2.6,2.6);
+\fill[closedcolor!12] (-2.2,-2.2)--(2.6,2.6)--(-2.2,2.6)--cycle;
+\fill[linkcolor!18] plot[domain=-2.2:2.45,samples=80] (\x,{ln(exp(\x)+1.5)}) -- (2.6,2.6) -- (-2.2,2.6) -- cycle;
+\draw[black!45,->] (-2.1,0)--(2.5,0) node[below left] {$y_2$};
+\draw[black!45,->] (0,-2.1)--(0,2.5) node[below right] {$y_1$};
+\draw[closedcolor,line width=1.1pt] (-2.05,-2.05)--(2.45,2.45);
+\draw[linkcolor,line width=1.1pt] plot[domain=-2.1:2.35,samples=80] (\x,{ln(exp(\x)+1.5)});
+\node[closedcolor,rotate=45,anchor=north] at (-0.95,-1.05) {$K=0$: $y_1=y_2$};
+\node[linkcolor,align=left,anchor=south west] at (-2.12,1.15) {$K>0$:\\[-1pt] $y_1=\log(e^{y_2}+K)$};
+\node[align=center,linkcolor!85!black] at (-1.2,2.22) {$S_1-S_2>K$};
+\node[black!60] at (1.35,-1.2) {$S_1-S_2<0$};
+\end{scope}
+\draw[black!35] (-2.2,-2.2) rectangle (2.6,2.6);
+\node[below] at (0.2,-2.88) {(a) Exercise boundary in $(y_2,y_1)=(\log S_2,\log S_1)$};
+
+% Right panel: parameter space (rho, K) for fixed v_1, v_2 > 0
+\begin{scope}[xshift=8.5cm,yshift=0.2cm]
+\fill[black!7] (-2.4,-2.0) rectangle (2.4,2.0);
+\draw[closedcolor,line width=1.8pt] (-2.4,0)--(2.4,0);
+\draw[closedcolor,line width=1.8pt] (-2.4,-2.0)--(-2.4,2.0);
+\draw[closedcolor,line width=1.8pt] (2.4,-2.0)--(2.4,2.0);
+\draw[black!35,dashed] (0,-2.0)--(0,2.0);
+\draw (-2.4,-2.0)--(-2.4,-2.12) node[below] {$-1$};
+\draw (0,-2.0)--(0,-2.12) node[below] {$0$};
+\draw (2.4,-2.0)--(2.4,-2.12) node[below] {$1$};
+\node[below] at (0,-2.48) {$\rho$};
+\draw[->] (-3.05,-1.95)--(-3.05,2.05) node[above] {$K$};
+\draw (-3.13,0)--(-2.97,0) node[left=3pt] {$0$};
+\node[align=center,black!80] at (0,1.05) {Differentially transcendental\\ (Theorem~\ref{thm:strike}(i))};
+\node[align=center,black!80] at (0,-1.05) {Differentially transcendental\\ (Theorem~\ref{thm:strike}(i))};
+\node[fill=white,text=closedcolor,inner sep=2pt] at (0,0) {Margrabe value ($K=0$)};
+\node[rotate=90,above=1pt,text=closedcolor] at (-2.4,0) {$\rho=-1$ (Thm.~\ref{thm:strike}(ii))};
+\node[rotate=90,below=1pt,text=closedcolor] at (2.4,0) {$\rho=1$ (Thm.~\ref{thm:strike}(ii))};
+\end{scope}
+\node[below] at (8.5,-2.88) {(b) Classification in $(\rho,K)$ for $v_1,v_2>0$};
+\end{tikzpicture}
+\caption{Left: in logarithmic coordinates $(y_2,y_1)=(\log S_2(T),\log S_1(T))$, the exercise region $\{S_1(T)-S_2(T)>K\}$ is a half-plane for $K=0$, leading to Margrabe's formula~\eqref{eq:margrabe}, whereas for $K>0$ its boundary is curved. Right: for fixed $v_1,v_2>0$, Margrabe's formula gives the exact point value $V(F_1,F_2,0)$ on the horizontal segment $K=0$, and $K\mapsto V(F_1,F_2,K)$ is piecewise differentially algebraic on the vertical boundaries $\rho=\pm1$ (Theorem~\ref{thm:strike}(ii)); by contrast, for every $|\rho|<1$, the function $K\mapsto V(F_1,F_2,K)$ is differentially transcendental on every nonempty open interval of $\R$ (Theorem~\ref{thm:strike}(i)), including every neighborhood of $K=0$.}
+\label{fig:domain}
+\end{figure}
+
+Our final theorem treats variation of a forward price in correlated two-asset spread and basket options.
+
+\begin{mainresult}
+\begin{theorem}[Correlated two-asset spread and basket options as a function of a forward price]\label{thm:forward}
+Let $v_1,v_2\ge0$ and $\rho\in[-1,1]$ be fixed, and define $V(F_1,F_2,K)$ and $B(F_1,F_2,K)$ by~\eqref{eq:spread-def} and~\eqref{eq:basket-def}.
+\begin{enumerate}
+\item[\textup{(i)}] \textup{(Spread option.)} Assume that $v_1>0$, $v_2>0$, and $|\rho|<1$. For every fixed $K>0$ and $F_1>0$, the function $F_2\mapsto V(F_1,F_2,K)$ satisfies no algebraic differential equation on any nonempty open interval of $(0,\infty)$. By symmetry, for every fixed $K<0$ and $F_2>0$, the function $F_1\mapsto V(F_1,F_2,K)$ satisfies no algebraic differential equation on any nonempty open interval of $(0,\infty)$.
+\item[\textup{(ii)}] \textup{(Two-asset basket option.)} Assume that $v_1>0$, $v_2>0$, and $|\rho|<1$. For every fixed $K>0$, neither $F_2\mapsto B(F_1,F_2,K)$ \textup{(}for fixed $F_1>0$\textup{)} nor $F_1\mapsto B(F_1,F_2,K)$ \textup{(}for fixed $F_2>0$\textup{)} satisfies any algebraic differential equation on any nonempty open interval of $(0,\infty)$.
+\item[\textup{(iii)}] \textup{(Degenerate case.)} If $v_1=0$, or $v_2=0$, or $|\rho|=1$, then both $F_1\mapsto V(F_1,F_2,K)$ and $F_2\mapsto V(F_1,F_2,K)$ \textup{(}for every fixed $K\in\R$\textup{)}, as well as $F_1\mapsto B(F_1,F_2,K)$ and $F_2\mapsto B(F_1,F_2,K)$ \textup{(}for every fixed $K>0$\textup{)}, are piecewise differentially algebraic on $(0,\infty)$.
+\end{enumerate}
+\end{theorem}
+\end{mainresult}
+
+The conclusions also hold for the discounted prices. In an open set of nondegenerate parameters with $K\ne0$, one can fix the other inputs and vary the strike in the spread or one forward in the basket. This excludes a single formula assembled from the functions and operations above that specializes in those variables on the open set.
+
+\begin{mainresult}
+\begin{theorem}[Strike of a correlated multi-asset spread]\label{thm:common-factor}
+Let $(Y_1,\dots,Y_n)$ be a Gaussian vector with positive definite covariance, $n\ge2$, and let $w_1,\dots,w_n$ be nonzero real weights. Suppose that $w_n$ has the opposite sign to at least one of the other weights, and that
+\[
+\operatorname{Cov}(Y_j,Y_n)=\operatorname{Var}(Y_n)
+\qquad(1\le j<n).
+\]
+Then the call expectation of $\sum_{j=1}^n w_j e^{Y_j}$ satisfies no algebraic differential equation on any open interval of strikes. Its density, distribution function and quantile function also satisfy the conclusions of Corollary~\ref{cor:mixture}.
+\end{theorem}
+\end{mainresult}
+
+\begin{remark}\label{rem:open}
+For $K>0$, variation of the long forward in a two-asset spread reduces to variation of the strike in a two-asset basket (Proposition~\ref{prop:numeraire}). These sections, the density of a sum of two correlated lognormal variables, and the general multi-asset case outside the covariance conditions of Theorems~\ref{thm:multi} and~\ref{thm:common-factor} remain open here. The proofs also leave open variation of $v_1$, $v_2$, $\rho$ or $T$ alone.
+\end{remark}
+
+\subsection{What was known and what is new}\label{subsec:new}
+
+Table~\ref{tab:results} summarizes what was known prior to this work and what is proved here.
+
+\begin{table}[!htb]
+\centering
+\footnotesize
+\renewcommand{\arraystretch}{1.25}
+\newcommand{\isnew}{\textcolor{newcolor}{\textbf{New}}}
+\newcommand{\isknown}{\textit{Known}}
+\begin{tabular}{@{}>{\raggedright\arraybackslash}p{7.4cm} >{\raggedright\arraybackslash}p{7.8cm}@{}}
+\toprule
+\multicolumn{2}{@{}l}{\textbf{Tools}}\\
+\midrule
+Formal power series solutions of algebraic ODEs have Gevrey growth (Theorem~\ref{thm:maillet}) & \isknown: Maillet~\cite{Maillet1903}, Malgrange~\cite{Malgrange1989}; elementary self-contained proof in Section~\ref{subsec:maillet}\\
+Derivative of $\Phi_d$ with respect to correlations & \isknown: Plackett~\cite{Plackett1954}; used in Proposition~\ref{prop:mvnorm} to show $\Phi_d\in\DA(I)$\\
+\midrule
+\multicolumn{2}{@{}l}{\textbf{General lognormal scale mixtures and multi-asset options}}\\
+\midrule
+Obstruction for weighted lognormal scale mixtures $J_q$ (Theorem~\ref{thm:general}) & \isnew: covers both finite-radius kernels~(A) and bounded half-line analytic densities~(B)\\
+Density, distribution, quantile, and call price of $e^{-U}Z$ (e.g.\ normal--lognormal mixtures) & \isnew: differentially transcendental (Corollary~\ref{cor:mixture})\\
+Shifted beta mixtures & Exact boundary at integral shape parameters (Corollary~\ref{cor:beta})\\
+Stop-loss and $(m+1)$-asset basket/spread options with an independent lognormal asset & \isnew: differentially transcendental in the forward price $F$ (Theorem~\ref{thm:multi})\\
+Spreads with a lognormal factor independent of the relative prices & Differentially transcendental in the strike (Theorem~\ref{thm:common-factor})\\
+\midrule
+\multicolumn{2}{@{}l}{\textbf{Correlated two-asset Black--Scholes options}}\\
+\midrule
+Spread option with $K=0$ (exchange option) & \isknown: explicit formula with $\Phi$, Margrabe~\cite{Margrabe1978}\\
+Degenerate covariance ($\det\boldsymbol{\Sigma}=0$), $K\ne0$ & \isnew\ classification: piecewise differentially algebraic in $K,F_1,F_2$ (Section~\ref{sec:degenerate})\\
+Nondegenerate spread option ($\det\boldsymbol{\Sigma}>0$), $K$ varies, and distribution of $e^{Y_1}-e^{Y_2}$ & \isnew: $V$, exercise probability, density, distribution, and quantile functions differentially transcendental (Theorem~\ref{thm:strike}(i))\\
+Nondegenerate spread ($F_2$ for $K>0$, $F_1$ for $K<0$) and two-asset basket ($F_1,F_2$ for $K>0$) & \isnew: differentially transcendental (Theorem~\ref{thm:forward}(i)--(ii))\\
+Long forward at $K>0$, basket strike & Equivalent problems under a Gaussian change of measure (Proposition~\ref{prop:numeraire})\\
+\bottomrule
+\end{tabular}
+\caption{Summary of tools, existing results, and new results proved in this paper.}
+\label{tab:results}
+\end{table}
+
+\subsection{Method and plan of the paper}\label{subsec:method}
+
+All nonexistence results flow from a single four-step purely real-variable mechanism, summarized in Figure~\ref{fig:scheme}.
+\begin{enumerate}
+\item \emph{Real-analyticity on $(0,\infty)$.} Writing $y=\log x$ and expanding the Gaussian kernel around any $y_0\in\R$ gives a double series whose absolute sum is uniformly bounded in $t>0$; Fubini's theorem then shows that $J_q$ in~\eqref{eq:Jq-def} is real-analytic on $(0,\infty)$ whenever $\EE[Z^{q-1}\mathbf{1}_{\{Z>0\}}]<\infty$. Any algebraic differential equation on a subinterval $I\subset(0,\infty)$ therefore extends to all of $(0,\infty)$ by the real identity theorem.
+\item \emph{Smooth cutoff and Taylor coefficients at $0^+$.} Splitting $Z$ with a smooth cutoff around $0$ separates $J_q$ into a remote piece (flat at $0^+$ because $\log(Z/x)\ge\log(a/(2x))$ uniformly for $Z\ge a/2$) and a local expectation $\EE[e^{qU}\tilde{\eta}(xe^U)]$, giving $J_q^{(m)}(0^+)=\EE[e^{(m+q)U}]\eta^{(m)}(0)$ for all $m\ge0$.
+\item \emph{Super-Gevrey growth and half-line bootstrap.} Under Maillet's theorem (Theorem~\ref{thm:maillet}), an algebraic differential equation forces $|J_q^{(m)}(0^+)/m!|\le M\Lambda^m(m!)^{m_0+1}$, hence $|\eta^{(m)}(0)/m!|\le M_* e^{-\frac{1}{4}\sigma_U^2 m^2}$ for all $m\ge0$. The Taylor series of $\eta$ at $0$ therefore converges on all of $\R$, violating~(A) directly and violating~(B) by an elementary real-variable finite-difference bootstrap (Lemma~\ref{lem:halfline}).
+\item \emph{Reduction of financial models to Theorem~\ref{thm:general}.} Smooth mixtures and $(m+1)$-asset options with an independent lognormal leg satisfy~(B) via the boundedness and real-analyticity of the density of a nondegenerate lognormal portfolio (Lemma~\ref{lem:portfolio}). Correlated two-asset spread and basket options reduce via an independent Gaussian factorization (and a measure tilt for forward-price variation) to a single one-parameter family $Z=\lambda_0\tau_\alpha(W)$ with $\tau_\alpha(w)\defeq e^{\alpha w}(e^w-1)$, whose density near $0$ satisfies~(B) up to a $C^\infty$ flat tail branch (Lemma~\ref{lem:exp-binom}).
+\end{enumerate}
+
+\begin{figure}[!htb]
+\centering
+\begin{tikzpicture}[
+  every node/.style={font=\footnotesize,align=flush center},
+  box/.style={draw,rounded corners=2pt,inner sep=4.5pt,minimum height=0.95cm},
+  wide/.style={box,fill=black!6,text width=12.95cm},
+  branch/.style={box,text width=4.05cm,minimum height=1.85cm},
+  ar/.style={-{Stealth[length=4.5pt]}}]
+\node[wide] (t0) at (0,0) {\textbf{Maillet's theorem (Theorem~\ref{thm:maillet})} $+$ \textbf{Half-line bootstrap (Lemma~\ref{lem:halfline})}\\
+Formal solutions of algebraic ODEs satisfy $|a_m|\le M\Lambda^m(m!)^{m_0+1}$; series with $|c_m|\le M_1e^{-\beta m^2}$ bounded on a half-line are constant};
+
+\node[wide,fill=closedcolor!12,draw=closedcolor!80] (t1) at (0,-2.05) {\textbf{General obstruction for lognormal scale mixtures (Theorem~\ref{thm:general}):}\\
+$J_q(x)=x^{-q}\EE[Z^{q-1}\mathbf{1}_{\{Z>0\}}f_U(\log(Z/x))]$ is real-analytic on $(0,\infty)$, $C^\infty$ at $0^+$,\\
+with $J_q^{(m)}(0^+)=\EE[e^{(m+q)U}]\eta^{(m)}(0)$ $\implies$ no algebraic ODE under~(A) or~(B)};
+
+\node[branch] (b1) at (-4.45,-4.55) {\textbf{Scale mixtures}\\ $L=e^{-U}Z$ \ ($q=1$, (A)/(B))\\ Normal--lognormal, Cauchy,\\ Student-$t$, logistic, Beta\\ \emph{Corollary~\ref{cor:mixture}}};
+\node[branch] (b2) at (0,-4.55) {\textbf{Multi-asset options}\\ $X_0-\varepsilon Fe^U-K$ \ ($q=2$, (B))\\ $(m+1)$-asset baskets,\\ spreads, stop-loss\\ \emph{Theorem~\ref{thm:multi}}};
+\node[branch] (b3) at (4.45,-4.55) {\textbf{Correlated 2-asset}\\ $\det\boldsymbol{\Sigma}>0$ \ ($q=1,2$, (B))\\ Spread in $K,F_2$; $e^{Y_1}-e^{Y_2}$;\\ basket in $F_1,F_2$\\ \emph{Theorems~\ref{thm:strike}(i), \ref{thm:forward}(i)--(ii)}};
+
+\draw[ar] (t0)--(t1);
+\draw[ar] (t1.south -| b1.north)--(b1.north);
+\draw[ar] (t1.south)--(b2.north);
+\draw[ar] (t1.south -| b3.north)--(b3.north);
+\node[box,text width=6.1cm,fill=black!4] at (-3.35,-6.8) {\textbf{Separate degenerate analysis}\\
+$\det\boldsymbol\Sigma=0$: piecewise differential algebraicity\\ Section~\ref{sec:degenerate}};
+\node[box,text width=6.1cm,dashed,draw=red!50!black,fill=red!4] at (3.35,-6.8) {\textbf{Open single-variable sections}\\
+For example basket strike, volatility and correlation\\ Remark~\ref{rem:open}};
+\end{tikzpicture}
+\caption{Logical architecture of the paper. Maillet's theorem and the real-variable half-line bootstrap yield the general lognormal scale-mixture obstruction (Theorem~\ref{thm:general}), which specializes to smooth scale mixtures (left), multi-asset portfolios with an independent lognormal leg (center), and correlated two-asset spread and basket options (right).}
+\label{fig:scheme}
+\end{figure}
+
+Section~\ref{sec:da} establishes the closure properties of $\DA(I)$ (including $\Phi_d$) and gives a self-contained proof of Maillet's theorem. Section~\ref{sec:master} proves Lemma~\ref{lem:halfline}, Theorem~\ref{thm:general}, and Corollary~\ref{cor:mixture}. Section~\ref{sec:multi} proves Lemma~\ref{lem:portfolio} and Theorem~\ref{thm:multi}. Section~\ref{sec:twoasset} proves Lemma~\ref{lem:exp-binom}, Theorem~\ref{thm:strike}(i), and Theorem~\ref{thm:forward}(i)--(ii). Section~\ref{sec:degenerate} classifies all degenerate two-asset cases ($\det\boldsymbol{\Sigma}=0$) and completes Theorems~\ref{thm:strike}(ii) and~\ref{thm:forward}(iii). All proofs use only real-variable analysis and require no prior familiarity with differential algebra: Appendix~\ref{app:algebra} recalls all algebraic definitions used in Section~\ref{sec:da}, and Appendix~\ref{app:real} recalls the basic properties of real-analytic functions (including a self-contained proof of the identity theorem). Table~\ref{tab:notation} collects the notation used across sections.
+
+\begin{table}[!htb]
+\centering
+\footnotesize
+\renewcommand{\arraystretch}{1.2}
+\begin{tabular}{@{}>{\raggedright\arraybackslash}p{3.6cm} >{\raggedright\arraybackslash}p{11.6cm}@{}}
+\toprule
+$\PP$, $\EE$ & probability, expectation \\
+$\Phi$, $\phi$, $\Phi_d$ & standard normal distribution function, density, and $d$-dimensional normal distribution function \\
+$U$, $f_U$ & Gaussian variable $\mathcal{N}(\mu_U,\sigma_U^2)$ ($\sigma_U>0$) and its density \\
+$Z$, $\eta$ & random variable independent of $U$ and its local analytic density kernel near $0$ \\
+$J_q$ & weighted lognormal scale-mixture integral~\eqref{eq:Jq-def} \\
+$S_1(T)$, $S_2(T)$ & terminal asset prices~\eqref{eq:assets}; $Y_j\defeq\log S_j(T)$ \\
+$F_1,F_2>0$ & forward prices of the two assets \\
+$v_1,v_2\ge0$, $\rho\in[-1,1]$ & total volatilities $v_j\defeq\sigma_j\sqrt{T}$ and correlation of $(Z_1,Z_2)$ \\
+$\boldsymbol{\Sigma}$ & covariance matrix~\eqref{eq:sigma} of $(Y_1,Y_2)$, with $\det\boldsymbol{\Sigma}=v_1^2v_2^2(1-\rho^2)$ \\
+$K\in\R$ & strike of the option \\
+$V$, $B$ & undiscounted two-asset spread~\eqref{eq:spread-def} and basket~\eqref{eq:basket-def} option prices \\
+$f_X$ & probability density of a real random variable $X$ \\
+$\DA(I)$ & real-analytic differentially algebraic functions on an open interval $I$ (Definition~\ref{def:da}) \\
+$\R(x)\langle u\rangle$, $\R[[x]]$ & differential field generated by $u$; ring of formal power series in $x$ \\
+$\defeq$ & equal by definition \\
+\bottomrule
+\end{tabular}
+\caption{Main notation used throughout the paper.}
+\label{tab:notation}
+\end{table}
+
+\section{Differentially algebraic functions and Maillet's theorem}\label{sec:da}
+
+The definitions from differential algebra used in this section (integral domains, fields, derivations, transcendence degree, formal power series, and order of vanishing) are recalled with examples in Appendix~\ref{app:algebra}; see also Ritt~\cite{Ritt1950} and Kolchin~\cite{Kolchin1973}. The basic facts on real-analytic functions used in Sections~\ref{sec:master}--\ref{sec:twoasset} are recalled in Appendix~\ref{app:real}.
+
+\subsection{Closure properties and multivariate normal integrals}\label{subsec:closure}
+
+Let $I\subset\R$ be a nonempty open interval. The real-valued real-analytic functions on $I$ form an integral domain, whose field of fractions $\mathcal{M}(I)$ is a differential field containing $\R(x)$ (Appendix~\ref{app:fields}--\ref{app:diff-fields}).
+
+\begin{lemma}[Characterization by transcendence degree]\label{lem:trdeg}
+Let $\KK\subset\mathcal{M}(I)$ be a differential subfield containing $\R(x)$, and let $u\in\mathcal{M}(I)$. Then $u$ satisfies a nonzero algebraic differential equation $A(u,u',\dots,u^{(m)})=0$ with $A\in\KK[y_0,\dots,y_m]\setminus\{0\}$ if and only if $\trdeg_{\KK}\KK\langle u\rangle<\infty$.
+\end{lemma}
+\begin{proof}
+Suppose first that $A(u,u',\dots,u^{(m)})=0$ for a nonzero polynomial $A\in\KK[y_0,\dots,y_m]$. Choose $A$ of minimal order $m\ge0$, and among those of order $m$, of minimal degree in $y_m$. Set $\gamma_A\defeq\frac{\partial A}{\partial y_m}(u,\dots,u^{(m)})\in\KK(u,\dots,u^{(m)})$. Since $\frac{\partial A}{\partial y_m}$ is a nonzero polynomial of strictly smaller degree in $y_m$ (as $\operatorname{char}\KK=0$), minimality implies $\gamma_A\ne0$. Differentiating $A(u,\dots,u^{(m)})=0$ yields
+\[
+\gamma_A\cdot u^{(m+1)}+A_1(u,\dots,u^{(m)})=0
+\]
+for a polynomial $A_1\in\KK[y_0,\dots,y_m]$ obtained by differentiating the coefficients of $A$ and applying the chain rule to $y_0,\dots,y_{m-1}$. Dividing by $\gamma_A$ gives $u^{(m+1)}\in\KK(u,\dots,u^{(m)})$. Differentiating repeatedly shows by induction that $u^{(m+k)}\in\KK(u,\dots,u^{(m)})$ for every $k\ge1$. Thus $\KK\langle u\rangle=\KK(u,\dots,u^{(m)})$, which has transcendence degree at most $m$ over $\KK$.
+
+Conversely, if $\trdeg_{\KK}\KK\langle u\rangle=k<\infty$, then the $k+1$ elements $u,u',\dots,u^{(k)}$ are algebraically dependent over $\KK$, so they satisfy a nonzero polynomial equation over $\KK$.
+\end{proof}
+
+Applying Lemma~\ref{lem:trdeg} with $\KK=\R(x)$ shows that a real-analytic function $u:I\to\R$ belongs to $\DA(I)$ if and only if $\trdeg_{\R(x)}\R(x)\langle u\rangle<\infty$.
+
+\begin{proposition}[Closure properties of $\DA(I)$]\label{prop:closure}
+Let $I\subset\R$ be a nonempty open interval.
+\begin{enumerate}
+\item[\textup{(i)}] \textup{(Field operations and calculus.)} If $u_1,u_2\in\DA(I)$, then $u_1+u_2$, $u_1u_2$, $u_1'$, and any antiderivative of $u_1$ belong to $\DA(I)$; if $u_2$ has no zero on $I$, then $u_1/u_2\in\DA(I)$.
+\item[\textup{(ii)}] \textup{(Algebraic and differential equations.)} Let $u_1,\dots,u_\ell\in\DA(I)$ and set $\KK\defeq\R(x)\langle u_1,\dots,u_\ell\rangle$. If a real-analytic function $u:I\to\R$ satisfies $A(u,u',\dots,u^{(k)})=0$ for a nonzero polynomial $A\in\KK[y_0,\dots,y_k]$, then $u\in\DA(I)$. In particular, $\DA(I)$ is closed under roots, algebraic equations, linear ordinary differential equations of any order, and first-order algebraic differential equations with coefficients in $\DA(I)$.
+\item[\textup{(iii)}] \textup{(Composition.)} If $u_1\in\DA(I)$ and $u_2\in\DA(I')$ on an open interval $I'\supset u_1(I)$, then $u_2\circ u_1\in\DA(I)$.
+\item[\textup{(iv)}] \textup{(Inverse functions.)} If $u\in\DA(I)$ satisfies $u'(x)\ne0$ for all $x\in I$, then its inverse $u^{-1}$ belongs to $\DA(u(I))$.
+\end{enumerate}
+\end{proposition}
+\begin{proof}
+(i) By additivity of transcendence degree, $\LL\defeq\R(x)\langle u_1,u_2\rangle$ satisfies $\trdeg_{\R(x)}\LL\le\trdeg_{\R(x)}\R(x)\langle u_1\rangle+\trdeg_{\R(x)}\R(x)\langle u_2\rangle<\infty$. Every element of $\LL$—in particular $u_1+u_2$, $u_1u_2$, $u_1/u_2$, and $u_1'$—generates a differential subfield of $\LL$, hence has finite transcendence degree over $\R(x)$. If $\tilde{u}_1'=u_1$, then $\R(x)\langle\tilde{u}_1\rangle=\R(x)\langle u_1\rangle(\tilde{u}_1)$ has transcendence degree at most $\trdeg_{\R(x)}\R(x)\langle u_1\rangle+1<\infty$.
+
+(ii) By induction from~(i), $\trdeg_{\R(x)}\KK<\infty$. Since $u$ satisfies a nonzero algebraic differential equation over $\KK$, Lemma~\ref{lem:trdeg} gives $\trdeg_{\KK}\KK\langle u\rangle<\infty$, whence $\trdeg_{\R(x)}\KK\langle u\rangle=\trdeg_{\R(x)}\KK+\trdeg_{\KK}\KK\langle u\rangle<\infty$. Thus $u\in\DA(I)$.
+
+(iii) If $u_1$ is constant, then $u_2\circ u_1$ is constant and trivially belongs to $\DA(I)$. Assume now that $u_1$ is nonconstant. Choose a minimal-order, minimal-degree polynomial $A\in\R[t,y_0,\dots,y_m]$ vanishing on $(t,u_2(t),\dots,u_2^{(m)}(t))$ for $t\in I'$, with separant $\gamma_A(t)\defeq\frac{\partial A}{\partial y_m}(t,u_2(t),\dots,u_2^{(m)}(t))\not\equiv0$. As in the proof of Lemma~\ref{lem:trdeg}, $u_2^{(m+1)}=\Psi(t,u_2,\dots,u_2^{(m)})$ for a rational function $\Psi$ whose denominator is $\gamma_A$. Since $u_1$ is nonconstant and real-analytic on $I$, $u_1(I)$ contains a nonempty open subinterval of $I'$, so $\gamma_A\circ u_1\not\equiv0$ on $I$. Set $\KK\defeq\R(x)\langle u_1\rangle$ and $\LL\defeq\KK(u_2\circ u_1,u_2'\circ u_1,\dots,u_2^{(m)}\circ u_1)\subset\mathcal{M}(I)$. By the chain rule, $(u_2^{(j)}\circ u_1)'=(u_2^{(j+1)}\circ u_1)\,u_1'\in\LL$ for $0\le j\le m-1$, and $(u_2^{(m)}\circ u_1)'=\Psi(u_1,u_2\circ u_1,\dots,u_2^{(m)}\circ u_1)\,u_1'\in\LL$. Hence $\LL$ is a differential field containing $u_2\circ u_1$, with $\trdeg_{\R(x)}\LL\le\trdeg_{\R(x)}\KK+m+1<\infty$. By Lemma~\ref{lem:trdeg}, $u_2\circ u_1\in\DA(I)$.
+
+(iv) Let $I_0\defeq u(I)$ and $h\defeq u^{-1}:I_0\to I$. Then $h$ is real-analytic and $h'(t)=1/u'(h(t))\ne0$ on $I_0$. Differentiating $u(h(t))=t$ repeatedly gives $u'(h(t))=1/h'(t)$, $u''(h(t))=-h''(t)/h'(t)^3$, and by induction $u^{(k)}(h(t))=\Psi_k(h'(t),\dots,h^{(k)}(t))$ for every $k\ge1$, where $\Psi_k$ is a rational function whose denominator is a power of $h'$. By symmetry (swapping $u$ and $h$), the rational map
+\[
+(z_0,t,z_1,\dots,z_m)\longmapsto\big(z_0,t,\Psi_1(z_1),\dots,\Psi_m(z_1,\dots,z_m)\big)
+\]
+is its own birational inverse on $\{z_1\ne0\}$. Let $A\in\R[x,y_0,\dots,y_m]$ be a nonzero polynomial such that $A(x,u(x),\dots,u^{(m)}(x))=0$ on $I$. Substituting $x=z_0$, $y_0=t$, and $y_k=\Psi_k(z_1,\dots,z_k)$ yields a nonzero rational function of $(z_0,t,z_1,\dots,z_m)$ (because the transformation is invertible) which vanishes when $(z_0,z_1,\dots,z_m)=(h(t),h'(t),\dots,h^{(m)}(t))$. Clearing the denominator power of $z_1$ gives a nonzero polynomial equation $\tilde{A}(t,h(t),h'(t),\dots,h^{(m)}(t))=0$ on $I_0$.
+\end{proof}
+
+For $d\ge1$, a vector $\mathbf{u}=(u_1,\dots,u_d)\in\R^d$, and a positive-definite $d\times d$ correlation matrix $\mathbf{R}=(\rho_{ij})_{1\le i,j\le d}$ (symmetric with $\rho_{ii}=1$), let $\Phi_d(\mathbf{u};\mathbf{R})\defeq\PP(N_1\le u_1,\dots,N_d\le u_d)$, where $\mathbf{N}=(N_1,\dots,N_d)\sim\mathcal{N}(\mathbf{0},\mathbf{R})$.
+
+\begin{proposition}[Multivariate normal distribution functions]\label{prop:mvnorm}
+Let $d\ge1$ and let $I\subset\R$ be a nonempty open interval. Suppose that $u_1,\dots,u_d\in\DA(I)$ and that $\mathbf{R}(x)=(\rho_{ij}(x))_{1\le i,j\le d}$ is a positive-definite correlation matrix for every $x\in I$, with each entry $\rho_{ij}\in\DA(I)$. Then the function $x\mapsto\Phi_d(u_1(x),\dots,u_d(x);\mathbf{R}(x))$ belongs to $\DA(I)$.
+\end{proposition}
+\begin{proof}
+We proceed by induction on $d$. For $d=1$, $\mathbf{R}(x)=(1)$ and $\frac{\dd}{\dd x}\Phi(u_1(x))=u_1'(x)\phi(u_1(x))$. Since $x\mapsto\phi(u_1(x))$ satisfies $\frac{\dd}{\dd x}\phi(u_1(x))=-u_1(x)u_1'(x)\phi(u_1(x))$, it belongs to $\DA(I)$ by Proposition~\ref{prop:closure}(ii). Hence $\frac{\dd}{\dd x}\Phi(u_1(x))\in\DA(I)$, and Proposition~\ref{prop:closure}(i) gives $\Phi\circ u_1\in\DA(I)$.
+
+Let now $d\ge2$ and assume the result for dimensions $1,\dots,d-1$. Since $\mathbf{R}(x)$ is positive definite and real-analytic on $I$, the function $x\mapsto\Phi_d(\mathbf{u}(x);\mathbf{R}(x))$ is real-analytic on $I$. By the chain rule,
+\begin{equation}\label{eq:chain-mvnorm}
+\frac{\dd}{\dd x}\Phi_d(\mathbf{u}(x);\mathbf{R}(x))
+=\sum_{k=1}^d u_k'(x)\,\frac{\partial\Phi_d}{\partial u_k}(\mathbf{u}(x);\mathbf{R}(x))
++\sum_{1\le i<j\le d}\rho_{ij}'(x)\,\frac{\partial\Phi_d}{\partial\rho_{ij}}(\mathbf{u}(x);\mathbf{R}(x)).
+\end{equation}
+We examine both partial derivatives.
+\begin{itemize}
+\item For each $k\in\{1,\dots,d\}$, conditioning on $N_k=u_k$ gives
+\[
+\frac{\partial\Phi_d}{\partial u_k}(\mathbf{u};\mathbf{R})=\phi(u_k)\,\Phi_{d-1}\big(\tilde{\mathbf{u}}^{(k)};\tilde{\mathbf{R}}^{(k)}\big),
+\]
+where $\tilde{u}_\ell^{(k)}\defeq(u_\ell-\rho_{\ell k}u_k)/\sqrt{1-\rho_{\ell k}^2}$ and $\tilde{\rho}_{\ell m}^{(k)}\defeq(\rho_{\ell m}-\rho_{\ell k}\rho_{mk})/\sqrt{(1-\rho_{\ell k}^2)(1-\rho_{mk}^2)}$ for $\ell,m\ne k$. Because $\mathbf{R}(x)$ is positive definite on $I$, every denominator is strictly positive on $I$, and $\tilde{\mathbf{R}}^{(k)}(x)$ is positive definite on $I$. By Proposition~\ref{prop:closure}(i)--(ii), the entries of $\tilde{\mathbf{u}}^{(k)}(x)$ and $\tilde{\mathbf{R}}^{(k)}(x)$ lie in $\DA(I)$, so the induction hypothesis gives $\frac{\partial\Phi_d}{\partial u_k}(\mathbf{u}(x);\mathbf{R}(x))\in\DA(I)$.
+\item For each pair $1\le i<j\le d$, Plackett's identity~\cite{Plackett1954} (integrating the Gaussian heat equation $\frac{\partial\phi_d}{\partial\rho_{ij}}=\frac{\partial^2\phi_d}{\partial z_i\partial z_j}$ over $(-\infty,u_1]\times\dots\times(-\infty,u_d]$) yields
+\[
+\frac{\partial\Phi_d}{\partial\rho_{ij}}(\mathbf{u};\mathbf{R})
+=\phi_2(u_i,u_j;\rho_{ij})\,\Phi_{d-2}\big(\tilde{\mathbf{u}}^{(i,j)};\tilde{\mathbf{R}}^{(i,j)}\big),
+\]
+with the convention $\Phi_0\equiv1$ when $d=2$, where $\phi_2(u_i,u_j;\rho_{ij})\defeq\frac{1}{2\pi\sqrt{1-\rho_{ij}^2}}\exp\!\big(-\frac{u_i^2-2\rho_{ij}u_iu_j+u_j^2}{2(1-\rho_{ij}^2)}\big)$ is the bivariate normal density of $(N_i,N_j)$. When $d\ge3$, the conditional covariance matrix of the remaining $d-2$ coordinates given $(N_i,N_j)=(u_i,u_j)$ is the Schur complement of the $2\times2$ block $\begin{pmatrix}1 & \rho_{ij}\\ \rho_{ij} & 1\end{pmatrix}$ in $\mathbf{R}$, which is positive definite and rational in the entries of $\mathbf{R}$ with denominator $1-\rho_{ij}^2>0$; standardizing gives $\tilde{\mathbf{u}}^{(i,j)}(x)$ and $\tilde{\mathbf{R}}^{(i,j)}(x)$ with entries in $\DA(I)$. Moreover $\phi_2(u_i(x),u_j(x);\rho_{ij}(x))\in\DA(I)$ because its logarithmic derivative is in $\DA(I)$. By the induction hypothesis (or directly for $d=2$), $\frac{\partial\Phi_d}{\partial\rho_{ij}}(\mathbf{u}(x);\mathbf{R}(x))\in\DA(I)$.
+\end{itemize}
+Thus every term on the right side of~\eqref{eq:chain-mvnorm} belongs to $\DA(I)$. By Proposition~\ref{prop:closure}(i), the antiderivative $x\mapsto\Phi_d(\mathbf{u}(x);\mathbf{R}(x))$ belongs to $\DA(I)$.
+\end{proof}
+
+\subsection{Maillet's theorem}\label{subsec:maillet}
+
+A formal power series $\hat{y}(x)=\sum_{n=0}^\infty a_n x^n\in\R[[x]]$ has \emph{Gevrey order} at most $s\ge0$ if there exist constants $M\ge1$ and $\Lambda\ge1$ such that $|a_n|\le M\Lambda^n(n!)^s$ for all $n\ge0$. Maillet~\cite{Maillet1903} proved that every formal power series solution of an algebraic differential equation has finite Gevrey order; Malgrange~\cite{Malgrange1989} later gave a short proof determining the sharp Gevrey order from the Newton polygon of the linearized operator. Since our application only needs \emph{some} finite Gevrey order, the proof becomes completely elementary.
+
+\begin{theorem}[Maillet~\cite{Maillet1903}; cf.\ Malgrange~\cite{Malgrange1989}]\label{thm:maillet}
+Let $\hat{y}(x)=\sum_{n=0}^\infty a_nx^n\in\R[[x]]$ satisfy a nonzero algebraic differential equation
+\[
+A(x,\hat{y},\hat{y}',\dots,\hat{y}^{(m_0)})=0,
+\]
+where $A\in\R[x,y_0,y_1,\dots,y_{m_0}]$ is a nonzero polynomial. Then there exist constants $M\ge1$ and $\Lambda\ge1$ such that
+\begin{equation}\label{eq:gevrey}
+|a_n|\le M\Lambda^n(n!)^{m_0+1}\qquad\text{for all }n\ge0.
+\end{equation}
+\end{theorem}
+
+\begin{proof}
+Among all nonzero polynomials vanishing at $(x,\hat{y},\hat{y}',\dots,\hat{y}^{(m_0)})$, choose $A$ of minimal order $m_0\ge0$, and among those of order $m_0$, of minimal degree in $y_{m_0}$. Let $D\ge1$ be the total degree of $A$ in $(y_0,\dots,y_{m_0})$.
+
+For each $j\in\{0,\dots,m_0\}$, set $\gamma_j(x)\defeq\frac{\partial A}{\partial y_j}(x,\hat{y},\dots,\hat{y}^{(m_0)})\in\R[[x]]$. By minimality of $A$, we have $\gamma_{m_0}\not\equiv0$, so the set $\cS\defeq\{j\in\{0,\dots,m_0\}:\gamma_j\not\equiv0\}$ is nonempty. For each $j\in\cS$, let $\nu_j\defeq\ord_0(\gamma_j)<\infty$ be the order of vanishing of $\gamma_j$ at $x=0$, and let $s_j\ne0$ be the coefficient of $x^{\nu_j}$ in $\gamma_j(x)$. Put
+\[
+p\defeq\min_{j\in\cS}(\nu_j-j)\in\Z,\qquad \cS_0\defeq\{j\in\cS:\nu_j-j=p\},
+\]
+and define the polynomial
+\[
+\theta(n)\defeq\sum_{j\in\cS_0}s_j\,n^{\underline{j}},
+\]
+where $n^{\underline{j}}\defeq n(n-1)\cdots(n-j+1)$ (with $n^{\underline{0}}\defeq1$). Since $\cS_0\ne\emptyset$, letting $j_*\defeq\max\cS_0$, the coefficient of $n^{j_*}$ in $\theta(n)$ is $s_{j_*}\ne0$, so $\theta$ is not the zero polynomial. Therefore there exist $N_0\ge1$ and $c_0>0$ such that $|\theta(n)|\ge c_0$ for all $n>N_0$.
+
+Set $\nu_{\max}\defeq\max_{j\in\cS}\nu_j$, and fix an integer $N$ such that
+\begin{equation}\label{eq:N-choice}
+N>N_0,\qquad N>\nu_{\max}+m_0,\qquad N>|p|+2m_0+2.
+\end{equation}
+Split $\hat{y}$ into its polynomial truncation of degree $N$ and its tail:
+\[
+\hat{y}(x)=y_0(x)+w(x),\qquad y_0(x)\defeq\sum_{n=0}^N a_nx^n,\qquad w(x)\defeq\sum_{n=N+1}^\infty a_nx^n.
+\]
+Write $\mathbf{y}_0\defeq(y_0,y_0',\dots,y_0^{(m_0)})$ and $\mathbf{w}\defeq(w,w',\dots,w^{(m_0)})$. Since $A$ is a polynomial of degree $D$ in $(y_0,\dots,y_{m_0})$, Taylor's formula around $\mathbf{y}_0$ gives the exact identity in $\R[[x]]$:
+\begin{equation}\label{eq:taylor-ade}
+0=A(x,\mathbf{y}_0)+\sum_{j=0}^{m_0} c_j(x)\,w^{(j)}+\sum_{2\le|\boldsymbol{\beta}|\le D}A_{\boldsymbol{\beta}}(x)\,\mathbf{w}^{\boldsymbol{\beta}},
+\end{equation}
+where $c_j(x)\defeq\frac{\partial A}{\partial y_j}(x,\mathbf{y}_0)\in\R[x]$ and $A_{\boldsymbol{\beta}}(x)\defeq\frac{1}{\boldsymbol{\beta}!}\partial_{\mathbf{y}}^{\boldsymbol{\beta}}A(x,\mathbf{y}_0)\in\R[x]$ (with multi-indices $\boldsymbol{\beta}=(\beta_0,\dots,\beta_{m_0})$ and $|\boldsymbol{\beta}|\defeq\beta_0+\dots+\beta_{m_0}$). Once $N$ is fixed, all the polynomials $A(x,\mathbf{y}_0)$, $c_j(x)$, and $A_{\boldsymbol{\beta}}(x)$ are fixed.
+
+Since $\hat{y}^{(l)}-y_0^{(l)}=w^{(l)}=O(x^{N+1-m_0})$ for every $0\le l\le m_0$, we have $\gamma_j(x)-c_j(x)=O(x^{N+1-m_0})$ for every $0\le j\le m_0$. By~\eqref{eq:N-choice}, $N+1-m_0>\nu_{\max}+1$. Consequently:
+\begin{itemize}
+\item if $j\in\cS$, then $c_j(x)$ has the same valuation $\nu_j$ and leading coefficient $s_j$ as $\gamma_j(x)$;
+\item if $j\notin\cS$, then $\gamma_j\equiv0$, so $\ord_0(c_j)\ge N+1-m_0$, and hence every monomial $x^i$ in $c_j(x)$ satisfies $i-j\ge N+1-2m_0>|p|+3\ge p+1$.
+\end{itemize}
+Splitting off the leading term $s_j x^{\nu_j}w^{(j)}$ for each $j\in\cS_0$ writes the linear part of~\eqref{eq:taylor-ade} as
+\[
+\sum_{j=0}^{m_0} c_j(x)\,w^{(j)}=\sum_{n=N+1}^\infty \theta(n)\,a_n\,x^{n+p}+\cR(w),
+\]
+where $\cR(w)$ is a finite sum of monomials $c_{j,i}\,x^i w^{(j)}$ ($0\le j\le m_0$, $i\ge0$) all satisfying $i-j\ge p+1$.
+
+Put $N_1\defeq\max\big(N,\,\deg_x A(x,\mathbf{y}_0)-p\big)$ (with $\deg_x 0\defeq-\infty$), so that for every $n>N_1$ we have $n+p>\deg_x A(x,\mathbf{y}_0)$ and $n+p>N+p>0$. Extracting $[x^{n+p}]$ in~\eqref{eq:taylor-ade} yields, for every $n>N_1$,
+\begin{equation}\label{eq:recurrence}
+\theta(n)\,a_n=-[x^{n+p}]\cR(w)-\sum_{2\le|\boldsymbol{\beta}|\le D}[x^{n+p}]\big(A_{\boldsymbol{\beta}}(x)\,\mathbf{w}^{\boldsymbol{\beta}}\big).
+\end{equation}
+
+Set $s\defeq m_0+1$. We prove by induction on $n$ that there exists $\Lambda\ge1$ such that
+\begin{equation}\label{eq:ind-hyp}
+|a_n|\le\Lambda^{n-N}(n!)^s\qquad\text{for all }n\ge N+1.
+\end{equation}
+Let $n>N_1$, and suppose that~\eqref{eq:ind-hyp} holds for all $k\in\{N+1,\dots,n-1\}$.
+
+\emph{Linear remainder.} For a monomial $c_{j,i}x^iw^{(j)}$ in $\cR(w)$, we have $i-j\ge p+1$, so $[x^{n+p}](x^iw^{(j)})=k^{\underline{j}}a_k$ with $k\defeq n+p-i+j\le n-1$ (and $0$ if $k\le N$). If $k\ge N+1$, then by the induction hypothesis and $s=m_0+1$,
+\[
+|k^{\underline{j}}a_k|\le n^{m_0}\Lambda^{k-N}(k!)^s\le n^{m_0}\Lambda^{n-N-1}\big((n-1)!\big)^s=\frac{n^{m_0}}{\Lambda\,n^s}\,\Lambda^{n-N}(n!)^s\le\frac{1}{\Lambda}\,\Lambda^{n-N}(n!)^s.
+\]
+Summing over the finitely many terms in $\cR(w)$ gives $\big|[x^{n+p}]\cR(w)\big|\le\frac{M_1}{\Lambda}\,\Lambda^{n-N}(n!)^s$, where $M_1\defeq\sum|c_{j,i}|$ does not depend on $n$ or $\Lambda$.
+
+\emph{Nonlinear terms.} Fix a multi-index $\boldsymbol{\beta}$ with $\ell\defeq|\boldsymbol{\beta}|\in\{2,\dots,D\}$ and a monomial $A_{\boldsymbol{\beta},i}x^i$ of $A_{\boldsymbol{\beta}}(x)$. Writing $\mathbf{w}^{\boldsymbol{\beta}}=w^{(j_1)}\cdots w^{(j_\ell)}$ with $0\le j_\iota\le m_0$, we have
+\[
+[x^{n+p}]\big(x^i\mathbf{w}^{\boldsymbol{\beta}}\big)=\sum_{\substack{k_1,\dots,k_\ell\ge N+1\\k_1+\dots+k_\ell=n+\Delta}}\prod_{\iota=1}^\ell\big(k_\iota^{\underline{j_\iota}}\,a_{k_\iota}\big),
+\qquad\Delta\defeq p-i+\sum_{\iota=1}^\ell j_\iota\le p+m_0\ell.
+\]
+Define $\kappa\defeq(\ell-1)(N+1)-\Delta$. Using~\eqref{eq:N-choice}, $N+1-m_0>|p|+m_0+3$, and $\ell\ge2$, we have
+\begin{align*}
+\kappa&\ge(\ell-1)(N+1-m_0)-p-m_0\ge(\ell-1)(|p|+m_0+3)-|p|-m_0\\
+&=(\ell-2)(|p|+m_0)+3\ell-3\ge\ell+1,
+\end{align*}
+and $(\ell-1)N-\Delta\ge(\ell-1)(N-m_0)-p-m_0\ge2$. If the sum over $(k_1,\dots,k_\ell)$ is empty, its contribution is $0$. Otherwise, $n-\kappa=n+\Delta-(\ell-1)(N+1)\ge N+1\ge1$, and every $k_{\iota_0}$ satisfies
+\[
+k_{\iota_0}=n+\Delta-\sum_{\iota\ne\iota_0}k_\iota\le n-\kappa\le n-3<n,
+\]
+so the induction hypothesis applies to every $a_{k_\iota}$. Moreover:
+\begin{itemize}
+\item $\prod_{\iota=1}^\ell\Lambda^{k_\iota-N}=\Lambda^{n-N}\Lambda^{-((\ell-1)N-\Delta)}\le\Lambda^{-1}\Lambda^{n-N}$;
+\item $\prod_{\iota=1}^\ell k_\iota^{\underline{j_\iota}}\le n^{m_0\ell}$, and there are at most $n^{\ell-1}$ tuples $(k_1,\dots,k_\ell)$ in the sum;
+\item replacing a pair $(k_\iota,k_{\iota'})$ with $k_\iota\ge k_{\iota'}>N+1$ by $(k_\iota+1,k_{\iota'}-1)$ multiplies $k_\iota!k_{\iota'}!$ by $(k_\iota+1)/k_{\iota'}>1$, whence $\prod_{\iota=1}^\ell k_\iota!\le((N+1)!)^{\ell-1}(n-\kappa)!$.
+\end{itemize}
+Since $n-\kappa\ge1$, every $j\in\{0,\dots,\kappa-1\}$ satisfies $(n-j)/n\ge1-(\kappa-1)/(\kappa+1)=2/(\kappa+1)\ge1/(\kappa+1)$, so $(n-\kappa)!/n!\le((\kappa+1)/n)^\kappa$. With $s=m_0+1$ and $\kappa\ge\ell+1$, we have $m_0\ell+(\ell-1)-s\kappa=(m_0+1)(\ell-\kappa)-1<0$, whence
+\[
+\Big|[x^{n+p}]\big(A_{\boldsymbol{\beta},i}x^i\mathbf{w}^{\boldsymbol{\beta}}\big)\Big|
+\le|A_{\boldsymbol{\beta},i}|\,\big((N+1)!\big)^{s(\ell-1)}(\kappa+1)^{s\kappa}\,\frac{1}{\Lambda}\,\Lambda^{n-N}(n!)^s.
+\]
+Summing over the finitely many pairs $(\boldsymbol{\beta},i)$ yields a constant $M_2$ independent of $n$ and $\Lambda$ bounding the nonlinear sum in~\eqref{eq:recurrence} by $\frac{M_2}{\Lambda}\Lambda^{n-N}(n!)^s$.
+
+\emph{Conclusion.} Choose $\Lambda\ge1$ so large that~\eqref{eq:ind-hyp} holds for $n\in\{N+1,\dots,N_1\}$ and $(M_1+M_2)/\Lambda\le c_0$. Since $|\theta(n)|\ge c_0$ for all $n>N_1>N_0$, equation~\eqref{eq:recurrence} gives $|a_n|\le\Lambda^{n-N}(n!)^s$, completing the induction. Setting $M\defeq\max\big(1,\max_{0\le n\le N}|a_n|/(\Lambda^n(n!)^s)\big)$ gives~\eqref{eq:gevrey}.
+\end{proof}
+
+\begin{corollary}[Gevrey bound and super-Gevrey obstruction at $0^+$]\label{cor:obstruction}
+Let $u:(0,\infty)\to\R$ be real-analytic on $(0,\infty)$ and extend to a $C^\infty$ function on $[0,\infty)$.
+\begin{enumerate}
+\item[\textup{(i)}] If $u\in\DA(I)$ on some nonempty open interval $I\subset(0,\infty)$, then there exist constants $M,\Lambda\ge1$ and an integer $m_0\ge0$ such that
+\begin{equation}\label{eq:cor-gevrey}
+\Big|\frac{u^{(m)}(0^+)}{m!}\Big|\le M\Lambda^m(m!)^{m_0+1}\qquad\text{for all }m\ge0.
+\end{equation}
+\item[\textup{(ii)}] In particular, if there exist a constant $c>0$ and an increasing sequence of integers $m_k\to\infty$ such that
+\begin{equation}\label{eq:supergevrey}
+\Big|\frac{u^{(m_k)}(0^+)}{m_k!}\Big|\ge\exp(c\,m_k^2)\qquad\text{for all }k\ge1,
+\end{equation}
+then $u$ is not differentially algebraic on any nonempty open interval $I\subset(0,\infty)$.
+\end{enumerate}
+\end{corollary}
+\begin{proof}
+(i) Let $A\in\R[x,y_0,\dots,y_{m_0}]\setminus\{0\}$ satisfy $A(x,u(x),\dots,u^{(m_0)}(x))=0$ on $I$. By real-analyticity and the identity theorem (Proposition~\ref{prop:real-identity}), the equation holds on all of $(0,\infty)$. Passing to right derivatives at $0^+$ shows that the formal Taylor series $\hat{u}(x)\defeq\sum_{m=0}^\infty\frac{u^{(m)}(0^+)}{m!}x^m$ satisfies $A(x,\hat{u},\dots,\hat{u}^{(m_0)})=0$ in $\R[[x]]$ (Appendix~\ref{app:formal}). Theorem~\ref{thm:maillet} then gives~\eqref{eq:cor-gevrey}.
+
+(ii) Bound~\eqref{eq:cor-gevrey} implies $|u^{(m)}(0^+)/m!|\le\exp((m_0+1)m\log m+O(m))$ for all $m\ge1$, contradicting~\eqref{eq:supergevrey} for large $k$.
+\end{proof}
+
+\section{Proof of the general obstruction for lognormal scale mixtures}\label{sec:master}
+
+We first prove an elementary real-variable lemma for power series whose coefficients decay quadratically exponentially; it is what allows Condition~(B) in Theorem~\ref{thm:general} to handle smooth densities on a half-line without any complex analysis.
+
+\begin{lemma}[Power series with quadratic-exponential decay bounded on a half-line]\label{lem:halfline}
+Let $h(t)\defeq\sum_{m=0}^\infty c_mt^m$ \textup{(}$c_m\in\R$\textup{)} be a power series such that $|c_m|\le M_1 e^{-\beta m^2}$ for all $m\ge0$, with constants $M_1>0$ and $\beta>0$. Then the series converges on all of $\R$ and defines a real-analytic function $h:\R\to\R$. If $h$ is bounded on $[0,\infty)$ \textup{(}or on $(-\infty,0]$\textup{)}, then $h$ is constant.
+\end{lemma}
+\begin{proof}
+Replacing $t$ with $-t$ if necessary, assume $|h(t)|\le M_0$ for all $t\ge0$. Since $|c_m|^{1/m}\le M_1^{1/m}e^{-\beta m}\to0$, the series converges on all of $\R$ (Appendix~\ref{app:real}), defines a real-analytic function on $\R$, and can be differentiated term by term: for every $m\ge1$ and $t\in\R$,
+\[
+h^{(m)}(t)=m!\sum_{k=0}^\infty\binom{m+k}{k}c_{m+k}\,t^k.
+\]
+
+For any step $\Delta>0$, define the forward difference $(\Delta_\Delta f)(t)\defeq f(t+\Delta)-f(t)$ and inductively $\Delta_\Delta^m f\defeq\Delta_\Delta(\Delta_\Delta^{m-1}f)$ ($m\ge1$). A direct induction on $m\ge1$ gives, for every $C^m$ function $f:\R\to\R$ and every $t\in\R$,
+\[
+(\Delta_\Delta^m f)(t)=\sum_{j=0}^m(-1)^{m-j}\binom{m}{j}f(t+j\Delta)
+=\int_{[0,\Delta]^m}f^{(m)}(t+s_1+\dots+s_m)\dd s_1\cdots\dd s_m
+\]
+(for $m=1$, $f(t+\Delta)-f(t)=\int_0^\Delta f'(t+s_1)\dd s_1$; applying $\Delta_\Delta$ to the $m$-fold integral introduces the additional integral over $s_{m+1}\in[0,\Delta]$). Setting $f=h$ and $t=0$, the first expression satisfies $|(\Delta_\Delta^m h)(0)|\le M_0\sum_{j=0}^m\binom{m}{j}=2^mM_0$ because $j\Delta\ge0$. In the second expression, uniform convergence of the series for $h^{(m)}$ on $[0,m\Delta]$ justifies integrating term by term; dividing by $m!\,\Delta^m$ yields
+\[
+\frac{(\Delta_\Delta^m h)(0)}{m!\,\Delta^m}
+=c_m+\sum_{k=1}^\infty\binom{m+k}{k}c_{m+k}\cdot\frac{1}{\Delta^m}\int_{[0,\Delta]^m}(s_1+\dots+s_m)^k\dd s_1\cdots\dd s_m.
+\]
+Since $0\le s_1+\dots+s_m\le m\Delta$ on $[0,\Delta]^m$, each normalized integral lies in $[0,(m\Delta)^k]$, so the triangle inequality gives
+\begin{equation}\label{eq:fd-bound}
+|c_m|\le\frac{2^mM_0}{m!\,\Delta^m}+\sum_{k=1}^\infty\binom{m+k}{k}(m\Delta)^k|c_{m+k}|\qquad(m\ge1,\ \Delta>0).
+\end{equation}
+
+We now show that any bound of the form $|c_m|\le M e^{-\tilde{\beta}m^2}$ ($\forall m\ge0$, with $M>0$ and $\tilde{\beta}>0$) self-improves. Fix such $M$ and $\tilde{\beta}$, and in~\eqref{eq:fd-bound} choose $\Delta\defeq\frac{1}{m}e^{\frac{3}{2}\tilde{\beta}m}$ for each $m\ge1$. Since $m!>(m/e)^m$ (as $e^m>m^m/m!$), we have $m!\,\Delta^m>e^{-m}e^{\frac{3}{2}\tilde{\beta}m^2}$, whence
+\[
+|c_m|\le a_m+(\mathcal{T}|c|)_m\qquad(m\ge1),
+\]
+where $a_m\defeq M_0(2e)^me^{-\frac{3}{2}\tilde{\beta}m^2}$ and $(\mathcal{T}v)_m\defeq\sum_{k=1}^\infty\binom{m+k}{k}e^{\frac{3}{2}\tilde{\beta}mk}v_{m+k}$ for any nonnegative sequence $v=(v_m)_{m\ge1}$. Put $u_m^{(0)}\defeq Me^{-\tilde{\beta}m^2}$. Using the elementary bound $\binom{m+k}{k}=\prod_{j=1}^k(1+m/j)\le(m+1)^k$ together with $k^2\ge k$ ($k\ge1$), we obtain for every $m\ge1$
+\begin{align*}
+(\mathcal{T}a)_m
+&=a_m\sum_{k=1}^\infty\binom{m+k}{k}(2e)^ke^{-\frac{3}{2}\tilde{\beta}mk-\frac{3}{2}\tilde{\beta}k^2}
+\le a_m\sum_{k=1}^\infty\vartheta_{\tilde{\beta}}(m)^k,\\
+(\mathcal{T}u^{(0)})_m
+&=u_m^{(0)}\sum_{k=1}^\infty\binom{m+k}{k}e^{-\frac{1}{2}\tilde{\beta}mk-\tilde{\beta}k^2}
+\le u_m^{(0)}\sum_{k=1}^\infty\vartheta_{\tilde{\beta}}(m)^k,
+\end{align*}
+where $\vartheta_{\tilde{\beta}}(m)\defeq 2e(m+1)e^{-\frac{1}{2}\tilde{\beta}m-\tilde{\beta}}$. Since $\lim_{m\to\infty}\vartheta_{\tilde{\beta}}(m)=0$, there exists an integer $N_0(\tilde{\beta})\ge1$ such that $\vartheta_{\tilde{\beta}}(m)\le\frac{1}{3}$ for all $m\ge N_0(\tilde{\beta})$. Moreover, whenever $\tilde{\beta}\ge3$, the ratio $\vartheta_{\tilde{\beta}}(m+1)/\vartheta_{\tilde{\beta}}(m)=\frac{m+2}{m+1}e^{-\frac{1}{2}\tilde{\beta}}\le\frac{3}{2}e^{-3/2}<1$ shows that $\vartheta_{\tilde{\beta}}$ is decreasing on $m\ge1$, with $\vartheta_{\tilde{\beta}}(1)\le 4e\cdot e^{-9/2}<\frac{1}{3}$, so we may take $N_0(\tilde{\beta})=1$.
+
+For all $m\ge N_0(\tilde{\beta})$, we have $\sum_{k=1}^\infty\vartheta_{\tilde{\beta}}(m)^k\le\frac{1}{2}$, hence $(\mathcal{T}a)_m\le\frac{1}{2}a_m$ and $(\mathcal{T}u^{(0)})_m\le\frac{1}{2}u_m^{(0)}$. Because $\mathcal{T}$ has nonnegative coefficients and $(\mathcal{T}v)_m$ depends only on indices $>m$, induction on $r\ge1$ yields for all $m\ge N_0(\tilde{\beta})$
+\[
+|c_m|\le\sum_{j=0}^{r-1}(\mathcal{T}^ja)_m+(\mathcal{T}^ru^{(0)})_m
+\le\Big(\sum_{j=0}^{r-1}2^{-j}\Big)a_m+2^{-r}u_m^{(0)}
+\le 2a_m+2^{-r}u_m^{(0)}.
+\]
+Letting $r\to\infty$ gives
+\begin{equation}\label{eq:bootstrap-step}
+|c_m|\le 2M_0(2e)^me^{-\frac{3}{2}\tilde{\beta}m^2}\qquad\text{for all }m\ge N_0(\tilde{\beta}).
+\end{equation}
+Since $(2e)^me^{-\frac{1}{4}\tilde{\beta}m^2}$ is bounded on $m\ge1$ and only finitely many indices satisfy $0\le m<N_0(\tilde{\beta})$, there exists a constant $M'>0$ such that $|c_m|\le M'e^{-\frac{5}{4}\tilde{\beta}m^2}$ for all $m\ge0$.
+
+Starting from $\tilde{\beta}=\beta$ and iterating this improvement $p$ times yields, for every $p\ge1$, a constant $M_{(p)}>0$ such that $|c_m|\le M_{(p)}e^{-\beta_pm^2}$ for all $m\ge0$, where $\beta_p\defeq(\frac{5}{4})^p\beta$. For every $p$ large enough that $\beta_p\ge3$, we have $N_0(\beta_p)=1$, so~\eqref{eq:bootstrap-step} yields
+\[
+|c_m|\le 2M_0(2e)^me^{-\frac{3}{2}\beta_pm^2}\qquad\text{for all }m\ge1.
+\]
+Holding $m\ge1$ fixed and letting $p\to\infty$ gives $c_m=0$. Hence $h(t)\equiv c_0$ is constant.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:general}]
+\emph{Step 1: real-analyticity on $(0,\infty)$.} For $y\in\R$, set
+\[
+g(y)\defeq e^{qy}J_q(e^y)=\EE\big[Z^{q-1}\mathbf{1}_{\{Z>0\}}\,f_U(\log Z-y)\big].
+\]
+Fix any $y_0\in\R$. For every $h\in\R$ and every $t>0$, setting $s\defeq\log t-y_0-\mu_U$, we expand the Gaussian density around $y_0$:
+\begin{align*}
+f_U(\log t-y_0-h)
+&=\frac{1}{\sqrt{2\pi}\sigma_U}\exp\!\Big(-\frac{(s-h)^2}{2\sigma_U^2}\Big)
+=f_U(s+\mu_U)\exp\!\Big(\frac{hs}{\sigma_U^2}\Big)\exp\!\Big(-\frac{h^2}{2\sigma_U^2}\Big)\\
+&=f_U(s+\mu_U)\sum_{k=0}^\infty\sum_{\ell=0}^\infty\frac{s^k(-1)^\ell}{k!\,\ell!\,2^\ell\sigma_U^{2k+2\ell}}\,h^{k+2\ell}.
+\end{align*}
+Replacing each term by its absolute value gives, for every $t>0$ and $h\in\R$,
+\begin{align*}
+f_U(s+\mu_U)\sum_{k=0}^\infty\sum_{\ell=0}^\infty\frac{|s|^k|h|^k}{k!\,\sigma_U^{2k}}\frac{h^{2\ell}}{\ell!\,(2\sigma_U^2)^\ell}
+&=\frac{1}{\sqrt{2\pi}\sigma_U}\exp\!\Big(-\frac{s^2}{2\sigma_U^2}+\frac{|h||s|}{\sigma_U^2}+\frac{h^2}{2\sigma_U^2}\Big)\\
+&\le\frac{1}{\sqrt{2\pi}\sigma_U}\exp\!\Big(\frac{h^2}{\sigma_U^2}\Big),
+\end{align*}
+since $-\frac{s^2}{2\sigma_U^2}+\frac{|h||s|}{\sigma_U^2}=-\frac{(|s|-|h|)^2}{2\sigma_U^2}+\frac{h^2}{2\sigma_U^2}\le\frac{h^2}{2\sigma_U^2}$. Because $\EE[Z^{q-1}\mathbf{1}_{\{Z>0\}}]<\infty$, Fubini's theorem allows us to interchange expectation and summation (grouping terms with $k+2\ell=n$) and obtain a power series converging for all $h\in\R$:
+\[
+g(y_0+h)=\sum_{n=0}^\infty \tilde{\gamma}_n(y_0)\,h^n\qquad(h\in\R),
+\]
+where $\tilde{\gamma}_n(y_0)\defeq\sum_{0\le\ell\le n/2}\frac{(-1)^\ell}{(n-2\ell)!\,\ell!\,2^\ell\sigma_U^{2n-2\ell}}\EE[Z^{q-1}\mathbf{1}_{\{Z>0\}}(\log Z-y_0-\mu_U)^{n-2\ell}f_U(\log Z-y_0)]$. Thus $g$ is real-analytic on $\R$, and $J_q(x)=x^{-q}g(\log x)$ is real-analytic on $(0,\infty)$ (Appendix~\ref{app:real}).
+
+\emph{Step 2: smooth cutoff and derivatives at $0^+$.} Choose a smooth cutoff $\chi\in C_c^\infty(-a,a)$ with $0\le\chi\le1$ and $\chi(t)=1$ for $|t|\le a/2$. Splitting $1=\chi(Z)+(1-\chi(Z))$ in~\eqref{eq:Jq-def} gives $J_q(x)=J_{q,1}(x)+J_{q,2}(x)$ for $x>0$.
+
+For the local piece $J_{q,1}$, set $\tilde{\eta}(t)\defeq\chi(t)f_Z(t)$ for $t\in(-a,a)$ and $\tilde{\eta}(t)\defeq0$ outside $(-a,a)$. Then $\tilde{\eta}\in C_c^\infty(\R)$ agrees with $f_Z$ on $(-a/2,a/2)$, so $\tilde{\eta}^{(m)}(0)=f_Z^{(m)}(0)=\eta^{(m)}(0)$ for every $m\ge0$. Changing variable $t=xe^u$ ($u\in\R$, $t^{q-1}\dd t=x^qe^{qu}\dd u$) yields, for every $x>0$,
+\[
+J_{q,1}(x)=\frac{1}{x^q}\int_0^\infty t^{q-1}f_U\!\Big(\log\frac{t}{x}\Big)\tilde{\eta}(t)\dd t
+=\int_{-\infty}^\infty e^{qu}\,\tilde{\eta}(xe^u)\,f_U(u)\dd u
+=\EE\big[e^{qU}\,\tilde{\eta}(xe^U)\big].
+\]
+Since every derivative $\tilde{\eta}^{(m)}$ is bounded on $\R$ and $\EE[e^{(m+q)U}]<\infty$, dominated convergence shows that $J_{q,1}$ extends to a $C^\infty$ function on $\R$ with
+\[
+J_{q,1}^{(m)}(x)=\EE\big[e^{(m+q)U}\,\tilde{\eta}^{(m)}(xe^U)\big]\xrightarrow{x\to0^+}\EE\big[e^{(m+q)U}\big]\,\eta^{(m)}(0)\qquad(m\ge0).
+\]
+
+For the remote piece $J_{q,2}$, since $1-\chi(t)=0$ for $|t|\le a/2$,
+\[
+J_{q,2}(x)=\EE\Big[\big(1-\chi(Z)\big)\,Z^{q-1}\mathbf{1}_{\{Z\ge a/2\}}\,x^{-q}f_U(\log Z-\log x)\Big]\qquad(x>0).
+\]
+By induction on $m\ge0$, there is a polynomial $\pi_m$ of degree $m$ (depending only on $q,\mu_U,\sigma_U,m$) such that for all $x>0$ and $t>0$,
+\[
+\frac{\partial^m}{\partial x^m}\Big[x^{-q}f_U(\log t-\log x)\Big]=x^{-q-m}\,\pi_m(\log t-\log x)\,f_U(\log t-\log x).
+\]
+Since $s\mapsto|\pi_m(s+\mu_U)|e^{-s^2/(4\sigma_U^2)}$ is bounded on $\R$ by a constant $M_m$, we have for all $t>0$ and $x>0$
+\[
+\Big|\frac{\partial^m}{\partial x^m}\Big[x^{-q}f_U(\log t-\log x)\Big]\Big|
+\le\frac{M_m}{\sqrt{2\pi}\sigma_U}\,x^{-q-m}\,\exp\!\Big(-\frac{(\log t-\log x-\mu_U)^2}{4\sigma_U^2}\Big).
+\]
+On any compact interval $[x_1,x_2]\subset(0,\infty)$, the right side is bounded uniformly in $t>0$; since $\EE[Z^{q-1}\mathbf{1}_{\{Z\ge a/2\}}]<\infty$, dominated convergence justifies differentiating $J_{q,2}$ under the expectation to all orders on $(0,\infty)$. Moreover, for every $t\ge a/2$ and every $x\in(0,\frac{a}{2}e^{-\mu_U})$, we have $\log t-\log x-\mu_U\ge\log\frac{a}{2x}-\mu_U>0$, so
+\[
+\big|J_{q,2}^{(m)}(x)\big|\le M_m'\,x^{-q-m}\,\exp\!\Big(-\frac{(\log\frac{a}{2x}-\mu_U)^2}{4\sigma_U^2}\Big)\xrightarrow{x\to0^+}0
+\]
+for every $m\ge0$. By induction on $m$ and the mean value theorem, setting $J_{q,2}(0)\defeq0$ extends $J_{q,2}$ to a $C^\infty$ function on $[0,\infty)$ with $J_{q,2}^{(m)}(0^+)=0$ for all $m\ge0$. Adding $J_{q,1}$ and $J_{q,2}$ proves~(i).
+
+\emph{Step 3: proof of~(ii).} Suppose for contradiction that some antiderivative $u$ of $J_q$ (satisfying $u^{(k)}=J_q$ for an integer $k\ge0$) belongs to $\DA(I)$ on a nonempty open interval $I\subset(0,\infty)$. By Proposition~\ref{prop:closure}(i), $J_q=u^{(k)}\in\DA(I)$. By Step~1 and Step~2, $J_q$ is real-analytic on $(0,\infty)$ and $C^\infty$ on $[0,\infty)$, so Corollary~\ref{cor:obstruction}(i) yields constants $M,\Lambda\ge1$ and an integer $m_0\ge0$ such that $|J_q^{(m)}(0^+)/m!|\le M\Lambda^m(m!)^{m_0+1}$ for all $m\ge0$. By~\eqref{eq:Jq-derivs},
+\[
+\Big|\frac{\eta^{(m)}(0)}{m!}\Big|
+\le M\Lambda^m(m!)^{m_0+1}\exp\!\Big(-(m+q)\mu_U-\frac{1}{2}(m+q)^2\sigma_U^2\Big)
+\le M_*\exp\!\Big(-\frac{1}{4}\sigma_U^2m^2\Big)
+\]
+for all $m\ge0$ and a suitable constant $M_*>0$. Put $h(t)\defeq\sum_{m=0}^\infty\frac{\eta^{(m)}(0)}{m!}t^m$. By Lemma~\ref{lem:halfline} (with $\beta\defeq\frac{1}{4}\sigma_U^2>0$), this power series converges on all of $\R$ (its radius of convergence is $\infty$) and defines a real-analytic function on $\R$ agreeing with $\eta$ on a neighborhood of $0$:
+\begin{itemize}
+\item if~(A) holds, this is an immediate contradiction;
+\item if~(B) holds, say $\eta$ extends to a nonzero real-analytic function on $(-\varepsilon,\infty)$ that is bounded and integrable on $[0,\infty)$ (the case $(-\infty,\varepsilon)$ is identical), then by the identity theorem (Proposition~\ref{prop:real-identity}) we have $h(t)=\eta(t)$ for all $t\in(-\varepsilon,\infty)$. Thus $h$ is bounded on $[0,\infty)$, so Lemma~\ref{lem:halfline} implies that $h$ is constant, and integrability on $[0,\infty)$ forces $h\equiv0$, contradicting $\eta\not\equiv0$.
+\end{itemize}
+This contradiction completes the proof.
+\end{proof}
+
+\begin{proof}[Proof of Corollary~\ref{cor:mixture}]
+First note that neither $f_Z|_{(0,a)}$ nor $f_Z|_{(-a,0)}$ can vanish identically: otherwise $f_Z\in C^\infty(-a,a)$ would force $\eta^{(m)}(0)=f_Z^{(m)}(0)=0$ for all $m\ge0$, whence $\eta\equiv0$ near $0$, contradicting both~(A) and~(B). Therefore $\PP(Z>0)>0$ and $\PP(Z<0)>0$. Also $\PP(L=0)=\PP(Z=0)=0$ because $Z$ has a density near $0$.
+
+For every $K>0$, $\PP(L>K)=\EE[\mathbf{1}_{\{Z>0\}}\PP(U<\log(Z/K)\mid Z)]$. Differentiating under the expectation (justified on $[x_1,x_2]\subset(0,\infty)$ because $\frac{1}{K}f_U(\log(Z/K))\le(x_1\sqrt{2\pi}\sigma_U)^{-1}$) shows that $L$ has density $f_L(K)=J_1(K)>0$ on $(0,\infty)$ (strict positivity holds because $\PP(Z>0)>0$ and $f_U>0$ everywhere). Applying the same argument to $-L=e^{-U}(-Z)$—noting that $-Z$ has density $t\mapsto f_Z(-t)$ on $(-a,a)$ matching $t\mapsto\eta(-t)$ to all orders at $0$, which still satisfies~(A) or~(B)—shows that $L$ has density $f_L(K)=f_{-L}(-K)>0$ on $(-\infty,0)$. By Theorem~\ref{thm:general}(i) applied to both $Z$ and $-Z$, $f_L$ is real-analytic on $\R\setminus\{0\}$ and satisfies for every $m\ge0$
+\[
+f_L^{(m)}(0^-)=\lim_{K\to0^-}(-1)^m f_{-L}^{(m)}(-K)=(-1)^m\EE[e^{(m+1)U}](-1)^m\eta^{(m)}(0)=f_L^{(m)}(0^+),
+\]
+so $f_L\in C^\infty(\R)$.
+
+(i) Let $I\subset\R$ be any nonempty open interval, and pick a nonempty open subinterval $I_1\subset I\setminus\{0\}$. Assume first $I_1\subset(0,\infty)$. On $I_1$, $f_L=J_1$, $G'(K)=f_L(K)$ where $G(K)\defeq\PP(L\le K)$, and (when $\EE[\max(L,0)]<\infty$) the function $K\mapsto\EE[\max(L-K,0)]=\int_K^\infty(t-K)f_L(t)\dd t$ has derivatives $-\PP(L>K)$ and $f_L(K)$ (justified by dominated convergence since $L$ is continuous). Thus $f_L$, $G$, and $K\mapsto\EE[\max(L-K,0)]$ are antiderivatives of $J_1$ of orders $0$, $1$, and $2$ on $I_1$, so Theorem~\ref{thm:general}(ii) rules out any algebraic differential equation on $I_1$, hence on $I$. If $I_1\subset(-\infty,0)$, then $K\mapsto f_L(K)=f_{-L}(-K)$, $G(K)=1-\PP(-L\le-K)$, and $K\mapsto\EE[\max(L-K,0)]$ (whose second derivative on $(-\infty,0)$ is still $f_L(K)$ whenever $\EE[\max(L,0)]<\infty$, since $\max(L-K,0)\le\max(L,0)+|K|$) cannot belong to $\DA(I_1)$: otherwise differentiating twice and composing with $x\mapsto-x$ (Proposition~\ref{prop:closure}(i) and~(iii)) would place $f_{-L}\in\DA(-I_1)$ with $-I_1\subset(0,\infty)$, contradicting Theorem~\ref{thm:general}(ii) for $-Z$.
+
+(ii) Since $f_L>0$ on $\R\setminus\{0\}$, $G:\R\to(0,1)$ is strictly increasing and real-analytic on $\R\setminus\{0\}$ with $G'=f_L>0$. Given any nonempty open interval $I_0\subset(0,1)$, choose a nonempty open subinterval $I_1\subset I_0\setminus\{G(0)\}$. Then $G^{-1}$ is real-analytic on $I_1$ with $(G^{-1})'>0$; if $G^{-1}$ satisfied an algebraic differential equation on $I_0$, then $G^{-1}\in\DA(I_1)$, so Proposition~\ref{prop:closure}(iv) would give $G\in\DA(G^{-1}(I_1))$, contradicting~(i).
+
+Finally, if $Z$ has a bounded real-analytic probability density on $\R$, then Condition~(B) holds on $[0,\infty)$ (since $\eta=f_Z$ cannot vanish identically on $\R$); if $Z$ has a real-analytic density near $0$ whose Taylor series at $0$ has a finite radius of convergence, Condition~(A) holds directly.
+\end{proof}
+
+\begin{proof}[Proof of Corollary~\ref{cor:beta}]
+On $(a,b)$ the density is a positive constant times $(z-a)^{r-1}(b-z)^{s-1}$. A nonintegral shape parameter gives a nonremovable singularity at its endpoint, so the Taylor series at $0$ has finite radius and Theorem~\ref{thm:general}(A) applies. If both parameters are integers, write the density on $(a,b)$ as $\sum_{j=0}^d c_j z^j$. For $x>0$, the density after mixing is
+\[
+f_L(x)=\sum_{j=0}^d c_j x^j
+ \exp\!\Big((j+1)\mu_U+\tfrac12(j+1)^2\sigma_U^2\Big)
+ \Phi\!\Big(\frac{\log(b/x)-\mu_U-(j+1)\sigma_U^2}{\sigma_U}\Big).
+\]
+This follows by conditioning on $U$ and integrating $e^{(j+1)U}$ over $U<\log(b/x)$. For the distribution function and call, it suffices to compute, for $\ell=0,1$,
+\[
+\EE[L^\ell\mathbf1_{\{L>x\}}]
+=\sum_{j=0}^d \frac{c_j}{j+\ell+1}\,
+\EE\!\left[\big(b^{j+\ell+1}e^{-\ell U}
+        -x^{j+\ell+1}e^{(j+1)U}\big)\mathbf1_{\{U<\log(b/x)\}}\right].
+\]
+Both truncated Gaussian moments are of the same form as in the density calculation. On $x<0$ one applies the formulas to $-Z$ and uses put--call parity. The density is strictly positive on both half-axes, so closure under local inversion gives the quantile statement.
+\end{proof}
+
+\section{Multi-asset portfolios and independent lognormal perturbations}\label{sec:multi}
+
+To apply Theorem~\ref{thm:general} (with $q=2$ and Condition~(B)) to multi-asset Black--Scholes options, we first prove that any nondegenerate linear combination of correlated lognormal variables has a bounded real-analytic density on $(0,\infty)$.
+
+\begin{lemma}[Density of a nondegenerate lognormal portfolio]\label{lem:portfolio}
+Let $m\ge1$, let $\mathbf{Y}=(Y_1,\dots,Y_m)\sim\mathcal{N}(\boldsymbol{\mu}_0,\boldsymbol{\Sigma}_0)$ with $\boldsymbol{\Sigma}_0$ positive definite, and let $w_1,\dots,w_m\in\R\setminus\{0\}$ with at least one $w_j>0$. Set $X_0\defeq\sum_{j=1}^m w_j e^{Y_j}$. Then $X_0$ admits a density $f_{X_0}$ on $\R$ such that:
+\begin{enumerate}
+\item[\textup{(i)}] $f_{X_0}$ is globally bounded on $\R$;
+\item[\textup{(ii)}] $f_{X_0}(x)>0$ for all $x>0$;
+\item[\textup{(iii)}] $f_{X_0}$ is real-analytic on $(0,\infty)$.
+\end{enumerate}
+\end{lemma}
+\begin{proof}
+Permuting indices if needed, assume $w_1>0$. If $m=1$, then for $x>0$
+\[
+f_{X_0}(x)=\frac{1}{x\sqrt{2\pi}\,v_{0,1}}\exp\!\Big(-\frac{(\log(x/w_1)-\mu_{0,1})^2}{2v_{0,1}^2}\Big)
+\]
+(where $v_{0,1}^2\defeq(\boldsymbol{\Sigma}_0)_{11}>0$) and $f_{X_0}(x)=0$ for $x\le0$; properties~(i)--(iii) are immediate (with $\sup_{x>0}f_{X_0}(x)\le\frac{1}{w_1\sqrt{2\pi}\,v_{0,1}}\exp(-\mu_{0,1}+\frac{1}{2}v_{0,1}^2)$).
+
+Assume now $m\ge2$, and set $\mathbf{Y}'\defeq(Y_2,\dots,Y_m)\in\R^{m-1}$.
+
+\emph{Proof of~(i) and~(ii).} Because $\boldsymbol{\Sigma}_0$ is positive definite, the conditional distribution of $Y_1$ given $\mathbf{Y}'=\mathbf{u}$ is $\mathcal{N}(m_1(\mathbf{u}),\tilde{v}_1^2)$, where $\tilde{v}_1>0$ is constant and $m_1(\mathbf{u})$ is an affine function of $\mathbf{u}$. Conditioning on $\mathbf{Y}'$ gives, for every $x\in\R$,
+\[
+f_{X_0}(x)=\EE\Big[f_{w_1e^{Y_1}\mid\mathbf{Y}'}\Big(x-\sum_{j=2}^m w_je^{Y_j}\Big)\Big],
+\]
+where the conditional lognormal density vanishes for nonpositive arguments and satisfies, for every $y>0$,
+\[
+f_{w_1e^{Y_1}\mid\mathbf{Y}'=\mathbf{u}}(y)\le\frac{1}{w_1\sqrt{2\pi}\tilde{v}_1}\exp\!\Big(-m_1(\mathbf{u})+\frac{1}{2}\tilde{v}_1^2\Big).
+\]
+Since $m_1(\mathbf{Y}')$ is Gaussian, $\EE[e^{-m_1(\mathbf{Y}')}]<\infty$, proving~(i). For any $x>0$, the open set $\{\mathbf{u}\in\R^{m-1}:\sum_{j=2}^m w_je^{u_j}<x\}$ is nonempty (choose every $u_j$ sufficiently negative), and on this set the conditional density is strictly positive, proving~(ii).
+
+\emph{Proof of~(iii).} Let $g_0(\mathbf{y})\defeq(2\pi)^{-m/2}(\det\boldsymbol{\Sigma}_0)^{-1/2}\exp(-\frac{1}{2}\cQ_0(\mathbf{y}-\boldsymbol{\mu}_0))$ be the density of $\mathbf{Y}$, where $\cQ_0(\mathbf{v})\defeq\mathbf{v}^\top\boldsymbol{\Sigma}_0^{-1}\mathbf{v}\ge\lambda_{\min}\|\mathbf{v}\|^2$ with $\lambda_{\min}>0$ the smallest eigenvalue of $\boldsymbol{\Sigma}_0^{-1}$. For $x>0$, changing variables $Y_j=\log x+u_j$ ($2\le j\le m$) and $w_1e^{Y_1}=x\big(1-\sum_{j=2}^m w_je^{u_j}\big)$ on the fixed open set
+\[
+\mathcal{U}\defeq\Big\{\mathbf{u}=(u_2,\dots,u_m)\in\R^{m-1}:\sum_{j=2}^m w_je^{u_j}<1\Big\}
+\]
+gives, setting $y\defeq\log x\in\R$,
+\begin{equation}\label{eq:fX0-scaling}
+g_1(y)\defeq e^y f_{X_0}(e^y)=\int_{\mathcal{U}}\frac{1}{1-\sum_{j=2}^m w_je^{u_j}}\,g_0\big(\mathbf{v}(\mathbf{u})+y\mathbf{1}\big)\dd\mathbf{u},
+\end{equation}
+where $\mathbf{1}\defeq(1,\dots,1)^\top\in\R^m$ and $\mathbf{v}(\mathbf{u})\defeq\big(v_1(\mathbf{u}),u_2,\dots,u_m\big)^\top$ with $v_1(\mathbf{u})\defeq\log\frac{1-\sum_{j=2}^m w_je^{u_j}}{w_1}$.
+
+Fix any $y_0\in\R$, and set $\mathbf{a}(\mathbf{u})\defeq\mathbf{v}(\mathbf{u})-\boldsymbol{\mu}_0+y_0\mathbf{1}$, $c_0\defeq\mathbf{1}^\top\boldsymbol{\Sigma}_0^{-1}\mathbf{1}>0$, and $b(\mathbf{u})\defeq\mathbf{1}^\top\boldsymbol{\Sigma}_0^{-1}\mathbf{a}(\mathbf{u})$. For every $h\in\R$, since $\cQ_0(\mathbf{a}+h\mathbf{1})=\cQ_0(\mathbf{a})+2hb(\mathbf{u})+c_0h^2$,
+\[
+\exp\!\Big(-\frac{1}{2}\cQ_0\big(\mathbf{a}(\mathbf{u})+h\mathbf{1}\big)\Big)
+=\exp\!\Big(-\frac{1}{2}\cQ_0(\mathbf{a}(\mathbf{u}))\Big)\sum_{k=0}^\infty\sum_{\ell=0}^\infty\frac{(-b(\mathbf{u}))^k(-\frac{1}{2}c_0)^\ell}{k!\,\ell!}\,h^{k+2\ell}.
+\]
+By the Cauchy--Schwarz inequality for the positive-definite inner product $(\mathbf{v},\mathbf{z})\mapsto\mathbf{v}^\top\boldsymbol{\Sigma}_0^{-1}\mathbf{z}$, we have $|b(\mathbf{u})|\le\sqrt{c_0\,\cQ_0(\mathbf{a}(\mathbf{u}))}$, whence $|h|\,|b(\mathbf{u})|\le\frac{1}{4}\cQ_0(\mathbf{a}(\mathbf{u}))+c_0h^2$. Replacing each term of the double series by its absolute value therefore yields at most
+\[
+\exp\!\Big(-\frac{1}{2}\cQ_0(\mathbf{a})+|h|\,|b(\mathbf{u})|+\frac{1}{2}c_0h^2\Big)
+\le\exp\!\Big(-\frac{1}{4}\cQ_0(\mathbf{a})+\frac{3}{2}c_0h^2\Big)
+\le\exp\!\Big(-\frac{1}{4}\lambda_{\min}\|\mathbf{a}\|^2+\frac{3}{2}c_0h^2\Big).
+\]
+Using $\|\mathbf{a}(\mathbf{u})\|^2\ge\frac{1}{2}\|\mathbf{v}(\mathbf{u})\|^2-\|\boldsymbol{\mu}_0-y_0\mathbf{1}\|^2$ together with $1-\sum_{j=2}^m w_je^{u_j}=w_1e^{v_1(\mathbf{u})}$, we have
+\[
+\frac{1}{1-\sum_{j=2}^m w_je^{u_j}}\exp\!\Big(-\frac{1}{8}\lambda_{\min}v_1(\mathbf{u})^2\Big)
+=\frac{1}{w_1}\exp\!\Big(-v_1(\mathbf{u})-\frac{1}{8}\lambda_{\min}v_1(\mathbf{u})^2\Big)
+\le\frac{1}{w_1}e^{2/\lambda_{\min}}.
+\]
+Thus the sum of absolute values of the expanded integrand in~\eqref{eq:fX0-scaling} is bounded by a constant (depending only on $y_0$ and $h$) times $\exp(-\frac{1}{8}\lambda_{\min}(u_2^2+\dots+u_m^2))\in L^1(\R^{m-1})$. By Fubini's theorem, $g_1(y_0+h)$ equals a power series in $h$ converging for all $h\in\R$. Hence $g_1$ is real-analytic on $\R$, and $f_{X_0}(x)=x^{-1}g_1(\log x)$ is real-analytic on $(0,\infty)$.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:common-factor}]
+First suppose $w_n<0$ and define $W_j\defeq Y_j-Y_n$ for $1\le j<n$. The covariance hypothesis gives $\operatorname{Cov}(W_j,Y_n)=0$. Joint normality gives independence, and the invertible change from $(Y_1,\dots,Y_n)$ to $(W_1,\dots,W_{n-1},Y_n)$ gives a positive definite covariance matrix for the relative log prices. We have
+\[
+\sum_{j=1}^n w_j e^{Y_j}=e^{Y_n}Z,\qquad
+Z\defeq \sum_{j<n}w_j e^{W_j}+w_n .
+\]
+There is a positive $w_j$ with $j<n$. Lemma~\ref{lem:portfolio} gives a bounded, positive, real-analytic density of $\sum_{j<n}w_j e^{W_j}$ on $(0,\infty)$. Hence the density of $Z$ is bounded, positive and real-analytic on $(w_n,\infty)$, and condition~\textup{(B)} of Theorem~\ref{thm:general} holds. The call expectation is finite because the lognormal variables have finite first moments. Apply Corollary~\ref{cor:mixture} with $U=-Y_n$. For $w_n>0$ apply the result to the negative of the portfolio. Reflection and put--call parity transfer all four conclusions.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:multi}]
+(i) Put $Z\defeq\varepsilon(X_0-K)$, so that $Z$ is independent of $U$ with $\EE[|Z|]<\infty$, and $X_0-\varepsilon Fe^U-K=\varepsilon(Z-Fe^U)$. Conditioning on $Z=t$ gives $V_\varepsilon(F)=\EE[\varphi_\varepsilon(F,Z)]$, where
+\[
+\varphi_{+1}(F,t)\defeq\EE[\max(t-Fe^U,0)],\qquad
+\varphi_{-1}(F,t)\defeq\EE[\max(Fe^U-t,0)].
+\]
+We compute $\partial_F\varphi_\varepsilon(F,t)$ and $\partial_F^2\varphi_\varepsilon(F,t)$ for fixed $t\in\R$ and $F>0$:
+\begin{itemize}
+\item If $\varepsilon=+1$: for $t\le0$, $\varphi_{+1}(F,t)=0$; for $t>0$, $\varphi_{+1}(F,t)=\int_{-\infty}^{\log(t/F)}(t-Fe^u)f_U(u)\dd u$, so $\partial_F\varphi_{+1}(F,t)=-\int_{-\infty}^{\log(t/F)}e^uf_U(u)\dd u$ (the boundary term vanishes) and $\partial_F^2\varphi_{+1}(F,t)=\frac{t}{F^2}f_U(\log(t/F))$.
+\item If $\varepsilon=-1$: for $t\le0$, $Fe^U-t>0$ almost surely, so $\varphi_{-1}(F,t)=F\EE[e^U]-t$, whose second derivative in $F$ is $0$; for $t>0$, $\varphi_{-1}(F,t)=\int_{\log(t/F)}^\infty(Fe^u-t)f_U(u)\dd u$, so $\partial_F\varphi_{-1}(F,t)=\int_{\log(t/F)}^\infty e^uf_U(u)\dd u$ and $\partial_F^2\varphi_{-1}(F,t)=\frac{t}{F^2}f_U(\log(t/F))$.
+\end{itemize}
+In both cases $|\partial_F\varphi_\varepsilon(F,t)|\le\EE[e^U]<\infty$, and on any compact interval $[x_1,x_2]\subset(0,\infty)$ we have $|\partial_F^2\varphi_\varepsilon(F,t)|\le|t|/(x_1^2\sqrt{2\pi}\sigma_U)$. Since $\EE[|Z|]<\infty$, dominated convergence justifies differentiating twice under the expectation and gives
+\[
+V_\varepsilon''(F)=\frac{1}{F^2}\,\EE\Big[Z\mathbf{1}_{\{Z>0\}}\,f_U\!\Big(\log\frac{Z}{F}\Big)\Big]=J_2(F)\qquad(F>0).
+\]
+Now $Z=\varepsilon(X_0-K)$ has density $\eta(t)=f_{X_0}(K+\varepsilon t)$. If $f_{X_0}$ is bounded, real-analytic, and not identically zero on $(K-a,\infty)$, then $\eta$ is bounded, integrable (as a probability density), real-analytic, and not identically zero on $(-a,\infty)$ when $\varepsilon=+1$, and on $(-\infty,a)$ when $\varepsilon=-1$. Similarly, if $f_{X_0}$ is bounded, real-analytic, and not identically zero on $(-\infty,K+a)$, then $\eta$ has the same properties on $(-\infty,a)$ when $\varepsilon=+1$ and on $(-a,\infty)$ when $\varepsilon=-1$. In every case Condition~(B) of Theorem~\ref{thm:general} holds with $q=2$, so Theorem~\ref{thm:general}(ii) implies that $V_\varepsilon$ (a second antiderivative of $J_2$) satisfies no algebraic differential equation on any nonempty open interval of $(0,\infty)$.
+
+(ii) By Lemma~\ref{lem:portfolio}, $X_0=\sum_{j=1}^m w_je^{Y_j}$ has a globally bounded density $f_{X_0}$ which is strictly positive and real-analytic on $(0,\infty)$, and clearly $\EE[|X_0|]<\infty$. For any fixed $K>0$, taking $a\defeq K/2>0$ gives $(K-a,\infty)=(K/2,\infty)\subset(0,\infty)$, so part~(i) applies directly for both $\varepsilon=+1$ and $\varepsilon=-1$.
+\end{proof}
+
+\section{Correlated two-asset spread and basket options}\label{sec:twoasset}
+
+Throughout this section we consider the two-asset Black--Scholes model~\eqref{eq:assets} with $F_1,F_2>0$, $v_1>0$, $v_2>0$, and $|\rho|<1$ (so $\det\boldsymbol{\Sigma}>0$). We show that both strike variation (Theorem~\ref{thm:strike}(i)) and forward-price variation (Theorem~\ref{thm:forward}(i)--(ii)) reduce to Theorem~\ref{thm:general} via the same one-parameter family of exponential binomials $\tau_\alpha(w)\defeq e^{\alpha w}(e^w-1)$.
+
+\subsection{Pushforward of a Gaussian by an exponential binomial}\label{subsec:exp-binom}
+
+\begin{lemma}[Pushforward density of $\tau_\alpha(W)$]\label{lem:exp-binom}
+Let $\alpha\in\R$, define $\tau_\alpha(w)\defeq e^{\alpha w}(e^w-1)$ for $w\in\R$, and let $W\sim\mathcal{N}(\mu_W,\sigma_W^2)$ with $\sigma_W>0$. Set $Z\defeq\tau_\alpha(W)$. Then there exist $a>0$, a $C^\infty$ density $f_Z:(-a,a)\to[0,\infty)$ for the distribution of $Z$ on $(-a,a)$, and a real-analytic function $\eta$ defined on an open interval containing $[0,\infty)$ \textup{(}when $\alpha>-1$\textup{)} or $(-\infty,0]$ \textup{(}when $\alpha\le-1$\textup{)} such that:
+\begin{enumerate}
+\item[\textup{(i)}] $f_Z^{(m)}(0)=\eta^{(m)}(0)$ for all $m\ge0$;
+\item[\textup{(ii)}] $\eta$ is strictly positive, bounded, and integrable on $[0,\infty)$ \textup{(}when $\alpha>-1$\textup{)} or on $(-\infty,0]$ \textup{(}when $\alpha\le-1$\textup{)}.
+\end{enumerate}
+In particular, for every scaling factor $\lambda_0>0$, the random variable $\lambda_0\tau_\alpha(W)$ satisfies Condition~\textup{(B)} of Theorem~\ref{thm:general}.
+\end{lemma}
+\begin{proof}
+Observe the symmetry identity
+\begin{equation}\label{eq:tau-sym}
+\tau_\alpha(w)=e^{\alpha w}(e^w-1)=-e^{(\alpha+1)w}(e^{-w}-1)=-\tau_{-(\alpha+1)}(-w)\qquad(w\in\R).
+\end{equation}
+If $\alpha\le-1$, then $\hat{\alpha}\defeq-(\alpha+1)\ge0>-1$ and $\widehat{W}\defeq-W\sim\mathcal{N}(-\mu_W,\sigma_W^2)$, so $Z=-\tau_{\hat{\alpha}}(\widehat{W})$ has density $f_Z(t)=f_{\tau_{\hat{\alpha}}(\widehat{W})}(-t)$. Replacing $\eta(t)$ by $\hat{\eta}(-t)$ maps $[0,\infty)$ to $(-\infty,0]$ while preserving~(i) and~(ii). It therefore suffices to assume $\alpha>-1$.
+
+Compute $\tau_\alpha'(w)=e^{\alpha w}((\alpha+1)e^w-\alpha)$. We have $\tau_\alpha(0)=0$, $\tau_\alpha'(0)=1>0$, and $\lim_{w\to+\infty}\tau_\alpha(w)=+\infty$ since $\alpha+1>0$. Moreover, for every $w\ge0$: if $\alpha\ge0$, then $e^{\alpha w}\ge1$ and $(\alpha+1)e^w-\alpha\ge1$; if $-1<\alpha<0$, then $\tau_\alpha'(w)=(\alpha+1)e^{(\alpha+1)w}+(-\alpha)e^{\alpha w}\ge\alpha+1$. Hence
+\begin{equation}\label{eq:tau-prime-lower}
+\tau_\alpha'(w)\ge\min(1,\alpha+1)>0\qquad\text{for all }w\ge0.
+\end{equation}
+We distinguish two subcases.
+
+\emph{Subcase 1: $-1<\alpha\le0$.} Here $\tau_\alpha'(w)=(\alpha+1)e^{(\alpha+1)w}+(-\alpha)e^{\alpha w}>0$ for all $w\in\R$, so $\tau_\alpha$ is a global real-analytic diffeomorphism from $\R$ onto $(t_{\min},\infty)$, where $t_{\min}\defeq-\infty$ if $-1<\alpha<0$ and $t_{\min}\defeq-1$ if $\alpha=0$. Let $w_0:(t_{\min},\infty)\to\R$ be its real-analytic inverse (with $w_0(0)=0$). Then $Z$ has exact density
+\[
+f_Z(t)=\eta(t)\defeq\frac{f_W(w_0(t))}{\tau_\alpha'(w_0(t))}\qquad(t>t_{\min}),
+\]
+which is real-analytic on $(t_{\min},\infty)\supset[0,\infty)$ and on $(-a,a)$ with $a\defeq\frac{1}{2}$. For all $t\ge0$ we have $w_0(t)\ge0$, so~\eqref{eq:tau-prime-lower} gives $0<\eta(t)\le(\sqrt{2\pi}\sigma_W\min(1,\alpha+1))^{-1}$, and $\int_0^\infty\eta(t)\dd t=\int_0^\infty f_W(w)\dd w=\PP(W>0)<1$.
+
+\emph{Subcase 2: $\alpha>0$.} Here $\tau_\alpha'(w)=0$ has the unique real root $w_c\defeq\log\frac{\alpha}{\alpha+1}<0$, where $\tau_\alpha$ attains its strict global minimum $t_c\defeq\tau_\alpha(w_c)<0$. On $(w_c,\infty)$, $\tau_\alpha'>0$, so $\tau_\alpha$ maps $(w_c,\infty)$ diffeomorphically onto $(t_c,\infty)$ with real-analytic inverse $w_0:(t_c,\infty)\to(w_c,\infty)$ ($w_0(0)=0$). Defining $\eta(t)\defeq f_W(w_0(t))/\tau_\alpha'(w_0(t))$ for $t>t_c$, the same calculation as in Subcase~1 shows that $\eta$ is real-analytic on $(t_c,\infty)\supset[0,\infty)$, satisfies $0<\eta(t)\le(\sqrt{2\pi}\sigma_W)^{-1}$ on $[0,\infty)$, and $\int_0^\infty\eta(t)\dd t=\PP(W>0)<1$.
+
+On $(-\infty,w_c)$, $\tau_\alpha'<0$, so $\tau_\alpha$ strictly decreases from $\lim_{w\to-\infty}\tau_\alpha(w)=0^-$ to $t_c<0$. Set $a\defeq\frac{1}{2}|t_c|>0$, and let $w_*<w_c$ be the unique point in $(-\infty,w_c)$ such that $\tau_\alpha(w_*)=-a$. Then $\tau_\alpha$ maps $(-\infty,w_*)$ diffeomorphically onto $(-a,0)$, with real-analytic inverse $w_{\mathrm{far}}:(-a,0)\to(-\infty,w_*)$ satisfying $\lim_{t\to0^-}w_{\mathrm{far}}(t)=-\infty$. Hence the density of $Z$ on $(-a,a)$ is $f_Z(t)=\eta(t)+r(t)$, where
+\[
+r(t)\defeq
+\begin{cases}
+\dfrac{f_W(w_{\mathrm{far}}(t))}{-\tau_\alpha'(w_{\mathrm{far}}(t))}, & t\in(-a,0),\\[8pt]
+0, & t\in[0,a).
+\end{cases}
+\]
+Set $\omega(w)\defeq\alpha-(\alpha+1)e^w$. For $w\le w_*<w_c$, we have $\omega(w)\ge\omega(w_*)>0$, $-\tau_\alpha'(w)=e^{\alpha w}\omega(w)$, $\omega'(w)=-(\alpha+1)e^w$, and $f_W'(w)=-\frac{w-\mu_W}{\sigma_W^2}f_W(w)$. Writing $w\defeq w_{\mathrm{far}}(t)$ for $t\in(-a,0)$, we have $\frac{\dd w}{\dd t}=-\omega(w)^{-1}e^{-\alpha w}$ and $r(t)=\omega(w)^{-1}e^{-\alpha w}f_W(w)$. We prove by induction on $m\ge0$ that
+\begin{equation}\label{eq:rm-formula}
+r^{(m)}(t)=\frac{H_m(w,e^w)}{\omega(w)^{2m+1}}\,e^{-(m+1)\alpha w}\,f_W(w)\qquad(t\in(-a,0)),
+\end{equation}
+where $H_m$ is a polynomial in two variables. This holds for $m=0$ with $H_0\equiv1$. Assuming~\eqref{eq:rm-formula} for $m$, differentiating with respect to $t$ via $\frac{\dd}{\dd t}=-\omega(w)^{-1}e^{-\alpha w}\frac{\dd}{\dd w}$ gives
+\begin{align*}
+r^{(m+1)}(t)=-\frac{e^{-(m+2)\alpha w}f_W(w)}{\omega(w)^{2m+3}}\Big[
+&\omega(w)\Big(\partial_1H_m+e^w\partial_2H_m-\Big((m+1)\alpha+\frac{w-\mu_W}{\sigma_W^2}\Big)H_m\Big)\\
+&+(2m+1)(\alpha+1)e^wH_m\Big],
+\end{align*}
+where $\partial_1H_m,\partial_2H_m$ are evaluated at $(w,e^w)$. Since $\omega(w)=\alpha-(\alpha+1)e^w$ is a polynomial in $e^w$, the bracket is a polynomial $-H_{m+1}(w,e^w)$, completing the induction.
+
+As $t\to0^-$, we have $w=w_{\mathrm{far}}(t)\to-\infty$, so $0<e^w<1$, $\omega(w)\ge\omega(w_*)>0$, $|H_m(w,e^w)|$ grows at most polynomially in $|w|$, and $e^{-(m+1)\alpha w}f_W(w)=\frac{1}{\sqrt{2\pi}\sigma_W}\exp\big(-(m+1)\alpha w-\frac{(w-\mu_W)^2}{2\sigma_W^2}\big)$ decays faster than any negative power of $|w|$. Thus $\lim_{t\to0^-}r^{(m)}(t)=0$ for every $m\ge0$. Since $r\equiv0$ on $[0,a)$, induction on $m$ using the mean value theorem shows that $r\in C^\infty(-a,a)$ with $r^{(m)}(0)=0$ for every $m\ge0$. Hence $f_Z=\eta+r\in C^\infty(-a,a)$ satisfies $f_Z^{(m)}(0)=\eta^{(m)}(0)$ for all $m\ge0$.
+
+Finally, for any $\lambda_0>0$, $\lambda_0 Z$ has density $t\mapsto\lambda_0^{-1}f_Z(t/\lambda_0)$ on $(-\lambda_0a,\lambda_0a)$, matching $t\mapsto\lambda_0^{-1}\eta(t/\lambda_0)$ to all orders at $0$, so Condition~(B) of Theorem~\ref{thm:general} holds for $\lambda_0 Z$ as well.
+\end{proof}
+
+\subsection{Strike variation and the difference of two lognormals}\label{subsec:strike-proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:strike}\textup{(i)}]
+Set $Y_1\defeq\log S_1(T)$ and $Y_2\defeq\log S_2(T)$, so that $(Y_1,Y_2)$ is bivariate normal with means $\mu_j\defeq\log F_j-\frac{1}{2}v_j^2$ ($j=1,2$) and positive-definite covariance matrix $\boldsymbol{\Sigma}$ in~\eqref{eq:sigma}. Define
+\[
+W\defeq Y_1-Y_2,\qquad
+\alpha\defeq\frac{\operatorname{Cov}(Y_2,W)}{\operatorname{Var}(W)}=\frac{\rho v_1v_2-v_2^2}{v_1^2-2\rho v_1v_2+v_2^2},\qquad
+U\defeq\alpha W-Y_2.
+\]
+Since $v_1,v_2>0$ and $|\rho|<1$, we have $\sigma_W^2\defeq\operatorname{Var}(W)=v_1^2-2\rho v_1v_2+v_2^2>0$. By construction, $\operatorname{Cov}(U,W)=0$, so the jointly Gaussian variables $U$ and $W$ are independent, with $\mu_W\defeq\mu_1-\mu_2$, $\mu_U\defeq\alpha\mu_W-\mu_2$, and
+\[
+\sigma_U^2\defeq\operatorname{Var}(U)=\operatorname{Var}(Y_2)-\frac{\operatorname{Cov}(Y_2,W)^2}{\operatorname{Var}(W)}=\frac{v_1^2v_2^2(1-\rho^2)}{\sigma_W^2}=\frac{\det\boldsymbol{\Sigma}}{\sigma_W^2}>0.
+\]
+Since $Y_2=\alpha W-U$ and $Y_1=Y_2+W=(\alpha+1)W-U$, we obtain the lognormal scale-mixture factorization
+\begin{equation}\label{eq:spread-fact}
+S_1(T)-S_2(T)=e^{-U}Z,\qquad Z\defeq\tau_\alpha(W)=e^{\alpha W}(e^W-1).
+\end{equation}
+By Lemma~\ref{lem:exp-binom}, $Z=\tau_\alpha(W)$ satisfies Condition~(B) of Theorem~\ref{thm:general} (with $q=1$), and $\EE[\max(S_1(T)-S_2(T),0)]\le\EE[S_1(T)]=F_1<\infty$. Applying Corollary~\ref{cor:mixture}(i) to $L\defeq S_1(T)-S_2(T)=e^{-U}Z$ implies immediately that on every nonempty open interval $I\subset\R$, none of $K\mapsto V(F_1,F_2,K)$, $K\mapsto\PP(S_1(T)-S_2(T)>K)=1-\PP(L\le K)$, or $K\mapsto f_{S_1(T)-S_2(T)}(K)$ satisfies any algebraic differential equation.
+
+Finally, let $(Y_1,Y_2)\sim\mathcal{N}(\boldsymbol{\mu},\boldsymbol{\Sigma})$ be any bivariate normal vector with $\det\boldsymbol{\Sigma}>0$. Setting $v_j\defeq\sqrt{\Sigma_{jj}}>0$, $\rho\defeq\Sigma_{12}/(v_1v_2)\in(-1,1)$, and $F_j\defeq\exp(\mu_j+\frac{1}{2}v_j^2)>0$, the difference $e^{Y_1}-e^{Y_2}$ has the same distribution as $S_1(T)-S_2(T)$, so Corollary~\ref{cor:mixture}(i)--(ii) yields the differential transcendence of its density, distribution function, and quantile function on every nonempty open interval.
+\end{proof}
+
+\subsection{Forward-price variation and correlated two-asset basket options}\label{subsec:forward-proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:forward}\textup{(i)--(ii)}]
+Fix $F_1>0$, $K>0$, and $\varepsilon\in\{+1,-1\}$, and set
+\[
+V_\varepsilon(F_2)\defeq\EE\big[\max\big(S_1(T)-\varepsilon S_2(T)-K,0\big)\big]\qquad(F_2>0),
+\]
+so that $V_{+1}(F_2)=V(F_1,F_2,K)$ is the spread option price and $V_{-1}(F_2)=B(F_1,F_2,K)$ is the two-asset basket option price.
+
+Write $Z_2=\rho Z_1+\sqrt{1-\rho^2}\,Z_\perp$, where $Z_\perp\sim\mathcal{N}(0,1)$ is independent of $Z_1$. Set
+\[
+\sigma_U\defeq v_2\sqrt{1-\rho^2}>0,\qquad U\defeq\sigma_U Z_\perp-\frac{1}{2}\sigma_U^2\sim\mathcal{N}\!\Big(-\frac{1}{2}\sigma_U^2,\sigma_U^2\Big),
+\]
+and define the deterministic positive functions
+\[
+h_1(z)\defeq F_1\exp\!\Big(v_1z-\frac{1}{2}v_1^2\Big),\qquad
+h_2(z)\defeq\exp\!\Big(\rho v_2z-\frac{1}{2}\rho^2v_2^2\Big).
+\]
+Then $S_1(T)=h_1(Z_1)$ and $S_2(T)=F_2h_2(Z_1)e^U$, where $U$ is independent of $Z_1$, $\EE[e^U]=1$, and $\EE[h_2(Z_1)]=1$. Put
+\[
+\tilde{\tau}_\varepsilon(z)\defeq\varepsilon\,\frac{h_1(z)-K}{h_2(z)}\qquad(z\in\R),
+\]
+so that $S_1(T)-\varepsilon S_2(T)-K=\varepsilon h_2(Z_1)(\tilde{\tau}_\varepsilon(Z_1)-F_2e^U)$. Conditioning on $Z_1=z$ gives $V_\varepsilon(F_2)=\EE[h_2(Z_1)\varphi_\varepsilon(F_2,\tilde{\tau}_\varepsilon(Z_1))]$, where $\varphi_{+1}(F_2,t)\defeq\EE[\max(t-F_2e^U,0)]$ and $\varphi_{-1}(F_2,t)\defeq\EE[\max(F_2e^U-t,0)]$. By the exact derivative computation in the proof of Theorem~\ref{thm:multi}(i), we have $|\partial_{F_2}\varphi_\varepsilon(F_2,t)|\le\EE[e^U]=1$ and, on any compact interval $[x_1,x_2]\subset(0,\infty)$, $|\partial_{F_2}^2\varphi_\varepsilon(F_2,t)|\le|t|/(x_1^2\sqrt{2\pi}\sigma_U)$, with $\partial_{F_2}^2\varphi_\varepsilon(F_2,t)=t\mathbf{1}_{\{t>0\}}F_2^{-2}f_U(\log(t/F_2))$. Since $\EE[h_2(Z_1)]=1$ and $\EE[h_2(Z_1)|\tilde{\tau}_\varepsilon(Z_1)|]=\EE[|h_1(Z_1)-K|]\le F_1+K<\infty$, dominated convergence justifies differentiating twice under the expectation and gives
+\[
+V_\varepsilon''(F_2)=\frac{1}{F_2^2}\,\EE\Big[h_2(Z_1)\,\tilde{\tau}_\varepsilon(Z_1)\mathbf{1}_{\{\tilde{\tau}_\varepsilon(Z_1)>0\}}\,f_U\!\Big(\log\frac{\tilde{\tau}_\varepsilon(Z_1)}{F_2}\Big)\Big]\qquad(F_2>0).
+\]
+
+Introduce the tilted probability measure $\widetilde{\PP}$ defined by $\frac{\dd\widetilde{\PP}}{\dd\PP}\defeq h_2(Z_1)$ (which has expectation $1$). Because $h_2(Z_1)$ depends only on $Z_1$, under $\widetilde{\PP}$ the variable $U$ remains independent of $Z_1$ with distribution $\mathcal{N}(-\frac{1}{2}\sigma_U^2,\sigma_U^2)$, while $Z_1$ has density $h_2(z)\phi(z)=\phi(z-\rho v_2)$, i.e.\ $Z_1\sim\mathcal{N}(\rho v_2,1)$. Setting $Z\defeq\tilde{\tau}_\varepsilon(Z_1)$, we have $\widetilde{\EE}[Z\mathbf{1}_{\{Z>0\}}]\le\EE[|h_1(Z_1)-K|]\le F_1+K<\infty$ and
+\[
+V_\varepsilon''(F_2)=\frac{1}{F_2^2}\,\widetilde{\EE}\Big[Z\mathbf{1}_{\{Z>0\}}\,f_U\!\Big(\log\frac{Z}{F_2}\Big)\Big]=J_2(F_2)\qquad(F_2>0).
+\]
+
+Now reduce $Z$ to Lemma~\ref{lem:exp-binom}. Let $z_0\defeq\frac{1}{v_1}(\log(K/F_1)+\frac{1}{2}v_1^2)$ be the unique real root of $h_1(z_0)=K$, and put $\lambda_0\defeq K/h_2(z_0)>0$. Writing $w\defeq v_1(z-z_0)$, we have $h_1(z)=Ke^w$ and $h_2(z)=h_2(z_0)e^{(\rho v_2/v_1)w}$, whence
+\[
+\tilde{\tau}_{+1}(z)=\lambda_0\,e^{-\frac{\rho v_2}{v_1}w}(e^w-1)=\lambda_0\,\tau_{\alpha_{+1}}(w),\qquad\alpha_{+1}\defeq-\frac{\rho v_2}{v_1}.
+\]
+By~\eqref{eq:tau-sym}, we also have
+\[
+\tilde{\tau}_{-1}(z)=-\tilde{\tau}_{+1}(z)=\lambda_0\,\tau_{\alpha_{-1}}(-w),\qquad\alpha_{-1}\defeq-(\alpha_{+1}+1)=\frac{\rho v_2-v_1}{v_1}.
+\]
+Under $\widetilde{\PP}$, the random variable $W_\varepsilon\defeq\varepsilon v_1(Z_1-z_0)$ is Gaussian with variance $v_1^2>0$, and $Z=\lambda_0\tau_{\alpha_\varepsilon}(W_\varepsilon)$. By Lemma~\ref{lem:exp-binom}, $Z$ satisfies Condition~(B) of Theorem~\ref{thm:general}. Therefore Theorem~\ref{thm:general}(ii) (with $q=2$) implies that $V_\varepsilon$ (a second antiderivative of $J_2$) satisfies no algebraic differential equation on any nonempty open interval of $(0,\infty)$.
+
+For $\varepsilon=+1$, this proves that $F_2\mapsto V(F_1,F_2,K)$ is differentially transcendental on every nonempty open interval of $(0,\infty)$ when $K>0$. For $K<0$, put--call parity $\max(S_1-S_2-K,0)=(S_1-S_2-K)+\max(S_2-S_1+K,0)$ gives
+\begin{equation}\label{eq:parity}
+V(F_1,F_2,K;v_1,v_2,\rho)=F_1-F_2-K+V(F_2,F_1,-K;v_2,v_1,\rho),
+\end{equation}
+so Proposition~\ref{prop:closure}(i) transfers the result to $F_1\mapsto V(F_1,F_2,K)$ when $K<0$, proving~(i). For $\varepsilon=-1$, this proves that $F_2\mapsto B(F_1,F_2,K)$ is differentially transcendental on every nonempty open interval of $(0,\infty)$ when $K>0$, and swapping assets $1$ and $2$ gives the same for $F_1\mapsto B(F_1,F_2,K)$, proving~(ii).
+\end{proof}
+
+\begin{proposition}[Long forward and basket strike]\label{prop:numeraire}
+For fixed $K>0$ and $F_2>0$, in the nondegenerate two-asset model the spread price as a function of $F_1$ is an affine function plus a two-asset basket call with strike $F_1$ in a nondegenerate lognormal model. Every nondegenerate two-asset lognormal basket in the strike arises by this transformation.
+\end{proposition}
+
+\begin{proof}
+Write $X_i=S_i(T)/F_i$ and introduce the probability measure with Radon--Nikodym derivative $X_1$. With $\widetilde{\EE}$ denoting its expectation, the payoff identity and parity give
+\[
+V(F_1,F_2,K)=F_1-F_2-K+
+\widetilde{\EE}\!\left[\left(F_2\frac{X_2}{X_1}
+                       +\frac{K}{X_1}-F_1\right)^+\right].
+\]
+Tilting by $X_1$ shifts the mean of the joint Gaussian log prices and preserves their covariance. The transformation of log prices to $(\log X_2-\log X_1,-\log X_1)$ is invertible, so the two basket variables have nondegenerate covariance. Conversely, for two jointly lognormal basket variables $A,B$ under $\widetilde{\PP}$, put $K=1/\widetilde{\EE}[1/B]$, $X_1=K/B$, and $\dd\PP=(1/X_1)\dd\widetilde{\PP}$. Then put $F_2=\widetilde{\EE}[A]$ and $X_2=X_1 A/F_2$. Both $X_i$ have mean $1$ under $\PP$, and their logs have nondegenerate Gaussian law, by the inverse linear transformation and Gaussian tilt. The basket variables in the displayed formula are then $A$ and $B$.
+\end{proof}
+
+\section{The degenerate cases}\label{sec:degenerate}
+
+We now assume $\det\boldsymbol{\Sigma}=0$, that is, $v_1=0$, $v_2=0$, or $|\rho|=1$, and prove Theorem~\ref{thm:strike}(ii) and Theorem~\ref{thm:forward}(iii) by giving the explicit formulas in every subcase.
+
+\subsection{Zero volatility or equal volatilities with correlation \texorpdfstring{$1$}{1}}\label{subsec:deg-simple}
+
+If $v_1=v_2=0$, then $V(F_1,F_2,K)=\max(F_1-F_2-K,0)$ and $B(F_1,F_2,K)=\max(F_1+F_2-K,0)$ are piecewise linear.
+
+If $v_1>0$ and $v_2=0$, then $S_2(T)=F_2$ is deterministic, so $V(F_1,F_2,K)=\EE[\max(S_1(T)-(F_2+K),0)]$ is a single-asset Black--Scholes call option with strike $F_2+K$: it equals $F_1-F_2-K$ if $F_2+K\le0$, and
+\[
+F_1\,\Phi(d_1)-(F_2+K)\,\Phi(d_2),\qquad d_{1,2}\defeq\frac{\log(F_1/(F_2+K))\pm\frac{1}{2}v_1^2}{v_1}
+\]
+if $F_2+K>0$. Similarly, $B(F_1,F_2,K)$ is a single-asset call option with strike $K-F_2$.
+
+If $v_1=0$ and $v_2>0$, then $S_1(T)=F_1$ is deterministic, so $V(F_1,F_2,K)=\EE[\max((F_1-K)-S_2(T),0)]$ is a single-asset put option on $S_2(T)$ with strike $F_1-K$ (equal to $0$ if $F_1-K\le0$), and $B(F_1,F_2,K)$ is a single-asset call option on $S_2(T)$ with strike $K-F_1$.
+
+If $v_1=v_2=v>0$ and $\rho=1$, then $Z_2=Z_1\sim\mathcal{N}(0,1)$, so $S_1(T)-S_2(T)=(F_1-F_2)\exp(vZ_1-\frac{1}{2}v^2)$ and $S_1(T)+S_2(T)=(F_1+F_2)\exp(vZ_1-\frac{1}{2}v^2)$ are single lognormal (or zero, or negative lognormal) variables. Thus $V$ and $B$ again reduce to single-asset Black--Scholes call or put formulas (or $\max(-K,0)$ if $F_1=F_2$ for $V$).
+
+In all these subcases, the prices are piecewise elementary combinations of algebraic functions, $\log$, and $\Phi$, hence piecewise differentially algebraic in each of $K$, $F_1$, and $F_2$ by Propositions~\ref{prop:closure} and~\ref{prop:mvnorm}.
+
+\subsection{Perfect correlation with distinct exponents}\label{subsec:deg-corr}
+
+It remains to consider $v_1>0$, $v_2>0$, and $|\rho|=1$, with $\rho v_2\ne v_1$ (that is, either $\rho=-1$, or $\rho=1$ with $v_1\ne v_2$). Put $\tilde{v}_2\defeq\rho v_2\in\{v_2,-v_2\}$, so $\tilde{v}_2\ne v_1$ and $Z_2=\rho Z_1$ with $Z_1\sim\mathcal{N}(0,1)$. Write $\tilde{F}_1\defeq F_1e^{-v_1^2/2}>0$ and $\tilde{F}_2\defeq F_2e^{-v_2^2/2}>0$. For $\varepsilon\in\{+1,-1\}$ ($\varepsilon=+1$ for the spread option $V$, $\varepsilon=-1$ for the basket option $B$), the payoff is $\max(\psi_\varepsilon(Z_1),0)$, where
+\begin{equation}\label{eq:psi-deg}
+\psi_\varepsilon(z)\defeq\tilde{F}_1e^{v_1z}-\varepsilon\tilde{F}_2e^{\tilde{v}_2z}-K.
+\end{equation}
+Notice the elementary Gaussian integral identity: for every $v\in\R$ and every $\zeta\in\R$,
+\begin{equation}\label{eq:gauss-tail}
+\int_{-\infty}^\zeta e^{vz-\frac{1}{2}v^2}\phi(z)\dd z=\Phi(\zeta-v),\qquad
+\int_\zeta^\infty e^{vz-\frac{1}{2}v^2}\phi(z)\dd z=\Phi(v-\zeta).
+\end{equation}
+We describe the sign of $\psi_\varepsilon(z)$ and the resulting price in every subcase.
+
+\emph{Case 1: $\varepsilon=+1$ and $\rho=-1$ \textup{(}spread option, $\tilde{v}_2=-v_2<0$\textup{)}.} Here $\psi_{+1}'(z)=\tilde{F}_1v_1e^{v_1z}+\tilde{F}_2v_2e^{-v_2z}>0$ for all $z\in\R$, with $\psi_{+1}(-\infty)=-\infty$ and $\psi_{+1}(+\infty)=+\infty$. For every $K\in\R$, $\psi_{+1}(z)=0$ has a unique real root $z^*$, the exercise region is $(z^*,\infty)$, and~\eqref{eq:gauss-tail} gives
+\[
+V(F_1,F_2,K)=F_1\,\Phi(v_1-z^*)-F_2\,\Phi(-v_2-z^*)-K\,\Phi(-z^*).
+\]
+
+\emph{Case 2: $\varepsilon=+1$, $\rho=1$, and $v_1>v_2$ \textup{(}spread option, $\tilde{v}_2=v_2$\textup{)}.} Here $\psi_{+1}'(z)=e^{v_2z}(\tilde{F}_1v_1e^{(v_1-v_2)z}-\tilde{F}_2v_2)$ vanishes at the unique point
+\[
+z_c\defeq\frac{1}{v_1-v_2}\log\frac{\tilde{F}_2v_2}{\tilde{F}_1v_1},
+\]
+where $\psi_{+1}$ attains its strict global minimum $\psi_{+1}(z_c)=-K-K_c$, with
+\[
+K_c\defeq\tilde{F}_2e^{v_2z_c}\Big(1-\frac{v_2}{v_1}\Big)>0.
+\]
+Since $\psi_{+1}(-\infty)=-K$ and $\psi_{+1}(+\infty)=+\infty$:
+\begin{itemize}
+\item if $K\ge0$, there is a unique root $z^*>z_c$, the exercise region is $(z^*,\infty)$, and
+\[
+V(F_1,F_2,K)=F_1\,\Phi(v_1-z^*)-F_2\,\Phi(v_2-z^*)-K\,\Phi(-z^*);
+\]
+\item if $-K_c<K<0$, there are two roots $z_1^*<z_c<z_2^*$, the exercise region is $(-\infty,z_1^*)\cup(z_2^*,\infty)$, and
+\[
+V(F_1,F_2,K)=F_1\big[\Phi(z_1^*-v_1)+\Phi(v_1-z_2^*)\big]-F_2\big[\Phi(z_1^*-v_2)+\Phi(v_2-z_2^*)\big]-K\big[\Phi(z_1^*)+\Phi(-z_2^*)\big];
+\]
+\item if $K\le-K_c$, then $\psi_{+1}\ge0$ everywhere and $V(F_1,F_2,K)=F_1-F_2-K$.
+\end{itemize}
+Notice that for fixed $F_1,F_2$, the only breakpoint in $(-\infty,0)$ is $K=-K_c$, and there is no breakpoint in $(0,\infty)$; for fixed $K<0$, the equation $K=-K_c$ gives one breakpoint in $F_1$ or $F_2$.
+
+\emph{Case 3: $\varepsilon=+1$, $\rho=1$, and $v_1<v_2$.} Put--call parity~\eqref{eq:parity} reduces this case to Case~2 with $S_1$ and $S_2$ swapped and $K$ replaced by $-K$ (giving one breakpoint $K=K_c'>0$ in $(0,\infty)$ and none in $(-\infty,0)$).
+
+\emph{Case 4: $\varepsilon=-1$ \textup{(}basket option, $K>0$\textup{)}.}
+\begin{itemize}
+\item If $\rho=1$ ($\tilde{v}_2=v_2>0$), then $\psi_{-1}(z)=\tilde{F}_1e^{v_1z}+\tilde{F}_2e^{v_2z}-K$ is strictly increasing from $-K<0$ to $+\infty$, with a unique root $z^*$, and
+\[
+B(F_1,F_2,K)=F_1\,\Phi(v_1-z^*)+F_2\,\Phi(v_2-z^*)-K\,\Phi(-z^*).
+\]
+\item If $\rho=-1$ ($\tilde{v}_2=-v_2<0$), then $\psi_{-1}(z)=\tilde{F}_1e^{v_1z}+\tilde{F}_2e^{-v_2z}-K$ is strictly convex, tending to $+\infty$ at $\pm\infty$, with a unique global minimum $\psi_{-1}(z_c)=K_c''-K$ at $z_c\defeq\frac{1}{v_1+v_2}\log\frac{\tilde{F}_2v_2}{\tilde{F}_1v_1}$, where $K_c''\defeq\tilde{F}_2e^{-v_2z_c}(1+\frac{v_2}{v_1})>0$. If $K\le K_c''$, then $B(F_1,F_2,K)=F_1+F_2-K$; if $K>K_c''$, there are two roots $z_1^*<z_c<z_2^*$, the exercise region is $(-\infty,z_1^*)\cup(z_2^*,\infty)$, and~\eqref{eq:gauss-tail} expresses $B(F_1,F_2,K)$ as a linear combination of $\Phi$ evaluated at $z_1^*,z_2^*$ shifted by $v_1,-v_2,0$.
+\end{itemize}
+
+\begin{lemma}[Differential equations for the threshold roots]\label{lem:deg-ode}
+Let $v_1>0$ and $\tilde{v}_2\in\R\setminus\{0,v_1\}$, and let $\varepsilon\in\{+1,-1\}$. On any open interval of $K$, $F_1$, or $F_2$ on which a simple real root $z^*$ of $\tilde{F}_1e^{v_1z}-\varepsilon\tilde{F}_2e^{\tilde{v}_2z}=K$ varies smoothly, the derivative of $z^*$ satisfies a first-order algebraic differential equation:
+\begin{enumerate}
+\item[\textup{(a)}] with respect to $K$ \textup{(}$F_1,F_2>0$ fixed\textup{)}, $y\defeq\partial_Kz^*$ satisfies
+\begin{equation}\label{eq:ode-K}
+y'=-(v_1+\tilde{v}_2)\,y^2+v_1\tilde{v}_2K\,y^3;
+\end{equation}
+\item[\textup{(b)}] with respect to $F_1$ \textup{(}$F_2>0$ and $K\ne0$ fixed\textup{)}, $y_1\defeq\partial_{F_1}z^*$ satisfies
+\begin{equation}\label{eq:ode-F1}
+y_1'=(2v_1-\tilde{v}_2)\,y_1^2+v_1(v_1-\tilde{v}_2)F_1\,y_1^3,
+\end{equation}
+and with respect to $F_2$ \textup{(}$F_1>0$ and $K\ne0$ fixed\textup{)}, $y_2\defeq\partial_{F_2}z^*$ satisfies
+\begin{equation}\label{eq:ode-F2}
+y_2'=(2\tilde{v}_2-v_1)\,y_2^2+\tilde{v}_2(\tilde{v}_2-v_1)F_2\,y_2^3.
+\end{equation}
+\end{enumerate}
+Moreover, if $v_1/\tilde{v}_2\in\Q$, then $e^{\lambda_0 z^*}$ is an algebraic function of $(F_1,F_2,K)$ for a suitable rational multiple $\lambda_0>0$ of $v_1$, so $z^*$ is the logarithm of an algebraic function.
+\end{lemma}
+\begin{proof}
+Set $u_1\defeq\tilde{F}_1e^{v_1z^*}=F_1e^{v_1z^*-v_1^2/2}$ and $u_2\defeq\varepsilon\tilde{F}_2e^{\tilde{v}_2z^*}=\varepsilon F_2e^{\tilde{v}_2z^*-v_2^2/2}$, so that $u_1-u_2=K$. Since $z^*$ is a simple root, $v_1u_1-\tilde{v}_2u_2=\psi_\varepsilon'(z^*)\ne0$.
+
+(a) Differentiating $u_1-u_2=K$ in $K$ gives $(v_1u_1-\tilde{v}_2u_2)y=1$, so $y\ne0$. Solving the linear system $u_1-u_2=K$, $v_1u_1-\tilde{v}_2u_2=1/y$ (whose determinant is $v_1-\tilde{v}_2\ne0$) yields
+\[
+u_1=\frac{1/y-\tilde{v}_2K}{v_1-\tilde{v}_2},\qquad u_2=\frac{1/y-v_1K}{v_1-\tilde{v}_2}.
+\]
+Differentiating the first expression in $K$ and equating it to $\partial_Ku_1=v_1u_1y$ gives
+\[
+\frac{-y'/y^2-\tilde{v}_2}{v_1-\tilde{v}_2}=\frac{v_1(1-\tilde{v}_2Ky)}{v_1-\tilde{v}_2},
+\]
+which rearranges to~\eqref{eq:ode-K}.
+
+(b) Differentiating $u_1-u_2=K$ in $F_1$ gives $u_1/F_1+(v_1u_1-\tilde{v}_2u_2)y_1=0$. Substituting $u_2=u_1-K$ yields
+\[
+\big(1+(v_1-\tilde{v}_2)F_1y_1\big)u_1=-\tilde{v}_2KF_1y_1.
+\]
+Here $1+(v_1-\tilde{v}_2)F_1y_1\ne0$ (otherwise $\tilde{v}_2KF_1y_1=0$, whence $y_1=0$ since $\tilde{v}_2,K,F_1\ne0$, contradicting $1=0$). Thus $u_1=-\tilde{v}_2KF_1y_1/(1+(v_1-\tilde{v}_2)F_1y_1)$. Taking the logarithmic derivative in $F_1$ and equating it to $(\partial_{F_1}u_1)/u_1=1/F_1+v_1y_1$ gives
+\[
+\frac{1}{F_1}+\frac{y_1'}{y_1}-\frac{(v_1-\tilde{v}_2)(y_1+F_1y_1')}{1+(v_1-\tilde{v}_2)F_1y_1}=\frac{1}{F_1}+v_1y_1,
+\]
+and simplifying yields~\eqref{eq:ode-F1}. Writing the root equation as $(-u_2)-(-u_1)=-K$ swaps $(F_1,v_1,u_1)$ with $(F_2,\tilde{v}_2,-u_2)$ (and $K$ with $-K$, which does not appear in~\eqref{eq:ode-F1}), yielding~\eqref{eq:ode-F2}.
+
+Finally, if $v_1/|\tilde{v}_2|=k_1/k_2$ with coprime positive integers $k_1,k_2$, put $\lambda_0\defeq v_1/k_1=|\tilde{v}_2|/k_2$ and $\xi\defeq e^{\lambda_0 z^*}>0$. Then $u_1-u_2=K$ becomes the polynomial equation $\tilde{F}_1\xi^{k_1}-\varepsilon\tilde{F}_2\xi^{k_2}-K=0$ if $\tilde{v}_2>0$, or $\tilde{F}_1\xi^{k_1+k_2}-K\xi^{k_2}-\varepsilon\tilde{F}_2=0$ if $\tilde{v}_2<0$. Hence $\xi$ is algebraic over $\R(F_1,F_2,K)$ and $z^*=\lambda_0^{-1}\log\xi$.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:strike}\textup{(ii)} and Theorem~\ref{thm:forward}\textup{(iii)}]
+The cases $v_1=0$, $v_2=0$, and ($\rho=1$, $v_1=v_2$) were settled in Section~\ref{subsec:deg-simple}, and the case $K=0$ of Theorem~\ref{thm:forward}(iii) is given by Margrabe's formula~\eqref{eq:margrabe}. In all remaining cases ($v_1,v_2>0$, $|\rho|=1$, $\rho v_2\ne v_1$, $K\ne0$), on each open interval where the root structure of $\psi_\varepsilon(z)=0$ is constant, every root $z^*$ is simple and real-analytic, its derivative satisfies the first-order algebraic differential equation of Lemma~\ref{lem:deg-ode}, and hence $z^*$ is differentially algebraic by Proposition~\ref{prop:closure}(i)--(ii). Since the option price is a linear combination of $\Phi$ evaluated at shifts of these roots (or is affine), Propositions~\ref{prop:closure} and~\ref{prop:mvnorm} imply that $V$ and $B$ are piecewise differentially algebraic in $K$, $F_1$, and $F_2$, with the explicit descriptions stated in Theorems~\ref{thm:strike}(ii) and~\ref{thm:forward}(iii).
+\end{proof}
+
+\appendix
+
+\section{Some notions of algebra}\label{app:algebra}
+
+This appendix recalls the algebraic definitions and facts used in Section~\ref{sec:da}, with elementary examples. It contains no new results.
+
+\subsection{Integral domains, fields, and fields of fractions}\label{app:fields}
+
+\begin{definition}[Ring, integral domain, field]\label{def:ring-field}
+A \textup{(}commutative, unital\textup{)} \emph{ring} is a set equipped with addition and multiplication satisfying the usual rules of arithmetic \textup{(}associativity, commutativity, distributivity, neutral elements $0$ and $1$, and additive inverses\textup{)}. A ring is an \emph{integral domain} if $1\ne0$ and $u_1u_2=0$ implies $u_1=0$ or $u_2=0$. It is a \emph{field} if $1\ne0$ and every nonzero element has a multiplicative inverse.
+\end{definition}
+
+The integers $\Z$ and the polynomials $\R[x]$ are integral domains, whereas $\Q$ and $\R$ are fields. A field $\KK$ has \emph{characteristic zero} ($\operatorname{char}\KK=0$) if $1+1+\dots+1\ne0$ for every finite number of terms; all fields in this paper contain $\R$ and therefore have characteristic zero. In particular, if $A(y)=\sum_{j=0}^d a_jy^j\in\KK[y]$ has degree $d\ge1$, then its formal derivative $A'(y)=\sum_{j=1}^d ja_jy^{j-1}$ is nonzero of degree $d-1$.
+
+\begin{definition}[Field of fractions]\label{def:frac}
+For any integral domain $\mathcal{A}$, its \emph{field of fractions} is the field of formal quotients $u_1/u_2$ with $u_1,u_2\in\mathcal{A}$ and $u_2\ne0$, with the usual rules of addition, multiplication, and equality \textup{(}$u_1/u_2=u_3/u_4$ if and only if $u_1u_4=u_2u_3$\textup{)}.
+\end{definition}
+
+For example, the field of fractions of $\Z$ is $\Q$, and the field of fractions of $\R[x]$ is the field $\R(x)$ of rational functions of $x$. On a nonempty open interval $I\subset\R$, the real-valued real-analytic functions form an integral domain (by the identity theorem, Proposition~\ref{prop:real-identity}); its field of fractions is the field $\mathcal{M}(I)$ of ratios $u_1/u_2$ of real-analytic functions on $I$ with $u_2\not\equiv0$.
+
+If $\KK$ is a subfield of a field $\LL$ and $u_1,\dots,u_k\in\LL$, then $\KK(u_1,\dots,u_k)$ denotes the smallest subfield of $\LL$ containing $\KK$ and $u_1,\dots,u_k$: its elements are all rational expressions $A_1(u_1,\dots,u_k)/A_2(u_1,\dots,u_k)$ with polynomials $A_1,A_2$ having coefficients in $\KK$ and $A_2(u_1,\dots,u_k)\ne0$. For example, $\R(x,e^x)$ consists of all rational functions of $x$ and $e^x$, such as $(xe^{2x}+1)/(e^x-x)$.
+
+\subsection{Differential fields}\label{app:diff-fields}
+
+\begin{definition}[Differential field]\label{def:diff-field}
+A \emph{differential field} is a field $\KK$ equipped with a map $u\mapsto u'$ from $\KK$ to $\KK$, called a \emph{derivation}, such that $(u_1+u_2)'=u_1'+u_2'$ and $(u_1u_2)'=u_1'u_2+u_1u_2'$ for all $u_1,u_2\in\KK$.
+\end{definition}
+
+By the quotient rule, $(u_1/u_2)'=(u_1'u_2-u_1u_2')/u_2^2$ whenever $u_2\ne0$. The fields $\R(x)$, $\R(x,e^x)$, and $\mathcal{M}(I)$ are differential fields under ordinary differentiation $\dd/\dd x$. By contrast, $\R(x,\Phi(x))$ is not a differential field, because $\Phi'(x)=\phi(x)=\frac{1}{\sqrt{2\pi}}e^{-x^2/2}$ is not a rational function of $x$ and $\Phi(x)$. To obtain a differential field containing a function $u\in\mathcal{M}(I)$ over a differential subfield $\KK\subset\mathcal{M}(I)$, one adjoins $u$ together with all its derivatives:
+\[
+\KK\langle u\rangle\defeq\KK(u,u',u'',\dots).
+\]
+This is the smallest differential subfield of $\mathcal{M}(I)$ containing $\KK$ and $u$. For instance, $\R(x)\langle\Phi\rangle=\R(x,\Phi,\phi)$ because $\phi'=-x\phi$ already lies in $\R(x,\phi)$.
+
+\subsection{Algebraic dependence and transcendence degree}\label{app:trdeg}
+
+\begin{definition}[Algebraic and transcendental elements]\label{def:alg-dep}
+Let $\KK\subset\LL$ be fields. An element $u\in\LL$ is \emph{algebraic} over $\KK$ if there exists a nonzero polynomial $A(y)\in\KK[y]$ such that $A(u)=0$; otherwise $u$ is \emph{transcendental} over $\KK$. More generally, elements $u_1,\dots,u_k\in\LL$ are \emph{algebraically dependent} over $\KK$ if there exists a nonzero polynomial $A(y_1,\dots,y_k)\in\KK[y_1,\dots,y_k]$ such that $A(u_1,\dots,u_k)=0$, and \emph{algebraically independent} over $\KK$ otherwise.
+\end{definition}
+
+For example, $u=\sqrt{x}$ is algebraic over $\R(x)$ since $u^2-x=0$, whereas $e^x$ is transcendental over $\R(x)$: in any nontrivial relation $\sum_{j=0}^d a_j(x)e^{jx}=0$ with rational functions $a_j\in\R(x)$ and $a_d\not\equiv0$, dividing by $a_d(x)e^{dx}$ and letting $x\to+\infty$ gives $1=0$.
+
+\begin{definition}[Transcendence degree]\label{def:trdeg}
+The \emph{transcendence degree} $\trdeg_{\KK}\LL$ of a field extension $\KK\subset\LL$ is the largest integer $k\ge0$ such that $\LL$ contains $k$ elements that are algebraically independent over $\KK$ \textup{(}or $\infty$ if arbitrarily large algebraically independent subsets exist\textup{)}.
+\end{definition}
+
+Transcendence degree plays for field extensions the role that dimension plays for vector spaces: it counts how many genuinely independent transcendental functions are needed to generate $\LL$ over $\KK$. Over $\KK=\R(x)$:
+\begin{itemize}
+\item $\trdeg_{\KK}\KK(\sqrt{x})=0$, because every element is algebraic over $\KK$;
+\item $\trdeg_{\KK}\KK(e^x)=1$, and $\trdeg_{\KK}\KK(e^x,\sqrt{1+e^x})=1$ as well;
+\item $\trdeg_{\KK}\KK(e^x,\log x)=2$.
+\end{itemize}
+If $\KK\subset\LL\subset\MM$ is a tower of fields, then transcendence degrees add:
+\[
+\trdeg_{\KK}\MM=\trdeg_{\KK}\LL+\trdeg_{\LL}\MM.
+\]
+This additivity is the key mechanism in Lemma~\ref{lem:trdeg} and Proposition~\ref{prop:closure}: a function $u$ is differentially algebraic over $\R(x)$ if and only if adding $u,u',u'',\dots$ to $\R(x)$ introduces only finitely many algebraically independent functions.
+
+\subsection{Formal power series and order of vanishing}\label{app:formal}
+
+\begin{definition}[Formal power series]\label{def:fps}
+The ring $\R[[x]]$ of \emph{formal power series} consists of all formal expressions $\hat{y}(x)=\sum_{n=0}^\infty a_nx^n$ with real coefficients $a_n\in\R$, without any convergence requirement. Addition, multiplication, and differentiation are defined term by term:
+\[
+\Big(\sum_{n=0}^\infty a_nx^n\Big)\Big(\sum_{n=0}^\infty b_nx^n\Big)\defeq\sum_{n=0}^\infty\Big(\sum_{k=0}^n a_kb_{n-k}\Big)x^n,\qquad
+\hat{y}'(x)\defeq\sum_{n=1}^\infty na_nx^{n-1}.
+\]
+We write $[x^n]\hat{y}\defeq a_n$ for the coefficient of $x^n$.
+\end{definition}
+
+A formal power series can satisfy a differential equation even if it diverges for every $x\ne0$. For example, Euler's series $\hat{y}(x)=\sum_{n=0}^\infty(-1)^n n!\,x^n$ diverges for every $x\ne0$, yet satisfies $x^2\hat{y}'+(x-1)\hat{y}=-1$ in $\R[[x]]$.
+
+\begin{definition}[Order of vanishing]\label{def:ord}
+For a nonzero formal power series $\hat{y}(x)=\sum_{n=0}^\infty a_nx^n\in\R[[x]]$, its \emph{order of vanishing} \textup{(}or \emph{valuation}\textup{)} at $0$ is $\ord_0(\hat{y})\defeq\min\{n\ge0:a_n\ne0\}$, with the convention $\ord_0(0)\defeq\infty$. We write $\hat{y}(x)=O(x^k)$ to mean $\ord_0(\hat{y})\ge k$, that is, $a_0=\dots=a_{k-1}=0$.
+\end{definition}
+
+If $u:[0,\infty)\to\R$ is $C^\infty$ on $[0,\infty)$, its formal Taylor series at $0^+$ is $\hat{u}(x)\defeq\sum_{n=0}^\infty\frac{u^{(n)}(0^+)}{n!}x^n\in\R[[x]]$. By Leibniz's rule, the map $u\mapsto\hat{u}$ preserves sums, products, and derivatives. Consequently, if $A(x,u(x),u'(x),\dots,u^{(m)}(x))=0$ for all $x>0$, then all right derivatives of the left side vanish at $0^+$, so $A(x,\hat{u},\hat{u}',\dots,\hat{u}^{(m)})=0$ in $\R[[x]]$. This is how Corollary~\ref{cor:obstruction} reduces a differential equation for a smooth function to an equation in $\R[[x]]$, to which Maillet's theorem applies.
+
+\section{Real-analytic functions}\label{app:real}
+
+This appendix recalls the elementary real-variable properties of real-analytic functions used in Sections~\ref{sec:da}--\ref{sec:twoasset}. It contains no new results.
+
+\begin{definition}[Real-analytic function]\label{def:real-analytic}
+Let $I\subset\R$ be an open interval. A function $f:I\to\R$ is \emph{real-analytic} on $I$ if near every point $x_0\in I$ it is represented by a convergent power series: there exist $\varrho>0$ and real numbers $(c_n)_{n\ge0}$ such that
+\[
+f(x)=\sum_{n=0}^\infty c_n(x-x_0)^n\qquad\text{for all }x\in I\text{ with }|x-x_0|<\varrho.
+\]
+\end{definition}
+
+A real-analytic function is $C^\infty$ on $I$, with $c_n=f^{(n)}(x_0)/n!$. Sums, products, quotients (where the denominator does not vanish), derivatives, antiderivatives, compositions, and inverses (where the derivative does not vanish) of real-analytic functions are real-analytic. In particular, $x\mapsto e^x$, $x\mapsto\log x$, and $x\mapsto x^{-q}$ are real-analytic on their domains.
+
+\begin{definition}[Radius of convergence]\label{def:radius}
+For a real power series $\sum_{n=0}^\infty c_n t^n$, its \emph{radius of convergence} is the number $\varrho_0\in[0,\infty]$ given by the Cauchy--Hadamard formula
+\[
+\varrho_0\defeq\frac{1}{\limsup_{n\to\infty}|c_n|^{1/n}},
+\]
+with the conventions $1/0=\infty$ and $1/\infty=0$. The series converges absolutely for every $t\in\R$ with $|t|<\varrho_0$ and diverges for every $t\in\R$ with $|t|>\varrho_0$.
+\end{definition}
+
+For instance, $\eta(t)=1/(1+t^2)$ is $C^\infty$ and bounded on all of $\R$, yet its Taylor series at $0$ is $\sum_{k=0}^\infty(-1)^k t^{2k}$, which has finite radius of convergence $\varrho_0=1$. By contrast, if $|c_n|\le M_1 e^{-\beta n^2}$ with $\beta>0$ (as in Lemma~\ref{lem:halfline}), then $|c_n|^{1/n}\le M_1^{1/n}e^{-\beta n}\to0$, so $\varrho_0=\infty$ and the series converges on all of $\R$.
+
+\begin{proposition}[Identity theorem for real-analytic functions]\label{prop:real-identity}
+Let $I\subset\R$ be an open interval, and let $f_1,f_2:I\to\R$ be real-analytic on $I$. If $f_1(x)=f_2(x)$ for all $x$ in a nonempty open subinterval $I_0\subset I$, then $f_1(x)=f_2(x)$ for all $x\in I$.
+\end{proposition}
+\begin{proof}
+Set $g\defeq f_1-f_2$ and $I_*\defeq\{x\in I:g^{(n)}(x)=0\text{ for all }n\ge0\}$. Since $g$ vanishes on $I_0$, we have $I_0\subset I_*$, so $I_*$ is nonempty. Because every derivative $g^{(n)}$ is continuous on $I$, each set $\{x\in I:g^{(n)}(x)=0\}$ is closed in $I$, hence their intersection $I_*$ is closed in $I$. On the other hand, if $x_0\in I_*$, then the Taylor series of $g$ at $x_0$ vanishes identically, so $g\equiv0$ on some open interval $(x_0-\varrho,x_0+\varrho)\subset I$, which gives $(x_0-\varrho,x_0+\varrho)\subset I_*$; thus $I_*$ is open in $I$. Since $I$ is connected and $I_*$ is nonempty, open, and closed in $I$, we conclude $I_*=I$, so $g\equiv0$ on $I$.
+\end{proof}
+
+\section*{Declarations}
+
+\noindent\textbf{Code and data availability.} No data were used, and the proofs do not depend on any computer computation.
+
+\medskip
+\noindent\textbf{Funding.} This work received no external funding.
+
+\medskip
+\noindent\textbf{Use of AI tools.} ChatGPT (OpenAI) assisted with the mathematical review and the revision, including the shifted beta and correlated multi-asset results.
+
+\begin{thebibliography}{99}
+
+\bibitem{BjerksundStensland2014}
+P.~Bjerksund and G.~Stensland, \emph{Closed form spread option valuation}, Quant. Finance \textbf{14} (2014), 1785--1794.
+
+\bibitem{BlackScholes1973}
+F.~Black and M.~Scholes, \emph{The pricing of options and corporate liabilities}, J. Polit. Econ. \textbf{81} (1973), 637--654.
+
+\bibitem{CarmonaDurrleman2003}
+R.~Carmona and V.~Durrleman, \emph{Pricing and hedging spread options}, SIAM Rev. \textbf{45} (2003), 627--685.
+
+\bibitem{Holder1886}
+O.~H\"older, \emph{Ueber die Eigenschaft der Gammafunction keiner algebraischen Differentialgleichung zu gen\"ugen}, Math. Ann. \textbf{28} (1886), 1--13.
+
+\bibitem{HurdZhou2010}
+T.~R.~Hurd and Z.~Zhou, \emph{A Fourier transform method for spread option pricing}, SIAM J. Financial Math. \textbf{1} (2010), 142--157.
+
+\bibitem{Kirk1995}
+E.~Kirk, \emph{Correlation in the energy markets}, in: Managing Energy Price Risk, Risk Publications and Enron, London, 1995, 71--78.
+
+\bibitem{Kolchin1973}
+E.~R.~Kolchin, \emph{Differential Algebra and Algebraic Groups}, Pure Appl. Math. \textbf{54}, Academic Press, New York, 1973.
+
+\bibitem{Maillet1903}
+E.~Maillet, \emph{Sur les s\'eries divergentes et les \'equations diff\'erentielles}, Ann. Sci. \'Ecole Norm. Sup. (3) \textbf{20} (1903), 487--518.
+
+\bibitem{Malgrange1989}
+B.~Malgrange, \emph{Sur le th\'eor\`eme de Maillet}, Asymptot. Anal. \textbf{2} (1989), 1--4.
+
+\bibitem{Margrabe1978}
+W.~Margrabe, \emph{The value of an option to exchange one asset for another}, J. Finance \textbf{33} (1978), 177--186.
+
+\bibitem{Plackett1954}
+R.~L.~Plackett, \emph{A reduction formula for normal multivariate integrals}, Biometrika \textbf{41} (1954), 351--360.
+
+\bibitem{Ritt1950}
+J.~F.~Ritt, \emph{Differential Algebra}, Amer. Math. Soc. Colloq. Publ. \textbf{33}, Amer. Math. Soc., New York, 1950.
+
+\bibitem{Rubel1989}
+L.~A.~Rubel, \emph{A survey of transcendentally transcendental functions}, Amer. Math. Monthly \textbf{96} (1989), 777--788.
+
+\bibitem{Stulz1982}
+R.~M.~Stulz, \emph{Options on the minimum or the maximum of two risky assets: analysis and applications}, J. Financ. Econ. \textbf{10} (1982), 161--185.
+
+\bibitem{VenkatramananAlexander2011}
+A.~Venkatramanan and C.~Alexander, \emph{Closed form approximations for spread options}, Appl. Math. Finance \textbf{18} (2011), 447--472.
+
+\end{thebibliography}
+
+\end{document}
