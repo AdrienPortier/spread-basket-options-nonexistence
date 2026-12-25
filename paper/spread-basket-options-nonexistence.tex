@@ -118,7 +118,7 @@ B(F_1,F_2,K)\defeq\EE\big[\max(S_1(T)+S_2(T)-K,0)\big]\qquad(K>0),
 \end{equation}
 and more generally for multi-asset basket and spread options $\EE[\max(\sum_{j=1}^n w_j S_j(T)-K,0)]$. Although the absence of closed forms is widely asserted, we are not aware of a proof establishing it within a precisely defined class of functions.
 
-In this paper we establish a general obstruction to closed-form pricing for lognormal scale mixtures (Theorem~\ref{thm:general}) and a second one for linear combinations of any number of correlated lognormal variables (Theorem~\ref{thm:sums}). We deduce that no differentially algebraic formula---a class encompassing elementary functions, univariate and multivariate normal distribution functions $\Phi_d$, classical special functions, and all solutions of algebraic differential equations---can represent stochastic-volatility scale mixtures, multi-asset stop-loss and basket or spread expectations, or correlated two-asset Black--Scholes spread and basket options.
+In this paper we establish a general obstruction to closed-form pricing for lognormal scale mixtures (Theorem~\ref{thm:general}) and a second one for linear combinations of any number of correlated lognormal variables (Theorem~\ref{thm:sums}). The formulas that we exclude are the \emph{differentially algebraic} ones, defined in the next section. They contain the elementary functions, the normal distribution functions $\Phi_d$ in every dimension, the usual special functions, and all solutions of algebraic differential equations. No such formula can represent stochastic-volatility scale mixtures, multi-asset stop-loss and basket or spread expectations, or correlated two-asset Black--Scholes spread and basket options.
 
 \subsection{Differentially algebraic functions and closed-form formulas}\label{subsec:da}
 
@@ -136,7 +136,7 @@ Allowing complex coefficients in $A$ gives the exact same class for real-valued 
 
 At first sight, condition~\eqref{eq:ade} may look narrow, because it only mentions differential equations rather than explicit formulas. In fact, it is far \emph{larger} than the set of usual closed-form expressions. Every standard building block of analysis satisfies a simple equation of the form~\eqref{eq:ade}: $e^x$ satisfies $u'-u=0$, $\log x$ satisfies $xu'-1=0$, $x^\alpha$ satisfies $xu'-\alpha u=0$, every algebraic function satisfies a polynomial equation of order $m=0$, the normal distribution function $\Phi$ satisfies $u''+xu'=0$ (since $\Phi'=\phi$ and $\phi'(x)=-x\phi(x)$), and classical special functions such as Airy, Bessel, and generalized hypergeometric functions (with constant parameters) satisfy linear differential equations with polynomial coefficients.
 
-Crucially, as we prove in Section~\ref{sec:da} (Propositions~\ref{prop:closure} and~\ref{prop:mvnorm}), the class $\DA(I)$ is closed under every operation used to assemble a formula:
+As we prove in Section~\ref{sec:da} (Propositions~\ref{prop:closure} and~\ref{prop:mvnorm}), the class $\DA(I)$ is closed under every operation used to assemble a formula:
 \begin{itemize}
 \item sums, products, quotients, roots, and algebraic equations;
 \item derivatives and antiderivatives;
@@ -144,9 +144,14 @@ Crucially, as we prove in Section~\ref{sec:da} (Propositions~\ref{prop:closure} 
 \item compositions and inverse functions (where the derivative does not vanish);
 \item application of $\Phi$, $\Phi^{-1}$, and any $d$-dimensional normal distribution function $\Phi_d$ ($d\ge1$) evaluated at differentially algebraic arguments and correlation matrices.
 \end{itemize}
-Every expression written in finitely many steps from algebraic operations, $\exp$, $\log$, trigonometric and hyperbolic functions and their inverses, antiderivatives, the Lambert $W$ function, $\Phi$, $\Phi^{-1}$, $\Phi_d$ ($d\ge1$), elliptic functions, Airy, Bessel, and generalized hypergeometric functions (with constant parameters), and Painlev\'e transcendents therefore belongs to $\DA(I)$---in particular, the Black--Scholes formula, Margrabe's formula~\eqref{eq:margrabe}, and Stulz's formula~\cite{Stulz1982} all satisfy some equation~\eqref{eq:ade} (even if its minimal order and degree are large).
+Every expression written in finitely many steps from algebraic operations, $\exp$, $\log$, trigonometric and hyperbolic functions and their inverses, antiderivatives, the Lambert $W$ function, $\Phi$, $\Phi^{-1}$, $\Phi_d$ ($d\ge1$), elliptic functions, Airy, Bessel, and generalized hypergeometric functions (with constant parameters), and Painlev\'e transcendents therefore belongs to $\DA(I)$. The Black--Scholes formula, Margrabe's formula~\eqref{eq:margrabe}, and Stulz's formula~\cite{Stulz1982} thus satisfy some equation~\eqref{eq:ade}, even if its minimal order and degree are large.
 
-Read in reverse, proving that a function $u$ satisfies \emph{no} equation~\eqref{eq:ade} of any order $m$ and any degree immediately rules out all such formulas simultaneously---not only globally, but even locally on an arbitrarily small open interval $I$. For a nondegenerate spread option, for instance, this excludes any Stulz-type expression in $\Phi_2$ or $\Phi_d$ (for any $d\ge1$), any exact Black--Scholes-type representation with closed-form effective volatility or strike, any finite combination of classical special functions (with constant parameters), and any reduction to an ordinary differential equation with polynomial or algebraic coefficients. Exact evaluation must therefore rely on infinite representations such as numerical quadrature, transform inversion~\cite{HurdZhou2010}, or convergent infinite series.
+Conversely, if a function $u$ satisfies \emph{no} equation~\eqref{eq:ade} of any order $m$ and any degree on any open interval $I$, then no such formula exists, even locally on an arbitrarily small interval. For a nondegenerate spread option, for instance, this excludes any Stulz-type expression in $\Phi_2$ or $\Phi_d$ (for any $d\ge1$), any exact Black--Scholes-type representation with closed-form effective volatility or strike, any finite combination of classical special functions (with constant parameters), and any reduction to an ordinary differential equation with polynomial or algebraic coefficients. 
+The class is closed under antiderivatives in the variable under study, but not under integrals that depend on a parameter. This limits the meaning of the results. Conditionally on $Z_2$, the asset price $S_1(T)$ is lognormal, so that for $K\ge0$ and $|\rho|<1$ the spread price is the single integral
+\[
+V(F_1,F_2,K)=\int_{-\infty}^{\infty}\mathrm{BS}\bigl(z,\,F_2e^{v_2z-v_2^2/2}+K\bigr)\,\phi(z)\dd z ,
+\]
+where $\mathrm{BS}(z,k)$ is the Black--Scholes call price with strike $k$, forward price $F_1e^{\rho v_1z-\rho^2v_1^2/2}$, and total volatility $v_1\sqrt{1-\rho^2}$. This representation is exact, and its integrand is elementary up to $\Phi$. The strike $K$ appears as a parameter of the integrand and not as a bound of integration. Our results show that the integral cannot be replaced by an expression of the class $\DA(I)$. They do not exclude such integral representations, transform inversion~\cite{HurdZhou2010}, or convergent series.
 
 One boundary of this class should be noted explicitly. By a theorem of H\"older~\cite{Holder1886} (see Rubel~\cite{Rubel1989}), the Gamma function $\Gamma$ is itself differentially transcendental; our results therefore do not exclude hypothetical expressions that apply $\Gamma$ (or another differentially transcendental function) to a nonconstant expression of the variable. Notice, however, that Bessel and hypergeometric functions with constant parameters solve linear differential equations and are therefore excluded.
 
@@ -234,7 +239,7 @@ satisfies any algebraic differential equation~\eqref{eq:ade}. Furthermore, for e
 \end{theorem}
 \end{mainresult}
 
-Notice that power spread payoffs $\max(S_1(T)^{p_1}-S_2(T)^{p_2}-K,0)$ ($p_1,p_2\in\R\setminus\{0\}$) are immediately covered by Theorem~\ref{thm:strike}, since $S_j(T)^{p_j}$ remains lognormal. Figure~\ref{fig:domain} illustrates the geometric difference between $K=0$ and $K\ne0$ and the classification of Theorem~\ref{thm:strike}.
+Power spread payoffs $\max(S_1(T)^{p_1}-S_2(T)^{p_2}-K,0)$ ($p_1,p_2\in\R\setminus\{0\}$) are covered by Theorem~\ref{thm:strike}, since $S_j(T)^{p_j}$ remains lognormal. Figure~\ref{fig:domain} illustrates the geometric difference between $K=0$ and $K\ne0$ and the classification of Theorem~\ref{thm:strike}.
 
 \begin{figure}[!htb]
 \centering
@@ -325,14 +330,16 @@ Condition~\eqref{eq:H} is empty when all the weights are positive. It holds when
 
 The last sentence follows from $c_{al}<\sqrt{c_{aa}c_{ll}}$. For $K<0$ one applies the theorem to $-X$. In the mixed case, at least one of the two half-lines is therefore always covered, namely the one with the sign of the weight of a variable with the largest variance.
 
+For two assets with weights $w=(1,-1)$, variances $v_1^2,v_2^2$, and correlation $\rho$, we have $v_+=v_1$, and~\eqref{eq:H} reads $\rho v_1v_2<v_1^2$, that is, $\rho v_2<v_1$. For $v_1=0.2$ and $v_2=0.4$, it holds for $\rho=0.4$, since $0.16<0.2$, and it fails for $\rho=0.8$, since $0.32>0.2$. When it fails, the largest variance is $v_2^2$, so that the half-line $K<0$ is covered. For two assets, Theorem~\ref{thm:strike} covers the other half-line as well.
+
 \begin{corollary}[Sums of lognormal risks and Asian options]\label{cor:asian}
 \begin{enumerate}
 \item[\textup{(i)}] Let $n\ge2$ and let $X=\sum_{l=1}^nw_le^{Y_l}$ with $w_1,\dots,w_n>0$ and a positive definite covariance matrix. The density, the distribution function and the stop-loss premium $K\mapsto\EE[\max(X-K,0)]$ satisfy no algebraic differential equation on any nonempty open interval of $\oointerval{0}{\infty}$, and the quantile function satisfies none on any nonempty open interval of $\oointerval{0}{1}$.
-\item[\textup{(ii)}] In the Black--Scholes model with volatility $\sigma>0$, let $n\ge2$ and $0<t_1<\dots<t_n$. The price of the Asian call with payoff $\max(\frac1n\sum_{i=1}^nS_{t_i}-K,0)$ satisfies no algebraic differential equation, neither as a function of $K>0$ nor as a function of the initial price $S_0>0$, on any nonempty open interval.
+\item[\textup{(ii)}] In the Black--Scholes model with volatility $\sigma>0$, let $n\ge2$ and $0<t_1<\dots<t_n$. The undiscounted price of the Asian call with payoff $\max(\frac1n\sum_{i=1}^nS_{t_i}-K,0)$ satisfies no algebraic differential equation, neither as a function of $K>0$ nor as a function of the initial price $S_0>0$, on any nonempty open interval.
 \end{enumerate}
 \end{corollary}
 \begin{proof}
-Part~(i) is Theorem~\ref{thm:sums} with positive weights. In part~(ii), the logarithms of the prices $S_{t_i}$ have covariances $\sigma^2\min(t_i,t_j)$, and this matrix is positive definite, so part~(i) applies to the strike. By homogeneity, the price equals $S_0\,\mathcal{C}(K/S_0)$, where $\mathcal{C}$ is the price as a function of the strike for $S_0=1$. If it were differentially algebraic in $S_0$, then $\mathcal{C}$ would be differentially algebraic by Proposition~\ref{prop:closure}.
+Part~(i) is Theorem~\ref{thm:sums} with positive weights. In part~(ii), the logarithms of the prices $S_{t_i}$ have covariances $\sigma^2\min(t_i,t_j)$. This matrix is positive definite because $t_1>0$, so part~(i) applies to the strike. The discount factor is a constant and does not change the conclusion. By homogeneity, the price equals $S_0\,\mathcal{C}(K/S_0)$, where $\mathcal{C}$ is the price as a function of the strike for $S_0=1$. If it were differentially algebraic in $S_0$, then $\mathcal{C}$ would be differentially algebraic by Proposition~\ref{prop:closure}.
 \end{proof}
 
 A change of numeraire transfers Theorem~\ref{thm:sums} to forward prices.
@@ -356,7 +363,9 @@ For $n\ge3$ and weights of both signs, the present results do not cover the half
 
 \subsection{Relation to the literature}\label{subsec:new}
 
-Exact closed-form valuation in the two-asset Black--Scholes model has long been known in two special settings: Margrabe's formula~\cite{Margrabe1978} prices the zero-strike exchange option ($K=0$) in terms of $\Phi$, where the exercise boundary in logarithmic coordinates is linear, and Stulz~\cite{Stulz1982} prices options on $\min(S_1(T),S_2(T))$ and $\max(S_1(T),S_2(T))$ at nonzero strike in terms of the bivariate normal distribution function $\Phi_2$. By contrast, for spread options with $K\ne0$ and for basket options, the curved exercise boundary resisted exact integration, leading to an extensive literature of analytical approximations and bounds---for instance Kirk~\cite{Kirk1995}, Carmona and Durrleman~\cite{CarmonaDurrleman2003}, Venkatramanan and Alexander~\cite{VenkatramananAlexander2011}, and Bjerksund and Stensland~\cite{BjerksundStensland2014}---together with transform-inversion methods such as Hurd and Zhou~\cite{HurdZhou2010}. Theorems~\ref{thm:strike}, \ref{thm:forward}, \ref{thm:sums} and~\ref{thm:forward-n} show that this dichotomy is structural rather than merely technical: whenever $\det\boldsymbol{\Sigma}>0$, neither the spread option (in the strike or, for $K\ne0$, in either forward) nor the two-asset basket option (in the strike or in either forward for $K>0$) admits any differentially algebraic formula, ruling out in particular any Stulz-type $\Phi_d$-representation or exact Black--Scholes-type reduction with differentially algebraic effective parameters, and confirming that exact evaluation requires infinite representations such as numerical quadrature or transform inversion~\cite{HurdZhou2010}. Section~\ref{sec:degenerate} shows that nondegeneracy is sharp, classifying all degenerate cases ($\det\boldsymbol{\Sigma}=0$) as piecewise differentially algebraic; Theorem~\ref{thm:general}, Corollaries~\ref{cor:mixture} and~\ref{cor:beta}, and Theorems~\ref{thm:multi} and~\ref{thm:common-factor} place these financial results within a broader obstruction for lognormal scale mixtures and multi-asset portfolios, including the exact integrality boundary for shifted beta kernels and the numeraire equivalence of Proposition~\ref{prop:numeraire}.
+In the two-asset Black--Scholes model, the formulas of Margrabe~\cite{Margrabe1978} and Stulz~\cite{Stulz1982} cover options with a linear exercise boundary in logarithmic coordinates and options on the minimum or the maximum of the two assets. For spread options with $K\ne0$ and for basket options, the exercise boundary is curved, and the approximations and transform methods cited at the beginning of this section are used. Theorems~\ref{thm:strike}, \ref{thm:forward}, \ref{thm:sums} and~\ref{thm:forward-n} explain this difference. Assume that $\det\boldsymbol{\Sigma}>0$. Then the spread price has no differentially algebraic formula in the strike, nor, for $K\ne0$, in either forward price. The two-asset basket price has none in the strike, nor, for $K>0$, in either forward price. In particular, there is no formula of Stulz type in $\Phi_d$, and no exact reduction to the Black--Scholes formula with differentially algebraic effective parameters.
+
+Section~\ref{sec:degenerate} shows that the condition $\det\boldsymbol{\Sigma}>0$ cannot be dropped, since all degenerate cases are piecewise differentially algebraic. Theorem~\ref{thm:general}, Corollaries~\ref{cor:mixture} and~\ref{cor:beta}, and Theorems~\ref{thm:multi} and~\ref{thm:common-factor} concern the larger class of lognormal scale mixtures and multi-asset portfolios.
 
 For sums of correlated lognormal variables, the known exact results concern the tails. Asmussen and Rojas-Nandayapa~\cite{AsmussenRojas2008} obtained the leading term of the right tail of a sum. Gulisashvili and Tankov~\cite{GulisashviliTankov2016} obtained the leading terms of the tails of sums and differences, for the density and the distribution function. Proposition~\ref{prop:expansion} gives all the terms of the expansion of the density on the right, under~\eqref{eq:H}, and Theorem~\ref{thm:sums} uses the growth of their coefficients.
 
@@ -510,7 +519,7 @@ The definitions from differential algebra used in this section (integral domains
 Let $I\subset\R$ be a nonempty open interval. The real-valued real-analytic functions on $I$ form an integral domain, whose field of fractions $\mathcal{M}(I)$ is a differential field containing $\R(x)$ (Appendix~\ref{app:fields}--\ref{app:diff-fields}).
 
 \begin{lemma}[Characterization by transcendence degree]\label{lem:trdeg}
-Let $\KK\subset\mathcal{M}(I)$ be a differential subfield containing $\R(x)$, and let $u\in\mathcal{M}(I)$. Then $u$ satisfies a nonzero algebraic differential equation $A(u,u',\dots,u^{(m)})=0$ with $A\in\KK[y_0,\dots,y_m]\setminus\{0\}$ if and only if $\trdeg_{\KK}\KK\langle u\rangle<\infty$.
+Let $\mathcal M$ be a differential field of characteristic $0$, for instance $\mathcal M=\mathcal{M}(I)$, let $\KK\subset\mathcal M$ be a differential subfield, and let $u\in\mathcal M$. Then $u$ satisfies a nonzero algebraic differential equation $A(u,u',\dots,u^{(m)})=0$ with $A\in\KK[y_0,\dots,y_m]\setminus\{0\}$ if and only if $\trdeg_{\KK}\KK\langle u\rangle<\infty$.
 \end{lemma}
 \begin{proof}
 Suppose first that $A(u,u',\dots,u^{(m)})=0$ for a nonzero polynomial $A\in\KK[y_0,\dots,y_m]$. Choose $A$ of minimal order $m\ge0$, and among those of order $m$, of minimal degree in $y_m$. Set $\gamma_A\defeq\frac{\partial A}{\partial y_m}(u,\dots,u^{(m)})\in\KK(u,\dots,u^{(m)})$. Since $\frac{\partial A}{\partial y_m}$ is a nonzero polynomial of strictly smaller degree in $y_m$ (as $\operatorname{char}\KK=0$), minimality implies $\gamma_A\ne0$. Differentiating $A(u,\dots,u^{(m)})=0$ yields
@@ -534,7 +543,7 @@ Let $I\subset\R$ be a nonempty open interval.
 \end{enumerate}
 \end{proposition}
 \begin{proof}
-(i) By additivity of transcendence degree, $\LL\defeq\R(x)\langle u_1,u_2\rangle$ satisfies $\trdeg_{\R(x)}\LL\le\trdeg_{\R(x)}\R(x)\langle u_1\rangle+\trdeg_{\R(x)}\R(x)\langle u_2\rangle<\infty$. Every element of $\LL$---in particular $u_1+u_2$, $u_1u_2$, $u_1/u_2$, and $u_1'$---generates a differential subfield of $\LL$, hence has finite transcendence degree over $\R(x)$. If $\tilde{u}_1'=u_1$, then $\R(x)\langle\tilde{u}_1\rangle=\R(x)\langle u_1\rangle(\tilde{u}_1)$ has transcendence degree at most $\trdeg_{\R(x)}\R(x)\langle u_1\rangle+1<\infty$.
+(i) By additivity of transcendence degree, $\LL\defeq\R(x)\langle u_1,u_2\rangle$ satisfies $\trdeg_{\R(x)}\LL\le\trdeg_{\R(x)}\R(x)\langle u_1\rangle+\trdeg_{\R(x)}\R(x)\langle u_2\rangle<\infty$. Every element of $\LL$, in particular $u_1+u_2$, $u_1u_2$, $u_1/u_2$, and $u_1'$, generates a differential subfield of $\LL$, hence has finite transcendence degree over $\R(x)$. If $\tilde{u}_1'=u_1$, then $\R(x)\langle\tilde{u}_1\rangle=\R(x)\langle u_1\rangle(\tilde{u}_1)$ has transcendence degree at most $\trdeg_{\R(x)}\R(x)\langle u_1\rangle+1<\infty$.
 
 (ii) By induction from~(i), $\trdeg_{\R(x)}\KK<\infty$. Since $u$ satisfies a nonzero algebraic differential equation over $\KK$, Lemma~\ref{lem:trdeg} gives $\trdeg_{\KK}\KK\langle u\rangle<\infty$, whence $\trdeg_{\R(x)}\KK\langle u\rangle=\trdeg_{\R(x)}\KK+\trdeg_{\KK}\KK\langle u\rangle<\infty$. Thus $u\in\DA(I)$.
 
@@ -594,7 +603,7 @@ where $A\in\R[x,y_0,y_1,\dots,y_{m_0}]$ is a nonzero polynomial. Then there exis
 \end{theorem}
 
 \begin{proof}
-Among all nonzero polynomials vanishing at $(x,\hat{y},\hat{y}',\dots,\hat{y}^{(m_0)})$, choose $A$ of minimal order $m_0\ge0$, and among those of order $m_0$, of minimal degree in $y_{m_0}$. Let $D\ge1$ be the total degree of $A$ in $(y_0,\dots,y_{m_0})$.
+Among all nonzero polynomials whose equation is satisfied by $\hat y$, choose $A$ of minimal order, and among those of this order, of minimal degree in the highest derivative. The minimal order is at most the order $m_0$ of the given equation, and the bound~\eqref{eq:gevrey} becomes weaker when $m_0$ increases. We therefore assume that $m_0\ge0$ is the minimal order. Let $D\ge1$ be the total degree of $A$ in $(y_0,\dots,y_{m_0})$.
 
 For each $j\in\{0,\dots,m_0\}$, set $\gamma_j(x)\defeq\frac{\partial A}{\partial y_j}(x,\hat{y},\dots,\hat{y}^{(m_0)})\in\R[[x]]$. By minimality of $A$, we have $\gamma_{m_0}\not\equiv0$, so the set $\cS\defeq\{j\in\{0,\dots,m_0\}:\gamma_j\not\equiv0\}$ is nonempty. For each $j\in\cS$, let $\nu_j\defeq\ord_0(\gamma_j)<\infty$ be the order of vanishing of $\gamma_j$ at $x=0$, and let $s_j\ne0$ be the coefficient of $x^{\nu_j}$ in $\gamma_j(x)$. Put
 \[
@@ -860,7 +869,7 @@ We now deduce Corollaries~\ref{cor:mixture} and~\ref{cor:beta} from Theorem~\ref
 \begin{proof}[Proof of Corollary~\ref{cor:mixture}]
 First note that neither $f_Z|_{\oointerval{0}{a}}$ nor $f_Z|_{\oointerval{-a}{0}}$ can vanish identically: otherwise $f_Z\in C^\infty(\oointerval{-a}{a})$ would force $\eta^{(m)}(0)=f_Z^{(m)}(0)=0$ for all $m\ge0$, whence $\eta\equiv0$ near $0$, contradicting both~(A) and~(B). Therefore $\PP(Z>0)>0$ and $\PP(Z<0)>0$. Also $\PP(L=0)=\PP(Z=0)=0$ because $Z$ has a density near $0$.
 
-For every $K>0$, $\PP(L>K)=\EE[\mathbf{1}_{\{Z>0\}}\PP(U<\log(Z/K)\mid Z)]$. Differentiating under the expectation (justified on $[x_1,x_2]\subset\oointerval{0}{\infty}$ because $\frac{1}{K}f_U(\log(Z/K))\le(x_1\sqrt{2\pi}\sigma_U)^{-1}$) shows that $L$ has density $f_L(K)=J_1(K)>0$ on $\oointerval{0}{\infty}$ (strict positivity holds because $\PP(Z>0)>0$ and $f_U>0$ everywhere). Applying the same argument to $-L=e^{-U}(-Z)$---noting that $-Z$ has density $t\mapsto f_Z(-t)$ on $\oointerval{-a}{a}$ matching $t\mapsto\eta(-t)$ to all orders at $0$, which still satisfies~(A) or~(B)---shows that $L$ has density $f_L(K)=f_{-L}(-K)>0$ on $\oointerval{-\infty}{0}$. By Theorem~\ref{thm:general}(i) applied to both $Z$ and $-Z$, $f_L$ is real-analytic on $\R\setminus\{0\}$ and satisfies for every $m\ge0$
+For every $K>0$, $\PP(L>K)=\EE[\mathbf{1}_{\{Z>0\}}\PP(U<\log(Z/K)\mid Z)]$. Differentiating under the expectation (justified on $[x_1,x_2]\subset\oointerval{0}{\infty}$ because $\frac{1}{K}f_U(\log(Z/K))\le(x_1\sqrt{2\pi}\sigma_U)^{-1}$) shows that $L$ has density $f_L(K)=J_1(K)>0$ on $\oointerval{0}{\infty}$ (strict positivity holds because $\PP(Z>0)>0$ and $f_U>0$ everywhere). The variable $-Z$ has density $t\mapsto f_Z(-t)$ on $\oointerval{-a}{a}$, which matches $t\mapsto\eta(-t)$ to all orders at $0$ and still satisfies~(A) or~(B). The same argument applied to $-L=e^{-U}(-Z)$ shows that $L$ has density $f_L(K)=f_{-L}(-K)>0$ on $\oointerval{-\infty}{0}$. By Theorem~\ref{thm:general}(i) applied to both $Z$ and $-Z$, $f_L$ is real-analytic on $\R\setminus\{0\}$ and satisfies for every $m\ge0$
 \[
 f_L^{(m)}(0^-)=\lim_{K\to0^-}(-1)^m f_{-L}^{(m)}(-K)=(-1)^m\EE[e^{(m+1)U}](-1)^m\eta^{(m)}(0)=f_L^{(m)}(0^+),
 \]
@@ -990,7 +999,7 @@ Throughout this section we consider the two-asset Black--Scholes model~\eqref{eq
 
 Consider a correlated bivariate Gaussian vector $(Y_1,Y_2)$ with $\det\boldsymbol{\Sigma}>0$. Regressing $Y_2$ onto the log-ratio $W\defeq Y_1-Y_2$ writes $Y_2=\alpha W-U$ and $Y_1=(\alpha+1)W-U$, where $U$ is Gaussian, nondegenerate, and independent of $W$. The difference $e^{Y_1}-e^{Y_2}$ then factors directly into the lognormal scale mixture $e^{-U}\tau_\alpha(W)$, where $\tau_\alpha(w)\defeq e^{\alpha w}(e^w-1)$. As we shall see in Section~\ref{subsec:forward-proof}, forward-price variation in both spread and basket options reduces to the exact same family $\tau_\alpha(W)$ after a Gaussian change of measure.
 
-To verify Condition~\textup{(B)} of Theorem~\ref{thm:general} for $Z=\tau_\alpha(W)$, we must control the pushforward density of $Z$ near $0$. Whenever $\alpha>0$, the map $\tau_\alpha$ is not globally monotone: it crosses $0$ with unit slope at $w=0$, reaches a negative minimum $t_c<0$ at $w_c<0$, and then returns to $0^-$ as $w\to-\infty$. Consequently, every $t\in\oointerval{t_c}{0}$ has two preimages---a principal branch near $w=0$ giving a real-analytic density $\eta(t)$ on $\oointerval{t_c}{\infty}$, and a remote branch $w_{\mathrm{far}}(t)\to-\infty$ as $t\to0^-$. Because the Gaussian density $f_W(w)$ decays like $e^{-w^2/(2\sigma_W^2)}$ while the Jacobian factor grows only exponentially in $|w|$, this remote branch contributes a $C^\infty$ remainder that is flat at $t=0$, leaving all derivatives of $f_Z$ at $0$ equal to those of $\eta$. By symmetry, the case $\alpha\le-1$ behaves identically on the opposite half-line.
+To verify Condition~\textup{(B)} of Theorem~\ref{thm:general} for $Z=\tau_\alpha(W)$, we must control the pushforward density of $Z$ near $0$. Whenever $\alpha>0$, the map $\tau_\alpha$ is not globally monotone: it crosses $0$ with unit slope at $w=0$, reaches a negative minimum $t_c<0$ at $w_c<0$, and then returns to $0^-$ as $w\to-\infty$. Consequently, every $t\in\oointerval{t_c}{0}$ has two preimages: a principal branch near $w=0$, which gives a real-analytic density $\eta(t)$ on $\oointerval{t_c}{\infty}$, and a remote branch $w_{\mathrm{far}}(t)\to-\infty$ as $t\to0^-$. Because the Gaussian density $f_W(w)$ decays like $e^{-w^2/(2\sigma_W^2)}$ while the Jacobian factor grows only exponentially in $|w|$, this remote branch contributes a $C^\infty$ remainder that is flat at $t=0$, leaving all derivatives of $f_Z$ at $0$ equal to those of $\eta$. By symmetry, the case $\alpha\le-1$ behaves identically on the opposite half-line.
 
 \begin{lemma}[Pushforward density of $\tau_\alpha(W)$]\label{lem:exp-binom}
 Let $\alpha\in\R$, define $\tau_\alpha(w)\defeq e^{\alpha w}(e^w-1)$ for $w\in\R$, and let $W\sim\mathcal{N}(\mu_W,\sigma_W^2)$ with $\sigma_W>0$. Set $Z\defeq\tau_\alpha(W)$. Then there exist $a>0$, a $C^\infty$ density $f_Z:\oointerval{-a}{a}\to\cointerval{0}{\infty}$ for the distribution of $Z$ on $\oointerval{-a}{a}$, and a real-analytic function $\eta$ defined on an open interval containing $\cointerval{0}{\infty}$ \textup{(}when $\alpha>-1$\textup{)} or $\ocinterval{-\infty}{0}$ \textup{(}when $\alpha\le-1$\textup{)} such that:
@@ -1134,7 +1143,7 @@ V(F_1,F_2,K)=F_1-F_2-K+
 \widetilde{\EE}\!\left[\left(F_2\frac{X_2}{X_1}
                        +\frac{K}{X_1}-F_1\right)^+\right].
 \]
-Tilting by $X_1$ shifts the mean of the joint Gaussian log prices and preserves their covariance. The transformation of log prices to $(\log X_2-\log X_1,-\log X_1)$ is invertible, so the two basket variables have nondegenerate covariance. Conversely, for two jointly lognormal basket variables $A,B$ under $\widetilde{\PP}$, put $K=1/\widetilde{\EE}[1/B]$, $X_1=K/B$, and $\dd\PP=(1/X_1)\dd\widetilde{\PP}$. Then put $F_2=\widetilde{\EE}[A]$ and $X_2=X_1 A/F_2$. Both $X_i$ have mean $1$ under $\PP$, and their logs have nondegenerate Gaussian distribution, by the inverse linear transformation and Gaussian tilt. The basket variables in the displayed formula are then $A$ and $B$.
+Tilting by $X_1$ shifts the mean of the joint Gaussian log prices and preserves their covariance. The transformation of log prices to $(\log X_2-\log X_1,-\log X_1)$ is invertible, so the two basket variables have nondegenerate covariance. Conversely, for two jointly lognormal basket variables $A,B$ under $\widetilde{\PP}$, put $K=\widetilde{\EE}[B]$, $X_1=K/B$, and $\dd\PP=(1/X_1)\dd\widetilde{\PP}$. The measure $\PP$ is a probability, since $\widetilde{\EE}[1/X_1]=\widetilde{\EE}[B]/K=1$. Then put $F_2=\widetilde{\EE}[A]$ and $X_2=X_1 A/F_2$. Both $X_i$ have mean $1$ under $\PP$, since $\EE[X_1]=\widetilde{\EE}[1]=1$ and $\EE[X_2]=\widetilde{\EE}[A]/F_2=1$, and their logs have nondegenerate Gaussian distribution, by the inverse linear transformation and Gaussian tilt. The basket variables in the displayed formula are then $A$ and $B$.
 \end{proof}
 
 \section{Linear combinations of any number of correlated lognormal variables}\label{sec:sums}
@@ -1246,7 +1255,7 @@ Each product $e^{-\lambda t}t^d$ appears in such a series for the pairs $(\nu,d)
 D\big(e^{-\nu t}G(x)\big)=e^{-\nu t}\big(-\nu G(x)-sxG'(x)\big)+e^{-(\nu+s)t}G'(x).
 \end{equation}
 
-A power series $G\in\R[[x]]$ is called differentially algebraic if $A(x,G,\dots,G^{(m)})=0$ for some nonzero polynomial $A$ with real coefficients. The proof of Lemma~\ref{lem:trdeg} and the proofs of parts~(i) and~(ii) of Proposition~\ref{prop:closure} use only the axioms of a differential field of characteristic $0$. They therefore apply in the field $\R((x))$ of formal Laurent series. In particular, the differentially algebraic elements of $\R((x))$ form a differential field $\mathcal{D}$, and a solution of an algebraic differential equation with coefficients in $\mathcal{D}$ belongs to $\mathcal{D}$.
+A power series $G\in\R[[x]]$ is called differentially algebraic if $A(x,G,\dots,G^{(m)})=0$ for some nonzero polynomial $A$ with real coefficients. Lemma~\ref{lem:trdeg} is stated for every differential field of characteristic $0$, and the proofs of parts~(i) and~(ii) of Proposition~\ref{prop:closure} use only this lemma. They therefore apply in the field $\R((x))$ of formal Laurent series. In particular, the differentially algebraic elements of $\R((x))$ form a differential field $\mathcal{D}$, and a solution of an algebraic differential equation with coefficients in $\mathcal{D}$ belongs to $\mathcal{D}$.
 
 \begin{lemma}[Components of a solution]\label{lem:components}
 Let $\widehat F$ be a series~\eqref{eq:graded} with $P(\widehat F,D\widehat F,\dots,D^m\widehat F)=0$ for a nonzero polynomial $P\in\R[y_0,\dots,y_m]$. Then every $G_\nu$, $\nu\in\mathcal{V}$, is differentially algebraic. In particular, for every $\nu$ there are constants $M,\Lambda,s_\nu$ such that the coefficients of $G_\nu$ satisfy $|[x^d]G_\nu|\le M\Lambda^d(d!)^{s_\nu}$ for all $d\ge0$.
@@ -1363,7 +1372,7 @@ It remains to consider $v_1>0$, $v_2>0$, and $|\rho|=1$, with $\rho v_2\ne v_1$ 
 \begin{equation}\label{eq:psi-deg}
 \psi_\varepsilon(z)\defeq\tilde{F}_1e^{v_1z}-\varepsilon\tilde{F}_2e^{\tilde{v}_2z}-K.
 \end{equation}
-Notice the elementary Gaussian integral identity: for every $v\in\R$ and every $\zeta\in\R$,
+We use the following Gaussian integral: for every $v\in\R$ and every $\zeta\in\R$,
 \begin{equation}\label{eq:gauss-tail}
 \int_{-\infty}^\zeta e^{vz-\frac{1}{2}v^2}\phi(z)\dd z=\Phi(\zeta-v),\qquad
 \int_\zeta^\infty e^{vz-\frac{1}{2}v^2}\phi(z)\dd z=\Phi(v-\zeta).
@@ -1395,7 +1404,7 @@ V(F_1,F_2,K)=F_1\big[\Phi(z_1^*-v_1)+\Phi(v_1-z_2^*)\big]-F_2\big[\Phi(z_1^*-v_2
 \]
 \item if $K\le-K_c$, then $\psi_{+1}\ge0$ everywhere and $V(F_1,F_2,K)=F_1-F_2-K$.
 \end{itemize}
-Notice that for fixed $F_1,F_2$, the only breakpoint in $\oointerval{-\infty}{0}$ is $K=-K_c$, and there is no breakpoint in $\oointerval{0}{\infty}$; for fixed $K<0$, the equation $K=-K_c$ gives one breakpoint in $F_1$ or $F_2$.
+For fixed $F_1,F_2$, the only breakpoint in $\oointerval{-\infty}{0}$ is $K=-K_c$, and there is no breakpoint in $\oointerval{0}{\infty}$; for fixed $K<0$, the equation $K=-K_c$ gives one breakpoint in $F_1$ or $F_2$.
 
 \emph{Case 3: $\varepsilon=+1$, $\rho=1$, and $v_1<v_2$.} Put--call parity~\eqref{eq:parity} reduces this case to Case~2 with $S_1$ and $S_2$ swapped and $K$ replaced by $-K$ (giving one breakpoint $K=K_c'>0$ in $\oointerval{0}{\infty}$ and none in $\oointerval{-\infty}{0}$).
 
@@ -1484,9 +1493,7 @@ Applying Case~2 above \textup{(}via~\eqref{eq:gauss-tail}\textup{)} yields the e
 \[
 V(1,1,K)=\Phi\big(d(K)+v\big)-\Phi\big(d(K)\big)-K\,\Phi\big(d(K)-v\big)\qquad(K>0),
 \]
-which visibly lies in $\DA(\oointerval{0}{\infty})$ and recovers Margrabe's value $V(1,1,0)=\Phi(v/2)-\Phi(-v/2)$ as $K\to0^+$ \textup{(}since $d(0)=-v/2$\textup{)}.
-
-This example clarifies geometrically why $\det\boldsymbol{\Sigma}=0$ is the exact boundary of differential algebraicity. When $|\rho|=1$, both log-prices lie on a single Gaussian line driven by $Z_1$, so the exercise region $\{S_1(T)-S_2(T)>K\}$ collapses to a half-line $(z^*(K),\infty)$ whose endpoint is algebraic-logarithmic \textup{(}or solves the algebraic differential equation of Lemma~\ref{lem:deg-ode} when $v_1/v_2\notin\Q$\textup{)}, and Gaussian integration produces a closed-form $\Phi$-combination in $\DA$. As soon as $|\rho|<1$ \textup{(}$\det\boldsymbol{\Sigma}>0$\textup{)}, the orthogonal Gaussian factor $U$ in~\eqref{eq:spread-fact} acquires positive variance $\sigma_U^2=\det\boldsymbol{\Sigma}/\sigma_W^2>0$, smearing this sharp threshold into a lognormal scale mixture whose derivatives at $0^+$ grow as $e^{\frac{1}{2}(m+1)^2\sigma_U^2}$ and break every algebraic differential equation.
+which lies in $\DA(\oointerval{0}{\infty})$ and gives Margrabe's value $V(1,1,0)=\Phi(v/2)-\Phi(-v/2)$ as $K\to0^+$ \textup{(}since $d(0)=-v/2$\textup{)}. The exercise region is the half-line $\{Z_1>z^*(K)\}$, and its endpoint $z^*(K)$ is an explicit function of $K$. For $|\rho|<1$, the variable $U$ in~\eqref{eq:spread-fact} has the positive variance $\sigma_U^2=\det\boldsymbol{\Sigma}/\sigma_W^2$, and the argument of Section~\ref{sec:twoasset} applies.
 \end{example}
 
 \appendix
@@ -1529,7 +1536,7 @@ This is the smallest differential subfield of $\mathcal{M}(I)$ containing $\KK$ 
 
 \subsection{Algebraic dependence and transcendence degree}\label{app:trdeg}
 
-To count how many independent derivatives a function generates inside a differential field---and thereby prove Lemma~\ref{lem:trdeg} and Proposition~\ref{prop:closure}---we recall the notions of algebraic dependence and transcendence degree.
+To count how many independent derivatives a function generates inside a differential field, we recall the notions of algebraic dependence and transcendence degree.
 
 \begin{definition}[Algebraic and transcendental elements]\label{def:alg-dep}
 Let $\KK\subset\LL$ be fields. An element $u\in\LL$ is \emph{algebraic} over $\KK$ if there exists a nonzero polynomial $A(y)\in\KK[y]$ such that $A(u)=0$; otherwise $u$ is \emph{transcendental} over $\KK$. More generally, elements $u_1,\dots,u_k\in\LL$ are \emph{algebraically dependent} over $\KK$ if there exists a nonzero polynomial $A(y_1,\dots,y_k)\in\KK[y_1,\dots,y_k]$ such that $A(u_1,\dots,u_k)=0$, and \emph{algebraically independent} over $\KK$ otherwise.
@@ -1601,7 +1608,7 @@ For instance, $\eta(t)=1/(1+t^2)$ is $C^\infty$ and bounded on all of $\R$, yet 
 Let $I\subset\R$ be an open interval, and let $f_1,f_2:I\to\R$ be real-analytic on $I$. If $f_1(x)=f_2(x)$ for all $x$ in a nonempty open subinterval $I_0\subset I$, then $f_1(x)=f_2(x)$ for all $x\in I$.
 \end{proposition}
 \begin{proof}
-Set $g\defeq f_1-f_2$ and $I_*\defeq\{x\in I:g^{(n)}(x)=0\text{ for all }n\ge0\}$. Since $g$ vanishes on $I_0$, we have $I_0\subset I_*$, so $I_*$ is nonempty. Because every derivative $g^{(n)}$ is continuous on $I$, each set $\{x\in I:g^{(n)}(x)=0\}$ is closed in $I$, hence their intersection $I_*$ is closed in $I$. On the other hand, if $x_0\in I_*$, then the Taylor series of $g$ at $x_0$ vanishes identically, so $g\equiv0$ on some open interval $(x_0-\varrho,x_0+\varrho)\subset I$, which gives $(x_0-\varrho,x_0+\varrho)\subset I_*$; thus $I_*$ is open in $I$. Since $I$ is connected and $I_*$ is nonempty, open, and closed in $I$, we conclude $I_*=I$, so $g\equiv0$ on $I$.
+Set $g\defeq f_1-f_2$ and $I_*\defeq\{x\in I:g^{(n)}(x)=0\text{ for all }n\ge0\}$. Since $g$ vanishes on $I_0$, we have $I_0\subset I_*$, so $I_*$ is nonempty. Because every derivative $g^{(n)}$ is continuous on $I$, each set $\{x\in I:g^{(n)}(x)=0\}$ is closed in $I$, hence their intersection $I_*$ is closed in $I$. On the other hand, if $x_0\in I_*$, then the Taylor series of $g$ at $x_0$ vanishes identically, so $g\equiv0$ on some open interval $\oointerval{x_0-\varrho}{x_0+\varrho}\subset I$, which is therefore contained in $I_*$; thus $I_*$ is open in $I$. Since $I$ is connected and $I_*$ is nonempty, open, and closed in $I$, we conclude $I_*=I$, so $g\equiv0$ on $I$.
 \end{proof}
 
 \section*{Declarations}
