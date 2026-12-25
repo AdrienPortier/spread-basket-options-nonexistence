@@ -5,7 +5,7 @@
 [![Paper PDF](https://img.shields.io/badge/Paper-PDF-b31b1b.svg)](paper/spread-basket-options-nonexistence.pdf)
 [![License: Apache-2.0](https://img.shields.io/badge/License-Apache--2.0-blue.svg)](LICENSE)
 
-In the Black–Scholes model, an exchange option ($K=0$) is priced in closed form by Margrabe's formula, whereas no closed-form expression is known for a spread option with nonzero strike or for a basket option. The [manuscript](paper/spread-basket-options-nonexistence.pdf) proves a general differential-transcendence theorem for lognormal scale mixtures $e^{-U}Z$ and deduces that nondegenerate Black–Scholes spread and basket option prices satisfy no algebraic differential equation on any open interval. This rules out finite expressions built from elementary functions, multivariate normal distribution functions $\Phi_d$ of any fixed dimension, classical special functions, compositions, antiderivatives, and local inverses. This repository contains the [LaTeX source](paper/spread-basket-options-nonexistence.tex) and the figures.
+In the Black–Scholes model, an exchange option ($K=0$) is priced in closed form by Margrabe's formula, whereas no closed-form expression is known for a spread option with nonzero strike or for a basket option. The [manuscript](paper/spread-basket-options-nonexistence.pdf) proves a general differential-transcendence theorem for lognormal scale mixtures $e^{-U}Z$, and a second one for sums of any number of correlated lognormal variables. It deduces that nondegenerate Black–Scholes spread, basket, and discretely monitored arithmetic Asian option prices satisfy no algebraic differential equation on any open interval. This rules out finite expressions built from elementary functions, multivariate normal distribution functions $\Phi_d$ of any fixed dimension, classical special functions, compositions, antiderivatives, and local inverses. This repository contains the [LaTeX source](paper/spread-basket-options-nonexistence.tex) and the figures.
 
 ## Results
 
@@ -59,8 +59,13 @@ The general theorem needs a condition on the density $f_Z$ of $Z$ near $0$: eith
 | Correlated two-asset spread option <i>K</i> ↦ <i>V</i>(<i>F</i><sub>1</sub>, <i>F</i><sub>2</sub>, <i>K</i>) | Differentially transcendental on every open interval of ℝ when <i>v</i><sub>1</sub>, <i>v</i><sub>2</sub> > 0 and &#124;<i>ρ</i>&#124; < 1 | Piecewise differentially algebraic when <i>v</i><sub>1</sub> = 0, <i>v</i><sub>2</sub> = 0, or &#124;<i>ρ</i>&#124; = 1 (and Margrabe point value at <i>K</i> = 0) | Theorem&nbsp;1.6 |
 | Correlated two-asset spread & basket options vs. forward <i>F</i><sub>1</sub> or <i>F</i><sub>2</sub> | Differentially transcendental on every open interval of ]0, ∞[ for <i>v</i><sub>1</sub>, <i>v</i><sub>2</sub> > 0 and &#124;<i>ρ</i>&#124; < 1, when <i>K</i> > 0 (spread in <i>F</i><sub>2</sub>, basket in <i>F</i><sub>1</sub> or <i>F</i><sub>2</sub>) or <i>K</i> < 0 (spread in <i>F</i><sub>1</sub>) | Piecewise differentially algebraic when <i>v</i><sub>1</sub> = 0, <i>v</i><sub>2</sub> = 0, or &#124;<i>ρ</i>&#124; = 1 | Theorem&nbsp;1.7 |
 | Correlated multi-asset spread (Cov(<i>Y</i><sub><i>j</i></sub>, <i>Y</i><sub><i>n</i></sub>) = Var(<i>Y</i><sub><i>n</i></sub>)) | Call price, density, CDF, and quantile differentially transcendental in the strike | — | Theorem&nbsp;1.8 |
+| Sum <i>w</i><sub>1</sub>e<sup><i>Y</i><sub>1</sub></sup> + … + <i>w</i><sub><i>n</i></sub>e<sup><i>Y</i><sub><i>n</i></sub></sup> of any number <i>n</i> ≥ 2 of correlated lognormal variables, with a positive definite covariance matrix | Call price, density, CDF, and quantile differentially transcendental on ]0, ∞[ (quantile above P(<i>X</i> ≤ 0)): for all positive weights, and for weights of both signs under condition (1.9) of the manuscript | — | Theorem&nbsp;1.9, Corollary&nbsp;1.10(i) |
+| Arithmetic Asian option, <i>n</i> ≥ 2 monitoring dates | Price differentially transcendental in the strike and in the initial price | — | Corollary&nbsp;1.10(ii) |
+| Basket or spread of <i>n</i> assets vs. one forward price <i>F</i><sub><i>i</i></sub> | For <i>K</i> > 0 and <i>w</i><sub><i>i</i></sub> > 0, differentially transcendental if all the other weights are negative, or if they are all positive and Cov(<i>Y</i><sub><i>i</i></sub>, <i>Y</i><sub><i>l</i></sub>) > 0 for every <i>l</i> ≠ <i>i</i> | — | Theorem&nbsp;1.11 |
 
 The proof shows that mixing by a nondegenerate lognormal factor multiplies the Taylor coefficients at $0^+$ by lognormal moments $\exp((m+q)\mu_U+\tfrac12(m+q)^2\sigma_U^2)$. Under condition (A) or (B), this super-Gevrey growth violates Maillet's theorem for formal solutions of algebraic differential equations.
+
+For sums of $n$ variables, the density has no simple expansion near $0$ when $n\ge3$. The proof uses the other end of the half-line: at a large value $K$, the density divided by the density of its largest term is a series of terms $`K^{-\lambda}P_\lambda(\log K)`$ with polynomials $P_\lambda$, and the coefficients grow like the exponential of a square. An algebraic differential equation allows only a growth like a power of factorials.
 
 ![Structure of the proofs (Figure 2 of the manuscript)](assets/proof-structure.png)
 
@@ -70,15 +75,26 @@ The proof shows that mixing by a nondegenerate lognormal factor multiplies the T
 
 > Figure 1 of the manuscript. Left: in logarithmic coordinates $(y_2,y_1)=(\log S_2(T),\log S_1(T))$, the exercise region $\\{S_1(T)-S_2(T)\gt K\\}$ is a half-plane at $K=0$ (Margrabe's formula) and curved for $K\gt 0$. Right: classification in $(\rho,K)$ for $v_1,v_2\gt 0$, showing the differentially transcendental interior (Theorem 1.6(i)) and the piecewise differentially algebraic boundaries $\rho=\pm1$ (Theorem 1.6(ii)).
 
+![Relative error of the partial sums of the expansion at infinity](assets/divergent-expansion.png)
+
+> Figure 3 of the manuscript. Relative error of the partial sums of the expansion at infinity for the density of $`e^{Y_1}+e^{Y_2}`$ at three values of $K$, with the variances $1$ and $0.5$ and the covariance $0.3$. The reference density is computed by quadrature. The filled marker is the smallest error on each curve. The series is accurate for large $K$ but diverges for every $K$, and this divergence is what excludes an algebraic differential equation.
+
 The proofs do not depend on any numerical computation.
 
-## Reproduce the figure
+## Reproduce the figures
 
-The figure of the lognormal mixture on this page is drawn by [`concept_figure.py`](figures/concept_figure.py), with NumPy, SciPy, and Matplotlib:
+| Script | What it does |
+| :--- | :--- |
+| [`concept_figure.py`](figures/concept_figure.py) | Draws the figure of the lognormal mixture on this page. |
+| [`expansion.py`](figures/expansion.py) | Compares the partial sums of the expansion at infinity with quadrature, for two and three variables. |
+| [`make_figure.py`](figures/make_figure.py) | Draws Figure 3. |
 
 ```sh
 cd figures
+python -m pip install numpy scipy mpmath matplotlib
 python concept_figure.py
+python expansion.py
+python make_figure.py divergent-expansion
 ```
 
 ## Build the manuscript

@@ -11,6 +11,7 @@
 # Compiled PDFs (rebuilt from the sources); the manuscript stays tracked
 *.pdf
 !paper/spread-basket-options-nonexistence.pdf
+!paper/figures/*.pdf
 
 # Python
 __pycache__/
