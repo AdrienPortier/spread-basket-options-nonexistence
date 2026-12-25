@@ -64,6 +64,12 @@ The general theorem needs a condition on the density $f_Z$ of $Z$ near $0$: eith
 | Arithmetic Asian option, <i>n</i> ≥ 2 monitoring dates | Price differentially transcendental in the strike and in the initial price | — | Corollary&nbsp;1.10(ii) |
 | Basket or spread of <i>n</i> assets vs. one forward price <i>F</i><sub><i>i</i></sub> | For <i>K</i> > 0 and <i>w</i><sub><i>i</i></sub> > 0, differentially transcendental if all the other weights are negative, or if they are all positive and Cov(<i>Y</i><sub><i>i</i></sub>, <i>Y</i><sub><i>l</i></sub>) > 0 for every <i>l</i> ≠ <i>i</i> | — | Theorem&nbsp;1.11 |
 
+**Classes of functions.** The diagram compares these results with what was known.
+
+![Classes of functions: known functions on the left, results of this paper on the right](assets/function-classes.png)
+
+> Made for this page. Classes of functions, from the largest to the smallest. Left: known functions and results. Right (blue): results of the manuscript. Each function is placed in the smallest of these classes in which it is known to lie. The volatilities are positive, and the sums of lognormal variables have positive weights and a positive definite covariance matrix.
+
 The proof shows that mixing by a nondegenerate lognormal factor multiplies the Taylor coefficients at $0^+$ by lognormal moments $\exp((m+q)\mu_U+\tfrac12(m+q)^2\sigma_U^2)$. Under condition (A) or (B), this super-Gevrey growth violates Maillet's theorem for formal solutions of algebraic differential equations.
 
 For sums of $n$ variables, the density has no simple expansion near $0$ when $n\ge3$. The proof uses the other end of the half-line: at a large value $K$, the density divided by the density of its largest term is a series of terms $`K^{-\lambda}P_\lambda(\log K)`$ with polynomials $P_\lambda$, and the coefficients grow like the exponential of a square. An algebraic differential equation allows only a growth like a power of factorials.
@@ -87,6 +93,7 @@ The proofs do not depend on any numerical computation.
 | Script | What it does |
 | :--- | :--- |
 | [`concept_figure.py`](figures/concept_figure.py) | Draws the figure of the lognormal mixture on this page. |
+| [`function_classes.py`](figures/function_classes.py) | Draws the diagram of the classes of functions on this page. It needs LaTeX. |
 | [`expansion.py`](figures/expansion.py) | Compares the partial sums of the expansion at infinity with quadrature, for two and three variables. |
 | [`make_figure.py`](figures/make_figure.py) | Draws Figure 3. |
 
@@ -94,6 +101,7 @@ The proofs do not depend on any numerical computation.
 cd figures
 python -m pip install numpy scipy mpmath matplotlib
 python concept_figure.py
+python function_classes.py
 python expansion.py
 python make_figure.py divergent-expansion
 ```
