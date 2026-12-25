@@ -371,6 +371,10 @@ For sums of correlated lognormal variables, the known exact results concern the 
 
 On the technical side, our proof combines two classical tools with a new real-variable reduction. Showing that $\DA(I)$ contains all multivariate normal distribution functions $\Phi_d$ (Proposition~\ref{prop:mvnorm}) relies on Plackett's correlation-differentiation identity~\cite{Plackett1954}, while the Gevrey upper bound for formal solutions of algebraic differential equations (Theorem~\ref{thm:maillet}) is due to Maillet~\cite{Maillet1903} and was later sharpened via the Newton polygon by Malgrange~\cite{Malgrange1989}; Section~\ref{subsec:maillet} gives an elementary, self-contained proof sufficient for our purpose. Pairing Maillet's bound with the real-variable half-line bootstrap of Lemma~\ref{lem:halfline} yields the general scale-mixture obstruction of Theorem~\ref{thm:general}, from which the nonexistence statements of Sections~\ref{sec:master}--\ref{sec:twoasset} follow.
 
+\begin{remark}[Note added after drafting]\label{rem:sadchikov}
+After completing this manuscript, we became aware of the Zenodo preprint of Sadchikov~\cite{Sadchikov2026}, posted on December~21, 2026. Using an asymptotic expansion of the normalized log-basket density at infinity and Maillet's theorem, it independently proves differential transcendence in the strike for discretely monitored arithmetic Asian options in the Black--Scholes model (with a Lean~4 formalization of the Black--Scholes case) and for sums of correlated lognormal variables with positive weights, positive definite covariance, and a unique largest marginal variance. In the present paper, Theorem~\ref{thm:sums} does not require a unique largest marginal variance and also covers weights of mixed signs under~\eqref{eq:H}, while the remaining results treat lognormal scale mixtures, forward-price variation, quantile functions, multivariate normal integrals $\Phi_d$, and the degenerate two-asset cases.
+\end{remark}
+
 \subsection{Method and plan of the paper}\label{subsec:method}
 
 Except for Theorems~\ref{thm:sums} and~\ref{thm:forward-n}, the nonexistence theorems share a common four-step real-variable argument. Figure~\ref{fig:scheme} outlines all the proofs.
@@ -1668,6 +1672,9 @@ J.~F.~Ritt, \emph{Differential Algebra}, Amer. Math. Soc. Colloq. Publ. \textbf{
 
 \bibitem{Rubel1989}
 L.~A.~Rubel, \emph{A survey of transcendentally transcendental functions}, Amer. Math. Monthly \textbf{96} (1989), 777--788.
+
+\bibitem{Sadchikov2026}
+A.~Sadchikov, \emph{Nonexistence of Closed-Form Pricing Formulas for Asian Options: The Case of Discrete Arithmetic Averaging}, Preprint, Zenodo, December 21, 2026, \url{https://doi.org/10.5281/zenodo.25468190}.
 
 \bibitem{Stulz1982}
 R.~M.~Stulz, \emph{Options on the minimum or the maximum of two risky assets: analysis and applications}, J. Financ. Econ. \textbf{10} (1982), 161--185.
