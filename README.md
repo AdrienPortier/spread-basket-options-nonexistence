@@ -4,6 +4,7 @@
 
 [![Paper PDF](https://img.shields.io/badge/Paper-PDF-b31b1b.svg)](paper/spread-basket-options-nonexistence.pdf)
 [![alphaXiv](https://img.shields.io/badge/alphaXiv-10.83249%2F859j--2v69-9a2036.svg)](https://www.alphaxiv.org/abs/2612.lognormal-mixtures-spread-basket-options)
+[![Hexagon](https://img.shields.io/badge/Hexagon-2612.08918v1-0d7a72.svg)](https://hexagonmath.org/2612.08918v1)
 [![License: Apache-2.0](https://img.shields.io/badge/License-Apache--2.0-blue.svg)](LICENSE)
 
 In the Black–Scholes model, an exchange option ($K=0$) is priced in closed form by Margrabe's formula, whereas no closed-form expression is known for a spread option with nonzero strike or for a basket option. The [manuscript](paper/spread-basket-options-nonexistence.pdf) proves a general differential-transcendence theorem for lognormal scale mixtures $e^{-U}Z$, and a second one for sums of any number of correlated lognormal variables. It deduces that nondegenerate Black–Scholes spread, basket, and discretely monitored arithmetic Asian option prices satisfy no algebraic differential equation on any open interval. This rules out finite expressions built from elementary functions, multivariate normal distribution functions $\Phi_d$ of any fixed dimension, classical special functions, compositions, antiderivatives, and local inverses. This repository contains the [LaTeX source](paper/spread-basket-options-nonexistence.tex) and the figures.
