@@ -1,4 +1,4 @@
-# Nonexistence of Closed-Form Formulas for Lognormal Scale Mixtures: Applications to Black–Scholes Spread and Basket Options
+# No Closed-Form Formula for Black–Scholes Spread and Basket Options
 
 **Adrien Portier**
 
