@@ -4,6 +4,7 @@
 
 [![Paper PDF](https://img.shields.io/badge/Paper-PDF-b31b1b.svg)](paper/spread-basket-options-nonexistence.pdf)
 [![Hexagon](https://img.shields.io/badge/Hexagon-2612.08918v1-0d7a72.svg)](https://hexagonmath.org/2612.08918v1)
+[![Zenodo](https://img.shields.io/badge/Zenodo-25869852-1682d4.svg)](https://zenodo.org/records/25869852)
 [![alphaXiv](https://img.shields.io/badge/alphaXiv-10.83249%2F859j--2v69-9a2036.svg)](https://www.alphaxiv.org/abs/2612.lognormal-mixtures-spread-basket-options)
 [![ORCID](https://img.shields.io/badge/ORCID-0009--0008--5975--0419-A6CE39.svg)](https://orcid.org/0009-0008-5975-0419)
 [![Code license: Apache-2.0](https://img.shields.io/badge/Code-Apache--2.0-blue.svg)](LICENSE)

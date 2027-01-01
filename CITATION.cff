@@ -17,6 +17,9 @@ identifiers:
     value: "10.83249/859j-2v69"
     description: "alphaXiv record"
   - type: url
+    value: "https://zenodo.org/records/25869852"
+    description: "Zenodo record"
+  - type: url
     value: "https://hexagonmath.org/2612.08918v1"
     description: "Hexagon preprint 2612.08918v1"
 keywords:
