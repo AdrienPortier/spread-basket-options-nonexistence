@@ -1,11 +1,13 @@
 # No Closed-Form Formula for Black–Scholes Spread and Basket Options
 
-**Adrien Portier**
+**Adrien Portier** · Master's student in Actuarial Science, UCLouvain, Belgium
 
 [![Paper PDF](https://img.shields.io/badge/Paper-PDF-b31b1b.svg)](paper/spread-basket-options-nonexistence.pdf)
-[![alphaXiv](https://img.shields.io/badge/alphaXiv-10.83249%2F859j--2v69-9a2036.svg)](https://www.alphaxiv.org/abs/2612.lognormal-mixtures-spread-basket-options)
 [![Hexagon](https://img.shields.io/badge/Hexagon-2612.08918v1-0d7a72.svg)](https://hexagonmath.org/2612.08918v1)
-[![License: Apache-2.0](https://img.shields.io/badge/License-Apache--2.0-blue.svg)](LICENSE)
+[![alphaXiv](https://img.shields.io/badge/alphaXiv-10.83249%2F859j--2v69-9a2036.svg)](https://www.alphaxiv.org/abs/2612.lognormal-mixtures-spread-basket-options)
+[![ORCID](https://img.shields.io/badge/ORCID-0009--0008--5975--0419-A6CE39.svg)](https://orcid.org/0009-0008-5975-0419)
+[![Code license: Apache-2.0](https://img.shields.io/badge/Code-Apache--2.0-blue.svg)](LICENSE)
+[![Paper license: CC BY 4.0](https://img.shields.io/badge/Paper_license-CC_BY_4.0-lightgrey.svg)](https://creativecommons.org/licenses/by/4.0/)
 
 In the Black–Scholes model, an exchange option ($K=0$) is priced in closed form by Margrabe's formula, whereas no closed-form expression is known for a spread option with nonzero strike or for a basket option. The [manuscript](paper/spread-basket-options-nonexistence.pdf) proves a general differential-transcendence theorem for lognormal scale mixtures $e^{-U}Z$, and a second one for sums of any number of correlated lognormal variables. It deduces that nondegenerate Black–Scholes spread, basket, and discretely monitored arithmetic Asian option prices satisfy no algebraic differential equation on any open interval. This rules out finite expressions built from elementary functions, multivariate normal distribution functions $\Phi_d$ of any fixed dimension, classical special functions, compositions, antiderivatives, and local inverses. This repository contains the [LaTeX source](paper/spread-basket-options-nonexistence.tex) and the figures.
 
@@ -89,7 +91,7 @@ For sums of $n$ variables, the density has no simple expansion near $0$ when $n\
 
 The proofs do not depend on any numerical computation.
 
-## Reproduce the figures
+## Reproduce the results
 
 | Script | What it does |
 | :--- | :--- |
@@ -107,22 +109,30 @@ python expansion.py
 python make_figure.py divergent-expansion
 ```
 
-## Build the manuscript
+## Build the paper
 
 ```sh
 cd paper
 latexmk -pdf spread-basket-options-nonexistence.tex
 ```
 
+## Use of AI
+
+This paper was written with extensive help from AI tools: Claude Opus (Anthropic) and ChatGPT (OpenAI). They assisted with the proofs, the programs and the text. The author directed the work and is responsible for its content. The author has checked and understood all parts of the paper. The paper has not been peer reviewed, and corrections are welcome as issues in this repository.
+
 ## Citation
 
 ```bibtex
 @misc{portier2026spreadbasket,
-  title     = {Nonexistence of Closed-Form Formulas for Lognormal Scale Mixtures: Applications to {B}lack--{S}choles Spread and Basket Options},
-  author    = {Portier, Adrien},
-  year      = {2026},
-  publisher = {alphaXiv},
-  doi       = {10.83249/859j-2v69},
-  url       = {https://www.alphaxiv.org/abs/2612.lognormal-mixtures-spread-basket-options}
+  title  = {No Closed-Form Formula for {B}lack--{S}choles Spread and Basket Options},
+  author = {Portier, Adrien},
+  year   = {2026},
+  note   = {Preprint, Hexagon 2612.08918v1},
+  doi    = {10.83249/859j-2v69},
+  url    = {https://hexagonmath.org/2612.08918v1}
 }
 ```
+
+## License
+
+The paper is available under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) and the code under the [Apache License 2.0](LICENSE).

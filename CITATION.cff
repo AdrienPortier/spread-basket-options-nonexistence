@@ -1,0 +1,41 @@
+cff-version: 1.2.0
+message: "If you use this work, please cite the preprint below."
+title: "No Closed-Form Formula for Black–Scholes Spread and Basket Options"
+type: software
+authors:
+  - family-names: Portier
+    given-names: Adrien
+    affiliation: "UCLouvain, Belgium"
+    orcid: "https://orcid.org/0009-0008-5975-0419"
+date-released: "2026-12-25"
+license: Apache-2.0
+repository-code: "https://github.com/AdrienPortier/spread-basket-options-nonexistence"
+url: "https://hexagonmath.org/2612.08918v1"
+doi: "10.83249/859j-2v69"
+identifiers:
+  - type: doi
+    value: "10.83249/859j-2v69"
+    description: "alphaXiv record"
+  - type: url
+    value: "https://hexagonmath.org/2612.08918v1"
+    description: "Hexagon preprint 2612.08918v1"
+keywords:
+  - spread option
+  - basket option
+  - black scholes
+  - option pricing
+  - lognormal distribution
+  - quantitative finance
+preferred-citation:
+  type: generic
+  title: "No Closed-Form Formula for Black–Scholes Spread and Basket Options"
+  authors:
+    - family-names: Portier
+      given-names: Adrien
+      affiliation: "UCLouvain, Belgium"
+      orcid: "https://orcid.org/0009-0008-5975-0419"
+  year: 2026
+  month: 12
+  doi: "10.83249/859j-2v69"
+  url: "https://hexagonmath.org/2612.08918v1"
+  notes: "Preprint, Hexagon 2612.08918v1"
